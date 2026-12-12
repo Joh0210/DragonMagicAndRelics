@@ -1,6 +1,7 @@
 package de.joh.dmnr.common.item;
 
 import com.mna.api.items.IRelic;
+import de.joh.tnl.api.item.IDamageAdjustmentItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.DamageTypeTags;

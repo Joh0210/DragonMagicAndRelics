@@ -54,8 +54,6 @@ public class CreativeModeTabInit {
                         pOutput.accept(ItemInit.FALLEN_ANGEL_RING.get());
                         pOutput.accept(ItemInit.VOIDFEATHER_CHARM.get());
 
-                        pOutput.accept(ItemInit.GLASS_CANNON_BELT.get());
-                        pOutput.accept(ItemInit.STURDY_BELT.get());
                         pOutput.accept(ItemInit.CURSE_PROTECTION_AMULET.get());
                         pOutput.accept(ItemInit.BRACELET_OF_WATER.get());
                         pOutput.accept(ItemInit.BRACELET_OF_WATER_GREATER.get());

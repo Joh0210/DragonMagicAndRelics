@@ -4,7 +4,7 @@ import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.item.*;
 import de.joh.dmnr.common.item.spellstoring.RingOfCooldownSpellStoringItem;
 import de.joh.dmnr.common.item.spellstoring.RingOfNormalSpellStoringItem;
-import de.joh.dmnr.common.util.CurioFamilies;
+import de.joh.tnl.api.item.CurioFamilies;
 import de.joh.tnl.api.item.CurioRegistry;
 import de.joh.tnl.api.item.CurioSlot;
 import net.minecraft.world.item.ArmorItem;
@@ -29,7 +29,7 @@ public class ItemInit {
     /**
      * Must be declared before the items, because it is filled while they are registered.
      */
-    private static final CurioRegistry CURIOS = new CurioRegistry(ITEMS);
+    private static final CurioRegistry CURIOS = new CurioRegistry(ITEMS, true);
 
     public static final RegistryObject<Item> DRAGON_TOTEM = ITEMS.register("dragon_totem", DragonTotemItem::new);
     public static final RegistryObject<Item> DRAGON_TOTEM_EMPTY = ITEMS.register("dragon_totem_empty", DragonTotemItem::new);
@@ -64,8 +64,6 @@ public class ItemInit {
     public static final RegistryObject<Item> OCELOT_RING_MINOR = registerCurio("ocelot_ring_minor", CurioSlot.RING, () -> new OcelotCurioItem(1));
     public static final RegistryObject<Item> OCELOT_RING = registerCurio("ocelot_ring", CurioSlot.RING, () -> new OcelotCurioItem(2));
     public static final RegistryObject<Item> OCELOT_RING_GREATER = registerCurio("ocelot_ring_greater", CurioSlot.RING, () -> new OcelotCurioItem(3));
-    public static final RegistryObject<Item> GLASS_CANNON_BELT = registerCurio("glass_cannon_belt", CurioSlot.BELT, () -> new DamageAdjustmentBelt(true));
-    public static final RegistryObject<Item> STURDY_BELT = registerCurio("sturdy_belt", CurioSlot.BELT, () -> new DamageAdjustmentBelt(false));
     public static final RegistryObject<Item> CURSE_PROTECTION_AMULET = registerCurio("curse_protection_amulet", CurioSlot.NECKLACE, CurseProtectionAmuletItem::new);
     public static final RegistryObject<Item> BRACELET_OF_WATER = registerCurio("bracelet_of_water", CurioSlot.BRACELET, () -> new WaterBraceletItem(1));
     public static final RegistryObject<Item> BRACELET_OF_WATER_GREATER = registerCurio("bracelet_of_water_greater", CurioSlot.BRACELET, () -> new WaterBraceletItem(2));
@@ -109,11 +107,29 @@ public class ItemInit {
     public static final RegistryObject<Item> KEY_OF_HOMESTEAD = ITEMS.register("key_of_homestead", KeyOfHomestead::new);
     public static final RegistryObject<Item> JOURNAL_OF_MYSTERIES = registerCurio("journal_of_mysteries", CurioSlot.BACK, JournalOfMysteriesItem::new);
 
+    static {
+        // The groups of curios that cannot be worn together, usually the tiers of one item
+        CURIOS.family(REACH_RING_MINOR, REACH_RING, REACH_RING_GREATER);
+        CURIOS.family(OCELOT_RING_MINOR, OCELOT_RING, OCELOT_RING_GREATER);
+        CURIOS.family(BELT_OF_LIFE_MINOR, BELT_OF_LIFE, BELT_OF_LIFE_GREATER);
+        CURIOS.family(DEFENSE_BRACELET_MINOR, DEFENSE_BRACELET, DEFENSE_BRACELET_GREATER);
+        CURIOS.family(BRACELET_OF_WATER, BRACELET_OF_WATER_GREATER);
+        // Only the first ring casts its spell, so a second one would be useless
+        CURIOS.family(RING_OF_SPELL_STORING, RING_OF_SPELL_STORING_COOLDOWN);
+        CURIOS.family(REVENGE_CHARM_FIRE, REVENGE_CHARM_FIRE_MAJOR);
+        CURIOS.family(REVENGE_CHARM_REFLECT, REVENGE_CHARM_REFLECT_MAJOR);
+        CURIOS.family(REVENGE_CHARM_DMG, REVENGE_CHARM_DMG_MAJOR);
+
+        // Every Ring of Power and Ring of Ruling casts its own spell and pays for it, and the Friends Shape combines
+        // the friends of all Bracelets of Friendship
+        CURIOS.stackable(RING_OF_POWER, RING_OF_RULING, BRACELET_OF_FRIENDSHIP);
+    }
+
     /**
      * Registers an item that can be equipped in the given Curios slot. The data generators add it to the item tag of
      * the slot, and they fail for every ICurioItem that is registered without a slot.
-     * <br> An entity can only wear one curio of each family; unless listed otherwise in {@link CurioFamilies}, the
-     * curio forms a family on its own.
+     * <br> An entity can only wear one curio of each family; unless listed otherwise in the static block above
+     * (see {@link CurioFamilies}), the curio forms a family on its own.
      */
     private static RegistryObject<Item> registerCurio(String name, CurioSlot slot, Supplier<? extends Item> item) {
         return CURIOS.register(name, slot, item);

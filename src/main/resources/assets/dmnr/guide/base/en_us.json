@@ -1158,58 +1158,6 @@
       }
     ]
   },
-  "Belt of the Centaur": {
-    "index": "0",
-    "category": "eldrin_altar",
-    "sections": [
-      {
-        "type": "title",
-        "value": "Belt of the Centaur"
-      },
-      {
-        "type": "text",
-        "value": "",
-        "json": [
-          {
-            "text": "Small damage, but at what cost?!\n\nWith this belt I take half the damage, but I also deal only half the damage!",
-            "color": ""
-          }
-        ]
-      }
-    ],
-    "related_recipes": [
-      {
-        "type": "eldrin_altar",
-        "location":"dmnr:eldrin_altar/sturdy_belt"
-      }
-    ]
-  },
-  "Belt of the Minotaur": {
-    "index": "0",
-    "category": "eldrin_altar",
-    "sections": [
-      {
-        "type": "title",
-        "value": "Belt of the Minotaur"
-      },
-      {
-        "type": "text",
-        "value": "",
-        "json": [
-          {
-            "text": "A Major Attack, but at what cost?!\n\nWith this belt I deal double damage but also suffer double damage!",
-            "color": ""
-          }
-        ]
-      }
-    ],
-    "related_recipes": [
-      {
-        "type": "eldrin_altar",
-        "location":"dmnr:eldrin_altar/glass_cannon_belt"
-      }
-    ]
-  },
   "Dragon Magic": {
     "index": "1",
     "category": "artifice",

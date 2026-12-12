@@ -283,19 +283,6 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .item(STONE_RUNE_RED.get(), 2)
                 .power(2000, ALL_AFFINITIES));
 
-        save(writer, "glass_cannon_belt", eldrinAltar(ItemInit.GLASS_CANNON_BELT.get(), 4)
-                .items(BELT_BUCKLE.get(), Items.NETHERITE_SWORD, GREATER_MOTE_FIRE.get())
-                .tag(Tags.Items.GLASS)
-                .tag(Tags.Items.GLASS)
-                .item(Items.BLAZE_POWDER, 2)
-                .power(2000, Affinity.FIRE));
-
-        save(writer, "sturdy_belt", eldrinAltar(ItemInit.STURDY_BELT.get(), 4)
-                .items(BELT_BUCKLE.get(), Items.SHIELD, Items.NETHERITE_INGOT, GREATER_MOTE_EARTH.get())
-                .item(Items.OBSIDIAN, 2)
-                .tag(ItemTags.WOOL)
-                .tag(ItemTags.WOOL)
-                .power(2000, Affinity.EARTH));
     }
 
     private void charms(Consumer<FinishedRecipe> writer) {
@@ -655,14 +642,6 @@ public class ModRecipeProvider extends MnaRecipeProvider {
         save(writer, distillation(ItemInit.BELT_OF_LIFE_GREATER.get())
                 .admixture("healing", 96).admixture("blood", 48).admixture("protection", 32).admixture("adornment", 8)
                 .essentia("rubedo", 12));
-
-        save(writer, distillation(ItemInit.GLASS_CANNON_BELT.get())
-                .admixture("violence", 48).admixture("destruction", 24).admixture("crystal", 16)
-                .admixture("adornment", 5).essentia("citrinitas", 6));
-
-        save(writer, distillation(ItemInit.STURDY_BELT.get())
-                .admixture("protection", 64).admixture("permanence", 24).admixture("stone", 16)
-                .admixture("adornment", 5).essentia("citrinitas", 6));
 
         save(writer, distillation(ItemInit.REVENGE_CHARM_DMG.get())
                 .admixture("violence", 16).admixture("trap", 8).admixture("protection", 8).admixture("instrument", 2)

@@ -8,7 +8,6 @@ import de.joh.dmnr.common.dragonmagic.EnderguardAmuletDragonMagic;
 import de.joh.dmnr.common.item.*;
 import de.joh.dmnr.common.effects.beneficial.ElytraMobEffect;
 import de.joh.dmnr.common.init.ItemInit;
-import de.joh.dmnr.common.util.CurioFamilies;
 import de.joh.dmnr.common.util.FactionArmorColors;
 import de.joh.dmnr.common.util.TimeAccelerationData;
 import de.joh.dmnr.networking.ModMessages;
@@ -31,7 +30,6 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.event.CurioEquipEvent;
 
 /**
  * These event handlers take care of processing events which are on the server and client. (No damage events)
@@ -147,15 +145,6 @@ public class CommonEventHandler {
     @SubscribeEvent
     public static void onEnderManAnger(EnderManAngerEvent event) {
         EnderguardAmuletDragonMagic.eventHandleEnderManAnger(event);
-    }
-
-    /**
-     * Only one curio of each family can be worn at a time.
-     * @see CurioFamilies
-     */
-    @SubscribeEvent
-    public static void onCurioEquip(CurioEquipEvent event) {
-        CurioFamilies.eventHandleEquip(event);
     }
 
     /**

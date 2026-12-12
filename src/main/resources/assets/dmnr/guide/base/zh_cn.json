@@ -761,56 +761,6 @@
       }
     ]
   },
-  "Belt of the Centaur": {
-    "index": "0",
-    "category": "eldrin_altar",
-    "sections": [
-      {
-        "type": "title",
-        "value": "牛头人腰带"
-      },
-      {
-        "type": "text",
-        "value": "",
-        "json": [
-          {
-            "text": "减小承受伤害，但代价是什么呢？\n\n有了这条腰带，我承受一半的伤害，但也只造成一半的伤害！"
-          }
-        ]
-      }
-    ],
-    "related_recipes": [
-      {
-        "type": "eldrin_altar",
-        "location": "dmnr:eldrin_altar/sturdy_belt"
-      }
-    ]
-  },
-  "Belt of the Minotaur": {
-    "index": "0",
-    "category": "eldrin_altar",
-    "sections": [
-      {
-        "type": "title",
-        "value": "人马腰带"
-      },
-      {
-        "type": "text",
-        "value": "",
-        "json": [
-          {
-            "text": "一次重大攻击，但代价是什么呢？\n\n有了这条腰带，我造成双倍伤害，但也承受双倍伤害！"
-          }
-        ]
-      }
-    ],
-    "related_recipes": [
-      {
-        "type": "eldrin_altar",
-        "location": "dmnr:eldrin_altar/glass_cannon_belt"
-      }
-    ]
-  },
   "Amulet of Curse Protection": {
     "index": "1",
     "category": "artifice",

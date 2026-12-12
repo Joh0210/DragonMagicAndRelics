@@ -33,8 +33,6 @@ public class DamageEventHandler {
     /**
      * Processing of the damage boost and damage resistance upgrades.
      * Casts a spell on the player or the source when the wearer of the Dragon Mage Armor takes damage.
-     * <br> - Glass Cannon Belt
-     * <br> - Sturdy Belt
      * <br> - Amulet of the Battlemage (Dragon Magic)
      * <br> - Witherguard Amulet (Dragon Magic)
      */
@@ -47,13 +45,7 @@ public class DamageEventHandler {
         BattlemageAmuletDragonMagic.eventHandleMeleeDamage(event);
         WitherguardAmuletDragonMagic.eventHandleWitherAttacker(event);
 
-        if (OcelotCurioItem.eventHandleKineticProtection(event)){
-            return;
-        }
-
-        if(IDamageAdjustmentItem.eventHandleDamageAdjustment(event)){
-            return;
-        }
+        OcelotCurioItem.eventHandleKineticProtection(event);
     }
 
     @SubscribeEvent

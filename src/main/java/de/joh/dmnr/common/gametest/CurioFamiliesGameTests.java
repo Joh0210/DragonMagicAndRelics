@@ -2,7 +2,7 @@ package de.joh.dmnr.common.gametest;
 
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.init.ItemInit;
-import de.joh.dmnr.common.util.CurioFamilies;
+import de.joh.tnl.api.item.CurioFamilies;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;

@@ -2,6 +2,7 @@ package de.joh.dmnr.common.item;
 
 import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.tnl.api.item.BaseDragonMagicItem;
+import de.joh.tnl.api.item.IDamageAdjustmentItem;
 import de.joh.dmnr.DragonMagicAndRelics;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

@@ -889,58 +889,6 @@
       }
     ]
   },
-  "Belt of the Centaur": {
-    "index": "0",
-    "category": "eldrin_altar",
-    "sections": [
-      {
-        "type": "title",
-        "value": "켄타우로스의 허리띠"
-      },
-      {
-        "type": "text",
-        "value": "",
-        "json": [
-          {
-            "text": "피해는 줄어듭니다. 하지만 그 대가는?!\n\n이 허리띠를 착용하면 받는 피해가 절반으로 줄어들지만, 내가 주는 피해도 절반으로 줄어듭니다!",
-            "color": ""
-          }
-        ]
-      }
-    ],
-    "related_recipes": [
-      {
-        "type": "eldrin_altar",
-        "location": "dmnr:eldrin_altar/sturdy_belt"
-      }
-    ]
-  },
-  "Belt of the Minotaur": {
-    "index": "0",
-    "category": "eldrin_altar",
-    "sections": [
-      {
-        "type": "title",
-        "value": "미노타우로스의 허리띠"
-      },
-      {
-        "type": "text",
-        "value": "",
-        "json": [
-          {
-            "text": "강력한 공격입니다. 하지만 그 대가는?!\n\n이 허리띠를 착용하면 내가 주는 피해가 두 배가 되지만, 받는 피해도 두 배가 됩니다!",
-            "color": ""
-          }
-        ]
-      }
-    ],
-    "related_recipes": [
-      {
-        "type": "eldrin_altar",
-        "location": "dmnr:eldrin_altar/glass_cannon_belt"
-      }
-    ]
-  },
   "Amulet of Curse Protection": {
     "index": "1",
     "category": "artifice",
