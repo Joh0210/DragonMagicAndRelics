@@ -67,7 +67,7 @@ public class DefenseBraceletItem extends BaseDragonMagicItem implements ICurioIt
 
     @Override
     public boolean canAdjustDefending(LivingHurtEvent event, Player defender, ItemStack damageAdjustmentItem) {
-        // Only the first equipped Bracelet of Defense applies the reduction, so several bracelets do not stack
+        // Only one Bracelet of Defense can be worn at a time (see CurioFamilies), so the reduction does not stack
         return CommonConfig.DEFENSE_BRACELET_DM_DAMAGE_REDUCTION.get() > 0 && hasDragonMagic(defender);
     }
 

@@ -4,6 +4,7 @@ import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.item.*;
 import de.joh.dmnr.common.item.spellstoring.RingOfCooldownSpellStoringItem;
 import de.joh.dmnr.common.item.spellstoring.RingOfNormalSpellStoringItem;
+import de.joh.dmnr.common.util.CurioFamilies;
 import de.joh.tnl.api.item.CurioRegistry;
 import de.joh.tnl.api.item.CurioSlot;
 import net.minecraft.world.item.ArmorItem;
@@ -111,6 +112,8 @@ public class ItemInit {
     /**
      * Registers an item that can be equipped in the given Curios slot. The data generators add it to the item tag of
      * the slot, and they fail for every ICurioItem that is registered without a slot.
+     * <br> An entity can only wear one curio of each family; unless listed otherwise in {@link CurioFamilies}, the
+     * curio forms a family on its own.
      */
     private static RegistryObject<Item> registerCurio(String name, CurioSlot slot, Supplier<? extends Item> item) {
         return CURIOS.register(name, slot, item);

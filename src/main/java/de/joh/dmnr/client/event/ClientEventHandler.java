@@ -3,6 +3,7 @@ package de.joh.dmnr.client.event;
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.client.item.WingRenderLayer;
 import de.joh.dmnr.common.item.IWingItem;
+import de.joh.dmnr.common.util.CurioFamilies;
 import de.joh.dmnr.networking.ModMessages;
 import de.joh.dmnr.networking.packet.ToggleFlightC2SPacket;
 import de.joh.dmnr.common.init.KeybindInit;
@@ -10,6 +11,7 @@ import de.joh.dmnr.networking.packet.UseRingOfSpellStoringC2SPacket;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import top.theillusivec4.caelus.api.RenderCapeEvent;
@@ -45,6 +47,15 @@ public class ClientEventHandler {
             if (!IWingItem.getVisibleWingItem(player, WingRenderLayer.getCapeTexture(player) != null).isEmpty()) {
                 event.setCanceled(true);
             }
+        }
+
+        /**
+         * Tells the player which curios cannot be worn together.
+         * @see CurioFamilies
+         */
+        @SubscribeEvent
+        public static void onItemTooltip(ItemTooltipEvent event) {
+            CurioFamilies.appendTooltip(event.getItemStack(), event.getToolTip());
         }
     }
 }

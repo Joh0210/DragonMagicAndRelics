@@ -295,6 +295,8 @@
   "tooltip.dmnr.armor.tooltip.spell.other": "Offensive Spell: ",
   "tooltip.dmnr.armor.tooltip.spell.self": "Defensive Spell: ",
   "tooltip.dmnr.weatherferystaff.how_to_change" : "Press §eSHIFT§r and §eSCROLL§r to change",
+  "tooltip.dmnr.unique_curio": "Only one can be worn as a curio at a time.",
+  "tooltip.dmnr.unique_curio.family": "Cannot be worn as a curio together with %s.",
 
   "dmnr:shapes/friends": "Target Ally",
   "dmnr:shapes/friends.desc.range": "The Radius in which my friends will be affected",
