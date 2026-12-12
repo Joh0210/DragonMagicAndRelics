@@ -115,6 +115,13 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    maven {
+        // TerraBlender (required by M&A 4.0+)
+        url "https://maven.minecraftforge.net/"
+        content {
+            includeGroup "com.github.glitchfiend"
+        }
+    }
 }
 
 dependencies {
@@ -134,7 +141,9 @@ dependencies {
 
     // M&A and its API
     implementation fg.deobf("curse.maven:mna-406360:${mna_version}")
-    runtimeOnly fg.deobf("curse.maven:magichem-982204:${magichem_version}")
+    runtimeOnly fg.deobf("com.github.glitchfiend:TerraBlender-forge:${minecraft_version}-${terrablender_version}") // required by M&A 4.0+
+    // MagiChem 0.5.1 crashes with M&A 4.0 (com.mna.blocks.artifice.EldrinConduitBlock was moved); re-enable once MagiChem is updated
+    // runtimeOnly fg.deobf("curse.maven:magichem-982204:${magichem_version}")
     runtimeOnly fg.deobf("curse.maven:jei-238222:${jei_version}")
     // compileOnly "com.mithion:mna:${mna_version}:api" //api, compilation only
 //    implementation fg.deobf("com.mithion:mna-forge-1.20.1:${mna_version}:all") //mod itself, deobf for runtime

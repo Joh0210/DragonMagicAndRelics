@@ -36,7 +36,6 @@ import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import top.theillusivec4.curios.api.SlotTypePreset;
 
-import java.util.List;
 
 /**
  * This spell deals physical damage to opponents, some of which can be absorbed by armor.
@@ -131,11 +130,6 @@ public class ForceDamageComponent extends SpellEffect implements IDamageComponen
     @Override
     public SpellPartTags getUseTag() {
         return SpellPartTags.HARMFUL;
-    }
-
-    @Override
-    public List<Affinity> getValidTinkerAffinities() {
-        return List.of(Affinity.EARTH);
     }
 
     public static void flingTarget(LivingEntity target, Vec3 direction, float strength, float kbResistFactor) {
