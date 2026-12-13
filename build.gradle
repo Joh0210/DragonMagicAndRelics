@@ -155,6 +155,11 @@ repositories {
         url = 'https://maven.ithundxr.dev/mirror/'
         content { includeGroup 'com.tterrag.registrate' }
     }
+    maven {
+        name = 'Forge'
+        url = 'https://maven.minecraftforge.net/'
+        content { includeGroup 'com.github.glitchfiend' }
+    }
     mavenCentral {
         content {
             includeGroup 'org.appliedenergistics'
@@ -195,9 +200,13 @@ dependencies {
 
     // Optional mods, development runs only
     // MagiChem registers its data generators on every data run, which fails ("Duplicate provider: Item Models: magichem").
-    modLocalGameRuntime "curse.maven:magichem-982204:${magichem_version}"
+    // MagiChem 0.5.1 crashes with M&A 4.0 (com.mna.blocks.artifice.EldrinConduitBlock was moved); re-enable once MagiChem is updated
+    // modLocalGameRuntime "curse.maven:magichem-982204:${magichem_version}"
     magichemData "curse.maven:magichem-982204:${magichem_version}"
     modLocalRuntime "curse.maven:jei-238222:${jei_version}"
+
+    // Development runs only: TerraBlender is required by M&A 4.0+
+    modLocalRuntime "com.github.glitchfiend:TerraBlender-forge:${minecraft_version}-${terrablender_version}"
 }
 
 // Expands the properties below into the files in src/main/templates (mods.toml, pack.mcmeta).

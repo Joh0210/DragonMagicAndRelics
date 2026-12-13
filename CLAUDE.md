@@ -31,13 +31,13 @@ Guidance for Claude Code when working in this repository.
 | Java | 17 (toolchain, provisioned automatically); Gradle itself runs on Java 17–24 |
 | Mappings | Official Mojang mappings + Parchment `2023.09.03` (1.20.1) |
 | Required dependencies | Mana and Artifice (`mna`), Curios, Caelus, GeckoLib 4.2.2, Tomes And Libs (`tnl`) |
-| Optional | MagiChem (recipes only, generated: distillation and sublimation), Applied Energistics 2 and Create (code integrations in `de.joh.dmnr.compat`), JEI (development runs only) |
+| Optional | MagiChem (recipes only, generated: distillation and sublimation), Applied Energistics 2 and Create (code integrations in `de.joh.dmnr.compat`), JEI and TerraBlender (required by M&A 4.0+) (development runs only) |
 
 ### Build configuration
 
 - `gradle.properties` is the **single source of truth** for all versions and mod metadata. `*_version` is the artifact used in development, `*_version_range` the range written into `mods.toml` (`mna_version`, `magichem_version`, `jei_version` are CurseMaven file IDs).
 - `src/main/templates/META-INF/mods.toml` and `src/main/templates/pack.mcmeta` are templates. The `generateModMetadata` task in `build.gradle` expands their `${...}` placeholders; every placeholder must be listed in its `replaceProperties` map. Never put `META-INF/mods.toml` or `pack.mcmeta` into `src/main/resources`.
-- Mod dependencies are declared with the remapping configurations `modImplementation`, `modCompileOnly`, `modRuntimeOnly`, `modLocalRuntime` (development runs only) and `modLocalGameRuntime` (development runs except `runData`, for mods whose own data generators break it, currently MagiChem). `magichemData` only resolves the MagiChem jar as a file for `runData` (see "MagiChem recipes"). They are **not transitive**; every required mod has to be listed explicitly. Every repository has a `content { includeGroup ... }` filter.
+- Mod dependencies are declared with the remapping configurations `modImplementation`, `modCompileOnly`, `modRuntimeOnly`, `modLocalRuntime` (development runs only) and `modLocalGameRuntime` (development runs except `runData`, for mods whose own data generators break it, meant for MagiChem, which is currently disabled because 0.5.1 crashes with M&A 4.0). `magichemData` only resolves the MagiChem jar as a file for `runData` (see "MagiChem recipes"). They are **not transitive**; every required mod has to be listed explicitly. Every repository has a `content { includeGroup ... }` filter.
 - A new required mod needs: version + range in `gradle.properties`, a dependency in `build.gradle`, an entry in the `replaceProperties` map and a `[[dependencies.${mod_id}]]` block in the `mods.toml` template.
 - There is no Mixin setup. If a Mixin ever becomes necessary, it needs the Mixin annotation processor, a `mixin { }` block and the `MixinConfigs` manifest attribute (see the ModDevGradle `LEGACY.md`).
 
