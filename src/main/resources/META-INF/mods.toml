@@ -24,7 +24,7 @@ A mod to expand your magic to compete with gods!
 [[dependencies.dmnr]]
    modId="mna"
    mandatory=true
-   versionRange="[3.1.11,)"
+   versionRange="[4.0.1,)"
    ordering="NONE"
    side="BOTH"
 

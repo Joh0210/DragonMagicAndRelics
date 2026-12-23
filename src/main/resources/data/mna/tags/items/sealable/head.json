@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "dmnr:abyssal_dragon_mage_helmet",
+    "dmnr:arch_dragon_mage_helmet",
+    "dmnr:infernal_dragon_mage_helmet",
+    "dmnr:wild_dragon_mage_helmet"
+  ]
+}
