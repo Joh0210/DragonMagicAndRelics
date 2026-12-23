@@ -4,6 +4,7 @@ import com.mna.api.items.IRelic;
 import com.mna.tools.TeleportHelper;
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.init.ItemInit;
+import de.joh.dmnr.common.util.CommonConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -69,6 +70,11 @@ public class KeyOfHomestead extends Item implements IRelic {
         if(world.getServer() != null && stack != ItemStack.EMPTY) {
             if(!user.isShiftKeyDown()) {
                 if(user instanceof Player player) {
+                    if(!this.isTargetDimensionAllowed(player, stack)){
+                        player.displayClientMessage(Component.translatable("item.dmnr.key_of_homestead.other_dimension"), true);
+                        return super.finishUsingItem(stack, world, user);
+                    }
+
                     if(this.targetsBack(stack)){
                         this.tpBack(player, stack);
                         this.removeBackV3(stack);
@@ -77,7 +83,11 @@ public class KeyOfHomestead extends Item implements IRelic {
                         this.saveBackV3(player, stack);
                         this.tpHome(player);
                     }
-                    player.getCooldowns().addCooldown(this, 100);
+
+                    int cooldown = CommonConfig.KEY_OF_HOMESTEAD_COOLDOWN.get();
+                    if(cooldown > 0){
+                        player.getCooldowns().addCooldown(this, cooldown * 20);
+                    }
                 }
             }
         }
@@ -160,6 +170,23 @@ public class KeyOfHomestead extends Item implements IRelic {
     private boolean targetsBack(@NotNull ItemStack stack){
         CompoundTag tag = stack.getTag();
         return  tag != null && tag.contains(TP_TAG_X) && tag.contains(TP_TAG_Y) && tag.contains(TP_TAG_Z) && tag.contains(TP_TAG_LEVEL);
+    }
+
+    /**
+     * @return Can the key teleport the player to its target (the return point or the home of the player), or is the
+     * target in another dimension although the config forbids it?
+     */
+    private boolean isTargetDimensionAllowed(@NotNull Player user, @NotNull ItemStack stack){
+        if(CommonConfig.KEY_OF_HOMESTEAD_CROSS_DIMENSION.get()){
+            return true;
+        }
+
+        ResourceKey<Level> currentDimension = user.level().dimension();
+        CompoundTag tag = stack.getTag();
+        if(tag != null && this.targetsBack(stack)){
+            return currentDimension.location().toString().equals(tag.getString(TP_TAG_LEVEL));
+        }
+        return !(user instanceof ServerPlayer serverPlayer) || serverPlayer.getRespawnDimension() == currentDimension;
     }
 
     private void saveBackV3(@NotNull Player user, @NotNull ItemStack stack){

@@ -1,6 +1,7 @@
 package de.joh.dmnr.common.item;
 
 import com.mna.api.items.IRelic;
+import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.tnl.api.item.IDamageAdjustmentItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -44,7 +45,7 @@ public class BattleMageRingItem extends Item implements IDamageAdjustmentItem, I
         attack = Math.max(1, attack);
 
         // shift default value of the attack from 1 to 0;
-        return amount * (1.0f + (attack-1.0f)/15.0f);
+        return amount * (1.0f + (attack - 1) * CommonConfig.BATTLE_MAGE_RING_BONUS.get().floatValue() / 100.0f);
     }
 
     @OnlyIn(Dist.CLIENT)

@@ -47,6 +47,7 @@ import java.util.stream.Stream;
  * Every Transposer remembers the player who placed it. Nothing is swapped unless the owners of both Transposers may
  * break every block in both areas, so claim and protection mods can prevent a transposition. If enabled in the config,
  * both Transposers must also have the same owner.
+ * <br>After a transposition, both Transposers pause for the time set in the config.
  * @see de.joh.dmnr.common.block.TransposerBlock
  * @see TranspositionHelper
  * @author Joh0210
@@ -64,6 +65,7 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
 
     private static final String TAG_INVENTORY = "inventory";
     private static final String TAG_OWNER = "owner";
+    private static final String TAG_LAST_TRANSPOSITION = "last_transposition";
 
     private final ItemStackHandler inventory = createInventory(this::onInventoryChanged);
 
@@ -75,6 +77,9 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
 
     // Set while the Transposer takes part in a transposition, the moved blocks can't activate it then
     private boolean transposing = false;
+
+    // Game time of the last transposition the Transposer took part in, negative if there was none
+    private long lastTransposition = -1;
 
     // Only the server can check the other Transposer, and the size of the area depends on its config.
     private final ContainerData data = new ContainerData() {
@@ -296,7 +301,22 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
         if (CommonConfig.TRANSPOSER_REQUIRE_SAME_OWNER.get() && !isSameOwner(owner, other.owner)) {
             return TransposerStatus.DIFFERENT_OWNER;
         }
+        if (isPaused() || other.isPaused()) {
+            return TransposerStatus.PAUSED;
+        }
         return TransposerStatus.READY;
+    }
+
+    /**
+     * @return whether the Transposer took part in a transposition so recently that it can't swap again yet
+     */
+    private boolean isPaused() {
+        if (level == null || lastTransposition < 0) {
+            return false;
+        }
+        long elapsed = level.getGameTime() - lastTransposition;
+        // negative if the block was moved into a world with an earlier game time
+        return elapsed >= 0 && elapsed < CommonConfig.TRANSPOSER_PAUSE.get();
     }
 
     /**
@@ -324,6 +344,7 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
      * Afterwards, both Transposers need a new rising redstone signal: once every block is in its new place, they adopt
      * their signal without being activated. Otherwise a moved redstone block (or a lever, ...) that powers the other
      * Transposer would swap the areas back and forth forever.
+     * <br>Both Transposers also pause for the time set in the config. Signals during the pause are ignored.
      * <br>Both Transposers show the transposition with particles (see {@link TransposerBlock#triggerEvent}) and a sound.
      * @return whether the areas were swapped
      */
@@ -352,6 +373,8 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
             transposing = false;
             other.transposing = false;
         }
+        startPause();
+        other.startPause();
         adoptRedstoneSignal(serverLevel, worldPosition);
         adoptRedstoneSignal(serverLevel, other.worldPosition);
         for (BlockPos transposer : List.of(worldPosition, other.worldPosition)) {
@@ -359,6 +382,13 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
             serverLevel.playSound(null, transposer.above(radius + 1), SFX.Spell.Impact.Single.ENDER, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return true;
+    }
+
+    private void startPause() {
+        if (level != null) {
+            lastTransposition = level.getGameTime();
+            setChanged();
+        }
     }
 
     private static void adoptRedstoneSignal(ServerLevel level, BlockPos transposer) {
@@ -388,6 +418,9 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
         if (owner != null) {
             pTag.put(TAG_OWNER, NbtUtils.writeGameProfile(new CompoundTag(), owner));
         }
+        if (lastTransposition >= 0) {
+            pTag.putLong(TAG_LAST_TRANSPOSITION, lastTransposition);
+        }
     }
 
     @Override
@@ -395,6 +428,7 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
         super.load(pTag);
         inventory.deserializeNBT(pTag.getCompound(TAG_INVENTORY));
         owner = pTag.contains(TAG_OWNER) ? NbtUtils.readGameProfile(pTag.getCompound(TAG_OWNER)) : null;
+        lastTransposition = pTag.contains(TAG_LAST_TRANSPOSITION) ? pTag.getLong(TAG_LAST_TRANSPOSITION) : -1;
     }
 
     @Override

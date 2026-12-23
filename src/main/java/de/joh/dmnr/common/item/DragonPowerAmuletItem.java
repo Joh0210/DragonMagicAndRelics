@@ -1,6 +1,7 @@
 package de.joh.dmnr.common.item;
 
 import de.joh.tnl.api.item.BaseDragonMagicItem;
+import de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect;
 import de.joh.dmnr.common.init.EffectInit;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -59,7 +60,11 @@ public class DragonPowerAmuletItem extends BaseDragonMagicItem implements ICurio
     @OnlyIn(Dist.CLIENT)
     @Override
     public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.dmnr.amulet_of_dragon_power.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+        int level = 2; // Sorcerers Pride II
+        tooltip.add(Component.translatable("item.dmnr.amulet_of_dragon_power.description",
+                SorcerersPrideMobEffect.getMagnitudeBoost(level),
+                ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(SorcerersPrideMobEffect.getDamageBoost(level)),
+                SorcerersPrideMobEffect.getDurationBoost(level)).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         super.appendHoverText(stack, world, tooltip, flag);
     }

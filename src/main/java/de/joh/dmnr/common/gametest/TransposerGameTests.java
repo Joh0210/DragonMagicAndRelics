@@ -10,8 +10,11 @@ import de.joh.dmnr.common.init.BlockInit;
 import de.joh.dmnr.common.util.CommonConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -42,6 +45,8 @@ import java.util.function.Consumer;
 public class TransposerGameTests {
     private static final String TEMPLATE = "empty";
     private static final int TIMEOUT = 100;
+    // Its tests run without the pause after a transposition, which would hide unwanted transpositions
+    private static final String BATCH_WITHOUT_PAUSE = "dmnr_transposer_without_pause";
 
     private static final BlockPos FIRST = new BlockPos(1, 1, 1);
     private static final BlockPos SECOND = new BlockPos(5, 1, 5);
@@ -50,6 +55,19 @@ public class TransposerGameTests {
 
     private static final GameProfile ALICE = testProfile("Alice");
     private static final GameProfile BOB = testProfile("Bob");
+
+    private static int configuredPause;
+
+    @BeforeBatch(batch = BATCH_WITHOUT_PAUSE)
+    public static void disablePause(ServerLevel level) {
+        configuredPause = CommonConfig.TRANSPOSER_PAUSE.get();
+        CommonConfig.TRANSPOSER_PAUSE.set(0);
+    }
+
+    @AfterBatch(batch = BATCH_WITHOUT_PAUSE)
+    public static void restorePause(ServerLevel level) {
+        CommonConfig.TRANSPOSER_PAUSE.set(configuredPause);
+    }
 
     @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT)
     public static void checksBothOwnersInBothAreas(GameTestHelper helper) {
@@ -80,18 +98,47 @@ public class TransposerGameTests {
 
         helper.assertTrue(transposer.transpose(), "The transposition failed without protection");
         helper.assertBlockPresent(Blocks.GOLD_BLOCK, SECOND.above());
-        assertStatus(helper, transposer, TransposerStatus.READY);
+        withPause(0, () -> assertStatus(helper, transposer, TransposerStatus.READY));
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT)
+    public static void pausesAfterTransposition(GameTestHelper helper) {
+        int pause = 20;
+        TransposerBlockEntity transposer = setUp(helper);
+        TransposerBlockEntity other = bindSecondToFirst(helper);
+        helper.setBlock(FIRST.above(), Blocks.GOLD_BLOCK);
+
+        Runnable assertPaused = () -> withPause(pause, () -> {
+            for (TransposerBlockEntity paused : List.of(transposer, other)) {
+                helper.assertFalse(paused.transpose(), "A Transposer swapped during the pause");
+                assertStatus(helper, paused, TransposerStatus.PAUSED);
+            }
+            helper.assertBlockPresent(Blocks.GOLD_BLOCK, SECOND.above());
+        });
+
+        withPause(pause, () -> helper.assertTrue(transposer.transpose(), "The first transposition failed"));
+        assertPaused.run();
+        // The pause survives a restart
+        transposer.load(transposer.saveWithoutMetadata());
+        assertPaused.run();
+        withPause(0, () -> assertStatus(helper, transposer, TransposerStatus.READY));
+
+        helper.runAfterDelay(pause - 1, assertPaused);
+        helper.runAfterDelay(pause, () -> {
+            withPause(pause, () -> {
+                assertStatus(helper, transposer, TransposerStatus.READY);
+                helper.assertTrue(other.transpose(), "The transposition failed after the pause");
+            });
+            helper.assertBlockPresent(Blocks.GOLD_BLOCK, FIRST.above());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT, batch = BATCH_WITHOUT_PAUSE)
     public static void movedRedstoneDoesNotSwapBack(GameTestHelper helper) {
         setUp(helper);
-        // Both Transposers are bound to each other
-        TransposerBlockEntity other = (TransposerBlockEntity) helper.getBlockEntity(SECOND);
-        ItemStack rune = new ItemStack(ItemInit.RUNE_MARKING.get());
-        ItemInit.RUNE_MARKING.get().setLocation(rune, helper.absolutePos(FIRST), Direction.UP);
-        other.getInventory().setStackInSlot(TransposerBlockEntity.SLOT_RUNE, rune);
+        bindSecondToFirst(helper);
 
         // Activates the first Transposer, and powers the second one once it is moved
         helper.setBlock(FIRST.above(), Blocks.REDSTONE_BLOCK);
@@ -305,6 +352,31 @@ public class TransposerGameTests {
         transposer.getInventory().setStackInSlot(TransposerBlockEntity.SLOT_RUNE, rune);
         transposer.getInventory().setStackInSlot(TransposerBlockEntity.SLOT_FOCUS, new ItemStack(ItemInit.RITUAL_FOCUS_MINOR.get()));
         return transposer;
+    }
+
+    /**
+     * Gives the second Transposer a rune bound to the first one, so both are bound to each other.
+     * @return the second Transposer
+     */
+    private static TransposerBlockEntity bindSecondToFirst(GameTestHelper helper) {
+        TransposerBlockEntity other = (TransposerBlockEntity) helper.getBlockEntity(SECOND);
+        ItemStack rune = new ItemStack(ItemInit.RUNE_MARKING.get());
+        ItemInit.RUNE_MARKING.get().setLocation(rune, helper.absolutePos(FIRST), Direction.UP);
+        other.getInventory().setStackInSlot(TransposerBlockEntity.SLOT_RUNE, rune);
+        return other;
+    }
+
+    /**
+     * Runs the code with another pause after a transposition in the config.
+     */
+    private static void withPause(int ticks, Runnable test) {
+        int previous = CommonConfig.TRANSPOSER_PAUSE.get();
+        CommonConfig.TRANSPOSER_PAUSE.set(ticks);
+        try {
+            test.run();
+        } finally {
+            CommonConfig.TRANSPOSER_PAUSE.set(previous);
+        }
     }
 
     private static GameProfile testProfile(String name) {

@@ -32,7 +32,8 @@ import net.minecraft.world.level.block.Block;
 /**
  * This spell accelerates the time of the targeted block: its block entity (furnace, machine, ...) is ticked additionally,
  * with Precision also its random ticks (crops, saplings, ...).
- * <br> - MAGNITUDE: every level doubles the speed (the maximum is set in the spell part config of M&A)
+ * <br> - MAGNITUDE: every level multiplies the speed by the factor of the config, by default it doubles it (the maximum
+ * Magnitude is set in the spell part config of M&A)
  * <br> - DURATION: duration of the acceleration
  * <br> - PRECISION: also accelerates the random ticks, very expensive
  * <br> Afterwards the caster suffers from Chrono Exhaustion, which prevents casting it (and Chrono Anchor) again directly.
@@ -73,9 +74,7 @@ public class AccelerateTimeComponent extends SpellEffect {
             return ComponentApplicationResult.FAIL;
         }
 
-        // every Magnitude level doubles the speed: 2x, 4x, 8x, 16x (limited to 30 levels against an overflow)
-        int magnitude = Math.round(modificationData.getValue(Attribute.MAGNITUDE));
-        int extraTicks = (1 << Math.min(magnitude, 30)) - 1;
+        int extraTicks = getExtraTicks(Math.round(modificationData.getValue(Attribute.MAGNITUDE)));
         int durationTicks = Math.round(modificationData.getValue(Attribute.DURATION) * 20);
         TimeAccelerationData.accelerate(level, pos, extraTicks, durationTicks, randomTicks);
 
@@ -84,6 +83,15 @@ public class AccelerateTimeComponent extends SpellEffect {
             caster.addEffect(new MobEffectInstance(EffectInit.CHRONO_EXHAUSTION.get(), exhaustion * 20));
         }
         return ComponentApplicationResult.SUCCESS;
+    }
+
+    /**
+     * Every Magnitude level multiplies the speed by the factor of the config, by default 2x, 4x, 8x, 16x.
+     * @return additional ticks per game tick, at least 1 (only limited against an overflow)
+     */
+    public static int getExtraTicks(int magnitude) {
+        long speed = Math.round(Math.pow(CommonConfig.ACCELERATE_TIME_FACTOR.get(), magnitude));
+        return (int) Math.max(1, Math.min(speed, 1 << 30) - 1);
     }
 
     @Override

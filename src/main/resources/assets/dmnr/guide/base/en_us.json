@@ -345,7 +345,7 @@
         "type": "text",
         "json": [
           {
-            "text": "Before it can swap again, the signal has to turn off. Unbreakable blocks stay in place, and if either area is protected, nothing is swapped at all.\n\nThis can only be crafted by those allied with the "
+            "text": "After a swap, both Transposers pause for a moment and ignore redstone signals. Before one can swap again, its signal has to turn off. Unbreakable blocks stay in place, and if either area is protected, nothing is swapped at all.\n\nThis can only be crafted by those allied with the "
           },
           {
             "text": "Council of Wizards",

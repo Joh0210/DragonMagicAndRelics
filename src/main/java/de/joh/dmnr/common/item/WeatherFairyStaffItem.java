@@ -4,6 +4,7 @@ import com.mna.api.items.IRelic;
 import com.mna.entities.EntityInit;
 import com.mna.entities.rituals.TimeChangeBall;
 import de.joh.dmnr.api.spell.ChronomancyProgress;
+import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.tnl.api.item.IDragonMagicItem;
 import de.joh.tnl.api.item.ScrollableItem;
 import net.minecraft.ChatFormatting;
@@ -131,10 +132,12 @@ public class WeatherFairyStaffItem extends SwordItem implements ScrollableItem, 
 
     @Override
     public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
-        LightningBolt lightningbolt = EntityType.LIGHTNING_BOLT.create(attacker.level());
-        if(lightningbolt != null){
-            lightningbolt.setPos(target.position());
-            attacker.level().addFreshEntity(lightningbolt);
+        if(CommonConfig.WEATHER_FAIRY_STAFF_LIGHTNING.get()){
+            LightningBolt lightningbolt = EntityType.LIGHTNING_BOLT.create(attacker.level());
+            if(lightningbolt != null){
+                lightningbolt.setPos(target.position());
+                attacker.level().addFreshEntity(lightningbolt);
+            }
         }
 
         return super.hurtEnemy(stack, target, attacker);

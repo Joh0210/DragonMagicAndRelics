@@ -109,7 +109,8 @@ public class GuiTransposer extends AbstractContainerScreen<ContainerTransposer> 
         pGuiGraphics.drawString(font, getAreaText(), TEXT_X, ContainerTransposer.FOCUS_SLOT_Y + font.lineHeight, INFO_COLOR, false);
 
         TransposerStatus status = menu.getStatus();
-        int color = status == TransposerStatus.READY ? READY_COLOR : status.canActivate() ? WARNING_COLOR : ERROR_COLOR;
+        int color = status == TransposerStatus.READY ? READY_COLOR
+                : status.canActivate() || status == TransposerStatus.PAUSED ? WARNING_COLOR : ERROR_COLOR;
         List<FormattedCharSequence> lines = font.split(status.getText(), STATUS_WIDTH);
         for (int i = 0; i < lines.size(); i++) {
             FormattedCharSequence line = lines.get(i);

@@ -144,6 +144,67 @@ public class CommonConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> WITHERGUARD_AMULET_DM_WITHER_DURATION;
 
     /**
+     * Percentage by which every attack damage point above 1 increases the magic damage of the wearer of the Battle Mage
+     * Ring.
+     * @see de.joh.dmnr.common.item.BattleMageRingItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> BATTLE_MAGE_RING_BONUS;
+
+    /**
+     * Magnitude every level of Sorcerers Pride adds to spells. The sum of all levels is rounded.
+     * @see de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> SORCERERS_PRIDE_MAGNITUDE;
+
+    /**
+     * Damage every level of Sorcerers Pride adds to spells.
+     * @see de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> SORCERERS_PRIDE_DAMAGE;
+
+    /**
+     * Percentage by which every level of Sorcerers Pride increases the duration of spells.
+     * @see de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> SORCERERS_PRIDE_DURATION;
+
+    /**
+     * Percentage of the damage taken that the Revenge Charm: Reflect deals to the attacker.
+     * @see de.joh.dmnr.common.item.ForceRevengeCharmItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_DAMAGE;
+
+    /**
+     * Percentage of the damage taken that the Revenge Charm: Reflect (Major) deals to the attacker.
+     * @see de.joh.dmnr.common.item.ForceRevengeCharmItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_MAJOR_DAMAGE;
+
+    /**
+     * Percentage by which the damage of both Revenge Charms: Reflect increases while they have Dragon Magic.
+     * @see de.joh.dmnr.common.item.ForceRevengeCharmItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_DM_BONUS;
+
+    /**
+     * Does a hit with the Staff of the Weather Fairy summon a lightning bolt?
+     * @see de.joh.dmnr.common.item.WeatherFairyStaffItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> WEATHER_FAIRY_STAFF_LIGHTNING;
+
+    /**
+     * Seconds the Key of Homestead is on cooldown after a teleport.
+     * @see de.joh.dmnr.common.item.KeyOfHomestead
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> KEY_OF_HOMESTEAD_COOLDOWN;
+
+    /**
+     * Can the Key of Homestead teleport into another dimension?
+     * @see de.joh.dmnr.common.item.KeyOfHomestead
+     */
+    public static final ForgeConfigSpec.ConfigValue<Boolean> KEY_OF_HOMESTEAD_CROSS_DIMENSION;
+
+    /**
      * Rotation speed of the Arcane Engine in RPM (Create integration).
      * @see de.joh.dmnr.compat.create.block.EngineBlock
      */
@@ -172,6 +233,12 @@ public class CommonConfig {
      * @see AccelerateTimeComponent
      */
     public static final ForgeConfigSpec.ConfigValue<Boolean> ACCELERATE_TIME_ENABLED;
+
+    /**
+     * Factor by which every Magnitude level of Accelerate Time multiplies the speed of the block's time.
+     * @see AccelerateTimeComponent
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> ACCELERATE_TIME_FACTOR;
 
     /**
      * Can Accelerate Time accelerate random ticks (crops, saplings, ...) when Precision is used?
@@ -234,6 +301,12 @@ public class CommonConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_GREATER;
 
     /**
+     * Ticks that have to pass after a transposition before the two Transposers involved can swap again.
+     * @see de.joh.dmnr.common.block.entity.TransposerBlockEntity
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> TRANSPOSER_PAUSE;
+
+    /**
      * Does the Transposer also swap the entities in its area?
      * @see TranspositionHelper
      */
@@ -280,6 +353,26 @@ public class CommonConfig {
                 .defineInRange("Witherguard Amulet Dragon Magic Wither level:", 2, 1, 5);
         WITHERGUARD_AMULET_DM_WITHER_DURATION = BUILDER.comment("Seconds of Wither the Witherguard Amulet of Mana and Artifice inflicts on every creature that hurts its wearer while it has Dragon Magic and charge left. 0 disables this effect. The tooltip and the Codex show the default value.")
                 .defineInRange("Witherguard Amulet Dragon Magic Wither duration (seconds):", 5, 0, 60);
+        BATTLE_MAGE_RING_BONUS = BUILDER.comment("Percentage by which every attack damage point above 1 (the attack damage of an empty hand) increases the magic damage of the wearer of the Battle Mage Ring. With the default, 8 attack damage (netherite sword) result in about 47% more magic damage. There is no upper limit. 0 disables the effect.")
+                .defineInRange("Battle Mage Ring magic damage bonus per attack damage (%):", 6.67, 0.0, 1000.0);
+        SORCERERS_PRIDE_MAGNITUDE = BUILDER.comment("Magnitude every level of Sorcerers Pride adds to spells. The sum of all levels is rounded: 0.5 results in +1 at level I and II and in +2 at level III and IV. The boosts of Sorcerers Pride can exceed the maximum values of the spell part configs of Mana and Artifice. The tooltip of the Amulet of the Dragon shows the configured values, the description of the effect and the Codex show the default values.")
+                .defineInRange("Sorcerers Pride Magnitude per level:", 0.5, 0.0, 100.0);
+        SORCERERS_PRIDE_DAMAGE = BUILDER.comment("Damage every level of Sorcerers Pride adds to spells.")
+                .defineInRange("Sorcerers Pride Damage per level:", 3.0, 0.0, 1000.0);
+        SORCERERS_PRIDE_DURATION = BUILDER.comment("Percentage by which every level of Sorcerers Pride increases the duration of spells.")
+                .defineInRange("Sorcerers Pride Duration per level (%):", 30, 0, 1000);
+        REVENGE_CHARM_REFLECT_DAMAGE = BUILDER.comment("Percentage of the damage taken (before armor) that the Revenge Charm: Reflect deals to the attacker. The Codex shows the default values of both charms.")
+                .defineInRange("Revenge Charm Reflect damage (%):", 20, 0, 1000);
+        REVENGE_CHARM_REFLECT_MAJOR_DAMAGE = BUILDER.comment("Percentage of the damage taken (before armor) that the Revenge Charm: Reflect (Major) deals to the attacker.")
+                .defineInRange("Revenge Charm Reflect (Major) damage (%):", 60, 0, 1000);
+        REVENGE_CHARM_REFLECT_DM_BONUS = BUILDER.comment("Percentage by which the damage of the Revenge Charm: Reflect and its Major version increases while they have Dragon Magic. 100% doubles it, so by default the Major version deals 120% of the damage taken.")
+                .defineInRange("Revenge Charm Reflect Dragon Magic bonus (%):", 100, 0, 1000);
+        WEATHER_FAIRY_STAFF_LIGHTNING = BUILDER.comment("If true: Every hit with the Staff of the Weather Fairy summons a lightning bolt, which hurts everything around the target and can set fires.")
+                .define("Does the Staff of the Weather Fairy summon lightning bolts?", true);
+        KEY_OF_HOMESTEAD_COOLDOWN = BUILDER.comment("Seconds the Key of Homestead is on cooldown after a teleport. 0 disables the cooldown.")
+                .defineInRange("Key of Homestead cooldown (seconds):", 5, 0, 86_400);
+        KEY_OF_HOMESTEAD_CROSS_DIMENSION = BUILDER.comment("If false: The Key of Homestead only teleports within the current dimension, neither home nor back to the return point if they are in another one. The return point is kept in this case.")
+                .define("Can the Key of Homestead teleport into other dimensions?", true);
         BUILDER.pop();
 
         BUILDER.push("Create Integration Configs");
@@ -294,8 +387,10 @@ public class CommonConfig {
         BUILDER.pop();
 
         BUILDER.push("Accelerate Time Configs");
-        ACCELERATE_TIME_ENABLED = BUILDER.comment("If false: Accelerate Time can no longer be inscribed, is no longer part of the silver spells dropped as Arcane Thesis, and spells that already contain it fail. The attribute ranges and costs can be changed in the spell part configs of Mana and Artifice, e.g. the maximum Magnitude: every level doubles the speed of the block's time (1 = 2x, 2 = 4x, 3 = 8x, 4 = 16x).")
+        ACCELERATE_TIME_ENABLED = BUILDER.comment("If false: Accelerate Time can no longer be inscribed, is no longer part of the silver spells dropped as Arcane Thesis, and spells that already contain it fail. The attribute ranges and costs can be changed in the spell part configs of Mana and Artifice, e.g. the maximum Magnitude.")
                 .define("Is Accelerate Time enabled?", true);
+        ACCELERATE_TIME_FACTOR = BUILDER.comment("Factor by which every Magnitude level of Accelerate Time multiplies the speed of the block's time. 2.0 doubles it with every level (1 = 2x, 2 = 4x, 3 = 8x, 4 = 16x), 1.5 results in 2x, 2x, 3x and 5x: the speed is rounded to whole ticks and is never below 2x. Effects like Sorcerers Pride can raise the Magnitude above the maximum of the spell part config. Every additional tick costs server performance, so be careful with high values. Blocks that are already accelerated keep their speed. The spell description and the Codex show the default value.")
+                .defineInRange("Accelerate Time speed factor per Magnitude:", 2.0, 1.0, 10.0);
         ACCELERATE_TIME_RANDOM_TICKS = BUILDER.comment("If true: With Precision, Accelerate Time also accelerates random ticks (crops, saplings, ...) by the same factor.")
                 .define("Can Accelerate Time accelerate random ticks?", true);
         ACCELERATE_TIME_EXHAUSTION = BUILDER.comment("Seconds of Chrono Exhaustion the caster suffers after casting Accelerate Time. While exhausted, neither Accelerate Time nor Chrono Anchor can be cast. 0 disables it.")
@@ -319,6 +414,8 @@ public class CommonConfig {
                 .defineInRange("Transposer radius with a Lesser Mystic Focus:", 2, 0, 8);
         TRANSPOSER_RADIUS_GREATER = BUILDER.comment("Radius of the area a Transposer with a Greater Mystic Focus swaps.")
                 .defineInRange("Transposer radius with a Greater Mystic Focus:", 3, 0, 8);
+        TRANSPOSER_PAUSE = BUILDER.comment("Ticks that have to pass after a transposition before the two Transposers involved can swap again (20 ticks = 1 second). Redstone signals during the pause are ignored, so a fast redstone clock can't swap large areas all the time. 0 disables the pause.")
+                .defineInRange("Transposer pause after a transposition (ticks):", 20, 0, 72_000);
         TRANSPOSER_MOVE_ENTITIES = BUILDER.comment("If true: The Transposer also swaps the players, creatures and other entities in its area. Entities of the entity type tag dmnr:transposer_blacklist (by default the bosses) stay, like the blocks of the block tag dmnr:transposer_blacklist.")
                 .define("Does the Transposer swap entities?", true);
         TRANSPOSER_REQUIRE_SAME_OWNER = BUILDER.comment("If true: A Transposer only swaps with Transposers that were placed by the same player. Transposers that were not placed by a player (e.g. by a command) can't swap then. Independent of this option, nothing is swapped if the owner of either Transposer may not break blocks in either area (claims of protection mods, wards of Mana and Artifice, ...).")

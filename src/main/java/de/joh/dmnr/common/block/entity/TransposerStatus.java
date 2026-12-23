@@ -28,6 +28,8 @@ public enum TransposerStatus {
     NO_TRANSPOSER,
     /** The config requires the same owner, but the other Transposer was placed by another player (or not by a player). */
     DIFFERENT_OWNER,
+    /** One of the Transposers has just taken part in a transposition, see the pause in the config. */
+    PAUSED,
     /**
      * Only shown in the GUI: the last activation was prevented, since an owner may not change one of the areas.
      * @see TransposerBlockEntity#getDisplayStatus
