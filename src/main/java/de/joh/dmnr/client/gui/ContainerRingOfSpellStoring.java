@@ -1,7 +1,7 @@
 package de.joh.dmnr.client.gui;
 
 import com.mna.gui.containers.HeldContainerBase;
-import com.mna.gui.containers.slots.BaseSlot;
+import com.mna.api.gui.BaseSlot;
 import com.mna.gui.containers.slots.ItemFilterSlot;
 import com.mna.inventory.ItemInventoryBase;
 import com.mna.items.filters.ItemFilterGroup;

@@ -1,7 +1,7 @@
 {
   "type": "mna:shape",
   "items": [
-    "mna:aum",
+    "mna:aum_seeds",
     "minecraft:armor_stand",
     "mna:vinteum_dust",
     "mna:infused_silk",

@@ -28,6 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
 
 /**
@@ -37,6 +38,8 @@ import java.util.stream.Stream;
 public class DataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
+        exitWithCurrentThread();
+
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
@@ -55,6 +58,32 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK))));
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, existingFileHelper));
+    }
+
+    /**
+     * Ends the JVM as soon as the data generation, which runs on the current (main) thread, is done. M&A 4.0 never shuts
+     * down the thread pool it loads its auras with, and that idle thread would keep the finished run alive forever.
+     * A failed data generation still ends with a non-zero exit code. Can be removed once M&A shuts down its pool.
+     */
+    private static void exitWithCurrentThread() {
+        Thread mainThread = Thread.currentThread();
+        AtomicBoolean failed = new AtomicBoolean();
+        mainThread.setUncaughtExceptionHandler((thread, exception) -> {
+            failed.set(true);
+            // The default handling, prints the stack trace
+            thread.getThreadGroup().uncaughtException(thread, exception);
+        });
+
+        Thread exitThread = new Thread(() -> {
+            try {
+                mainThread.join();
+            } catch (InterruptedException e) {
+                return;
+            }
+            System.exit(failed.get() ? 1 : 0);
+        }, DragonMagicAndRelics.MOD_ID + "-datagen-exit");
+        exitThread.setDaemon(true);
+        exitThread.start();
     }
 
     static List<DeferredRegister<Item>> itemRegisters() {
