@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "bottle": {
+      "parent": "dmnr:block/rift_emitter/bottle"
+    },
+    "deco": {
+      "parent": "dmnr:block/rift_emitter/deco"
+    }
+  },
+  "item_render_order": [
+    "deco",
+    "bottle"
+  ],
+  "loader": "forge:composite",
+  "textures": {
+    "particle": "mna:block/artifice/wizard_lab/inscription_table"
+  }
+}

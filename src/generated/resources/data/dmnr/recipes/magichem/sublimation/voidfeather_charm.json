@@ -1,0 +1,49 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "magichem"
+        }
+      ],
+      "recipe": {
+        "type": "magichem:sublimation",
+        "object": {
+          "count": 1,
+          "item": "dmnr:voidfeather_charm"
+        },
+        "stages": [
+          {
+            "components": [
+              {
+                "item": "mna:bed_charm"
+              },
+              {
+                "item": "minecraft:feather"
+              }
+            ],
+            "experience": 8,
+            "materia": [
+              {
+                "count": 13,
+                "item": "magichem:admixture_travel"
+              },
+              {
+                "count": 8,
+                "item": "magichem:admixture_alien"
+              },
+              {
+                "count": 6,
+                "item": "magichem:admixture_protection"
+              }
+            ]
+          }
+        ],
+        "tier": 2,
+        "wisdom": 0
+      }
+    }
+  ]
+}

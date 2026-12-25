@@ -1,0 +1,42 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "mna:mundane_amulet",
+    "minecraft:glistering_melon_slice",
+    "minecraft:golden_apple",
+    "minecraft:golden_apple",
+    "minecraft:ghast_tear",
+    "minecraft:ghast_tear",
+    "mna:stone_rune_red",
+    "mna:stone_rune_red"
+  ],
+  "output": "dmnr:regeneration_amulet",
+  "power_requirements": [
+    {
+      "affinity": "WATER",
+      "amount": 400
+    },
+    {
+      "affinity": "FIRE",
+      "amount": 400
+    },
+    {
+      "affinity": "EARTH",
+      "amount": 400
+    },
+    {
+      "affinity": "WIND",
+      "amount": 400
+    },
+    {
+      "affinity": "ARCANE",
+      "amount": 400
+    },
+    {
+      "affinity": "ENDER",
+      "amount": 400
+    }
+  ],
+  "quantity": 1,
+  "tier": 4
+}

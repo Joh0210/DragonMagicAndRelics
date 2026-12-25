@@ -1,0 +1,21 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "dmnr:revenge_charm_reflect",
+    "mna:greater_mote_arcane",
+    "mna:greater_mote_arcane",
+    "mna:greater_mote_air",
+    "minecraft:netherite_sword",
+    "minecraft:shield",
+    "mna:rune_defense"
+  ],
+  "output": "dmnr:revenge_charm_reflect_major",
+  "power_requirements": [
+    {
+      "affinity": "ARCANE",
+      "amount": 3500
+    }
+  ],
+  "quantity": 1,
+  "tier": 5
+}

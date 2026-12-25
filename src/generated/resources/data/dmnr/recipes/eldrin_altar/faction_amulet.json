@@ -1,0 +1,42 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "mna:mundane_amulet",
+    "mna:mark_of_the_council",
+    "mna:mark_of_the_fey",
+    "mna:mark_of_the_nether",
+    "mna:mark_of_the_undead",
+    "mna:greater_mote_arcane",
+    "minecraft:gold_block",
+    "minecraft:gold_block"
+  ],
+  "output": "dmnr:faction_amulet",
+  "power_requirements": [
+    {
+      "affinity": "WATER",
+      "amount": 2000
+    },
+    {
+      "affinity": "FIRE",
+      "amount": 2000
+    },
+    {
+      "affinity": "EARTH",
+      "amount": 2000
+    },
+    {
+      "affinity": "WIND",
+      "amount": 2000
+    },
+    {
+      "affinity": "ARCANE",
+      "amount": 2000
+    },
+    {
+      "affinity": "ENDER",
+      "amount": 2000
+    }
+  ],
+  "quantity": 1,
+  "tier": 5
+}

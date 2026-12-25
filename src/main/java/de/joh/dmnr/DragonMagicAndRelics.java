@@ -3,9 +3,11 @@ package de.joh.dmnr;
 import com.mna.api.guidebook.RegisterGuidebooksEvent;
 import com.mojang.logging.LogUtils;
 import de.joh.dmnr.client.init.ContainerInit;
+import de.joh.dmnr.common.dragonmagic.ExternalDragonMagicInit;
 import de.joh.dmnr.common.init.*;
 import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.dmnr.common.util.RLoc;
+import de.joh.dmnr.compat.ModCompat;
 import de.joh.dmnr.networking.ModMessages;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -41,7 +43,7 @@ public class DragonMagicAndRelics {
         BlockInit.register(eventBus);
         EffectInit.register(eventBus);
         BlockEntitieInit.register(eventBus);
-        CommandSerializerInit.register(eventBus);
+        ExternalDragonMagicInit.register(eventBus);
 
         // Only on Client?
         ContainerInit.register(eventBus);
@@ -49,6 +51,8 @@ public class DragonMagicAndRelics {
         eventBus.addListener(this::setup);
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> eventBus.register(KeybindInit.class));
+
+        ModCompat.init(eventBus, MinecraftForge.EVENT_BUS);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC, MOD_ID+"-common.toml");
 
@@ -66,7 +70,7 @@ public class DragonMagicAndRelics {
      */
     @SubscribeEvent
     public void onRegisterGuidebooks(final RegisterGuidebooksEvent event) {
-        event.getRegistry().addGuidebookPath(RLoc.create("guide"));
-        event.getRegistry().registerGuidebookCategory("dmnr_armorupgrades", RLoc.create("upgrade_seal_angel_flight"));
+        event.getRegistry().addGuidebookPath(RLoc.create("guide/base"));
+        // event.getRegistry().registerGuidebookCategory("dmnr_armorupgrades", RLoc.create("upgrade_seal_angel_flight"));
     }
 }

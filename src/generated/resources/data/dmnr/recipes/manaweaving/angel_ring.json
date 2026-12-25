@@ -1,0 +1,25 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:mundane_ring",
+    "minecraft:nether_star",
+    "mna:spectral_elytra",
+    "mna:greater_mote_air",
+    "mna:greater_mote_air",
+    "mna:greater_mote_arcane",
+    "minecraft:gold_block",
+    "minecraft:gold_block",
+    "minecraft:phantom_membrane"
+  ],
+  "output": "dmnr:angel_ring",
+  "patterns": [
+    "mna:manaweave_patterns/infinity",
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/inverted_split_triangle",
+    "mna:manaweave_patterns/infinity"
+  ],
+  "quantity": 1,
+  "requiredFaction": "mna:fey",
+  "tier": 5
+}

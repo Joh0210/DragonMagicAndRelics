@@ -1,0 +1,2661 @@
+{
+  "Rune Armor": {
+    "index": 1,
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Rune Armor"
+      },
+      {
+        "type": "text",
+        "json": [
+          {
+            "text": "Though it inherits gold's weak physical defense, its high magical potential combined with embedded amethysts allows this "
+          },
+          {
+            "text": "Rune Armor",
+            "color": "blue"
+          },
+          {
+            "text": " to channel the magic of supplementary "
+          },
+          {
+            "text": "Curios",
+            "color": "blue"
+          },
+          {
+            "text": ".\n\nThe "
+          },
+          {
+            "text": "Rune Chestplate",
+            "color": "blue"
+          },
+          {
+            "text": " alone grants an extra "
+          },
+          {
+            "text": "Necklace slot",
+            "color": "dark_purple"
+          },
+          {
+            "text": ".\n\nEquipping the full set unlocks a "
+          },
+          {
+            "text": "Set Bonus",
+            "color": "blue"
+          },
+          {
+            "text": ", granting an entirely new, universal "
+          },
+          {
+            "text": "Curio slot",
+            "color": "dark_purple"
+          },
+          {
+            "text": " to harness even more artifacts."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location": "dmnr:manaweaving/rune_helmet"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location": "dmnr:manaweaving/rune_chestplate"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location": "dmnr:manaweaving/rune_legging"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location": "dmnr:manaweaving/rune_boots"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location": "mna:manaweaving/armor/infused_thread"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location": "mna:manaweaving/intermediate/infused_silk"
+      },
+      {
+        "type": "runescribing",
+        "location": "mna:runescribing/runescribe_arcane"
+      },
+      {
+        "type": "ritual",
+        "location": "mna:rituals/forgotten_lore"
+      }
+    ]
+  },
+  "Voidfeather Charm": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Voidfeather Charm"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "After one too many accidents...",
+            "color": "",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The Voidfeather Charm prevents death from falling into the void. When the wearer falls into the void, they are safely returned to their spawn point.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/voidfeather_charm"
+      }
+    ]
+  },
+  "Brimstone Chalk": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Brimstone Chalk"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Ordinary chalk was simply too fragile for my scribbling. After snapping one too many sticks mid-incantation, I mixed some brimstone into this one. Now it survives both my temper and your clumsy hands.",
+            "color": "",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The Brimstone Chalk is an indestructible variant of regular Wizard Chalk.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/brimstone_chalk"
+      }
+    ]
+  },
+  "Brimstone Coal": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Brimstone Coal"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Regular coal? Pfft. Why waste time with mundane rocks when I can wrestle a spark straight from the fires of hell?",
+            "color": "",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Brimstone Coal is an infinite fuel source. Unlike regular coal, it never gets consumed when used in furnaces or similar fuel-based devices.\n\nIMPORTANT: Not guaranteed to be compatible with every mod.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/brimstone_coal"
+      }
+    ]
+  },
+  "Hydra Crown": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Hydra Crown"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I made this crown after studying a certain many-headed beast. Mine doesn't bite, but it shares the hydra's talent for thriving on the brink of death. Wear it, and being half-dead suddenly feels oddly empowering.",
+            "color": "",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The Hydra Crown grants increasing beneficial effects the lower your health becomes. The closer you are to death, the stronger its effects.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/hydra_crown"
+      }
+    ]
+  },
+  "Potion of Infinity": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Potion of Infinity"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I grew tired of brewing the same potion over and over... do you have any idea how dull grinding nether wart is?. So I created a bottled loop of time.",
+            "color": "",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The Potion of Infinity allows you to drink from it endlessly without being consumed. To access its container or settings, hold the GUI key (default: Left Ctrl) and right-click the pouch.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/potion_of_infinity"
+      }
+    ]
+  },
+  "Rift Emitter": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Rift Emitter"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This contraption allows me to anchor the Rift in place, keeping it open and stable.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/rift_emitter"
+      }
+    ]
+  },
+  "Transposer": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Transposer"
+      },
+      {
+        "type": "text",
+        "json": [
+          {
+            "text": "On a redstone signal, the Transposer swaps the blocks and creatures above it with those above a second Transposer in the same dimension.\n\nOnly the activated one needs a "
+          },
+          {
+            "text": "Rune of Marking",
+            "color": "blue"
+          },
+          {
+            "text": " bound to the other. Without a "
+          },
+          {
+            "text": "Mystic Focus",
+            "color": "blue"
+          },
+          {
+            "text": ", only the block right above it is swapped; a focus enlarges the area to a cube of "
+          },
+          {
+            "text": "3, 5 or 7 blocks",
+            "color": "dark_purple"
+          },
+          {
+            "text": " (Minor, Lesser, Greater)."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "json": [
+          {
+            "text": "After a swap, both Transposers pause for a moment and ignore redstone signals. Before one can swap again, its signal has to turn off. Unbreakable blocks stay in place, and if either area is protected, nothing is swapped at all.\n\nThis can only be crafted by those allied with the "
+          },
+          {
+            "text": "Council of Wizards",
+            "color": "blue"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location": "dmnr:manaweaving/transposer"
+      }
+    ]
+  },
+  "Bracelet of Spell Storing": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Bracelet of Spell Storing"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I can fuse this bracelet with a spell to use it using a keyboard shortcut",
+            "color": ""
+          },
+          {
+            "text": "(default R - \"DM&R: Use Bracelet of Spell Storing\")",
+            "italic": true
+          },
+          {
+            "text": ".\n\nTo open the bracelets inventar, press the gui key (default control), and right click with it.\n\nThere are 2 types of this bracelet:\n- ",
+            "color": ""
+          },
+          {
+            "text": "Normal: ",
+            "bold": true
+          },
+          {
+            "text": "This bracelet requires mana like any other spell and provides a short cooldown.\n- ",
+            "color": ""
+          },
+          {
+            "text": "Cooldown: ",
+            "bold": true
+          },
+          {
+            "text": "This version requires no mana, but has a significantly higher cooldown. The cooldown does not affect the normal spells.",
+            "color": ""
+          },
+          {
+            "text": "\n\nThis item does not support channeled spells!",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/ring_of_spell_storing"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/ring_of_spell_storing_cooldown"
+      }
+    ]
+  },
+  "Angel Ring": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Angel Ring"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The gods have looked down on me long enough. It is time for me to rise up and challenge them.",
+            "color": "",
+            "italic": true
+          },
+          {
+            "text": "With this ring, I can fly through the air like one of their angels, without having to remove my armor.",
+            "color": ""
+          },
+          {
+            "text": "The flight speed is affected by the Speed and Slowness effects.",
+            "color": ""
+          },
+          {
+            "text": "It can only be crafted by those that have aligned themselves with the "
+          },
+          {
+            "text": "Faerie Courts",
+            "color": "dark_green"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/angel_ring"
+      }
+    ]
+  },
+  "Disappearing Tiara": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Disappearing Tiara"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "*Burglar Music starts playing\n\n",
+            "color": "",
+            "italic": true
+          },
+          {
+            "text": "As easy to say, as to do: Shift -> Invisibility\n\n",
+            "color": ""
+          },
+          {
+            "text": "It can only be crafted by those that have aligned themselves with the "
+          },
+          {
+            "text": "Faerie Courts",
+            "color": "dark_green"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/disappearing_tiara"
+      }
+    ]
+  },
+  "Ocelot Ring": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ocelot Ring"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "No cats were harmed in the making of this ring. Only faux fur was used.\n\n",
+            "color": "",
+            "italic": true
+          },
+          {
+            "text": "Your movement will be greatly accelerated.If you run for longer than 5 seconds, an even more extreme boost will be added. Since you always land on your feet, you take less fall damage. You also get a step assist and a small jump boost.\n\n Each bonus is increased with higher item tiers.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/ocelot_ring_minor"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/ocelot_ring"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/ocelot_ring_greater"
+      }
+    ]
+  },
+  "Ring of Whirlwinds": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ring of Whirlwinds"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Why are you hitting yourself with the arrow? Why are you hitting yourself with the arrow? Why are you hitting yourself with the arrow?\n\n",
+            "color": "",
+            "italic": true
+          },
+          {
+            "text": "With this ward ring, you can reflect up to three projectiles. The charges regenerate over time.",
+            "color": ""
+          },
+          {
+            "text": "\n\nThis can only be crafted by those allied with the "
+          },
+          {
+            "text": "Council of Wizards",
+            "color": "blue"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [      {
+      "type": "eldrin_altar",
+      "location": "dmnr:eldrin_altar/projectile_reflection_ring"
+    }
+    ]
+  },
+  "King of Hearts Amulet": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "King of Hearts Amulet"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This royal jewelry grants me a permanent regeneration effect.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/regeneration_amulet"
+      }
+    ]
+  },
+  "Queen of Hearts Belt": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Queen of Hearts Belt"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This belt, once worn by a long-forgotten queen, allows me to carry more hearts than a mere mortal should.",
+            "color": ""
+          },
+          {
+            "text": "Each level increases the amount exponentially.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/belt_of_life_minor"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/belt_of_life"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/belt_of_life_greater"
+      }
+    ]
+  },
+  "Revenge Charms": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Revenge Charms"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Revenge Charms act as a safeguard against attacks, each triggering a unique effect on the attacker.\n- ",
+            "color": ""
+          },
+          {
+            "text": "Fire: ",
+            "bold": true
+          },
+          {
+            "text": "They are cheap to use and set the attacker on fire (Hellfire if Upgraded, which significantly increases fire damage and ignores resistance).\n- ",
+            "color": ""
+          },
+          {
+            "text": "Damage: ",
+            "bold": true
+          },
+          {
+            "text": "Deals 3 magic-damage to the attacker. (9 if upgraded)\n- ",
+            "color": ""
+          },
+          {
+            "text": "Reflect: ",
+            "bold": true
+          },
+          {
+            "text": "Reflects 20% of received damage. (60% if upgraded)",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/revenge_charm_dmg"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/revenge_charm_reflect"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/revenge_charm_fire"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/revenge_charm_dmg_major"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/revenge_charm_reflect_major"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/revenge_charm_fire_major"
+      }
+    ]
+  },
+  "Brimstone Bracelet": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Brimstone Bracelet"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This direct upgrade of the Emberglow Bracelet protects you from both flames and explosions, and grants you the ability to see clearly within lava.\n\n",
+            "color": ""
+          },
+          {
+            "text": "This bracelet can only be crafted by those who have allied themselves to the "
+          },
+          {
+            "text": "Demons of the Nether",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/fire_resistance_bracelet"
+      }
+    ]
+  },
+  "Amulet of Hellfire": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Amulet of Hellfire"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This amulet strengthens every Hellfire spell I cast. Each Hellfire spell envelops the target in the Hellfire effect for 20 seconds. This amplifies all fire damage and ignores resistances!",
+            "color": ""
+          },
+          {
+            "text": "This amulet can only be crafted by those who have allied themselves to the "
+          },
+          {
+            "text": "Demons of the Nether",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/amulet_of_hellfire"
+      }
+    ]
+  },
+  "Collectors Amulet": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Collectors Amulet"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "With this amulet I can hang 3 additional rings around my neck.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/collectors_amulet"
+      }
+    ]
+  },
+  "Goggles of Night": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Goggles of Night"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Like my regular glasses, I can see better with those glasses. Even at night. (The glasses also prevent nausea and Blindness.)\n\nI might get a little dizzy when take them off.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/night_goggles"
+      }
+    ]
+  },
+  "Bracelet of Defense": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Bracelet of Defense"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Some armors give me a lot of useful effects but hardly any protection. This bracelet compensates for that. This bracelet gives me more armor and toughness.\n\nThe minor version gives +5 (armor)/1 (toughness), normal +8/4, and greater +14/8",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/defense_bracelet_minor"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/defense_bracelet"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/defense_bracelet_greater"
+      }
+    ]
+  },
+  "Ring of Reach": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ring of Reach"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This ring increases my integration range. Each level increases the range by 1.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/reach_ring_minor"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/reach_ring"
+      },
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/reach_ring_greater"
+      }
+    ]
+  },
+  "Bracelet of Water": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Bracelet of Water"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This bracelet allows me to breathe underwater and move a little faster. Stronger versions of the bracelet could make me even more agile.\n\nThe underwater vision is also increased.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/bracelet_of_water"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/bracelet_of_water_greater"
+      }
+    ]
+  },
+  "Devil Ring": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Devil Ring"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The power of the archdevils in my hands, more flexible than ever!\n\nIf my spell is of the "
+          },
+          {
+            "text": "realm of fire then it will be transformed into pure hellfire",
+            "color": "dark_purple"
+          },
+          {
+            "text": ". All aspects of the spell will be increased. Be warned, hellfire is a force of destruction, and you may end up losing control of the power if you aren't careful.\n\nAny fires the spell creates will also be hellfire, which spread more quickly and deal more damage to those inside them.\n\nThis staff can only be crafted by those who have allied themselves to the "
+          },
+          {
+            "text": "Demons of the Nether",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/devil_ring"
+      }
+    ]
+  },
+  "Fallen Angel Ring": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Fallen Angel Ring"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The gods have looked down on me long enough! It's time for me to rise up and mess with them!\n\nIf the user is an "
+          },
+          {
+            "text": "Undead",
+            "color": "dark_gray"
+          },
+          {
+            "text": " Mist Form will be toggleable when cast as a spell and increasing its flight speed!"
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/fallen_angel_ring"
+      }
+    ]
+  },
+  "Mana Cake": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Mana Cake"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I baked a very sweet cake. I replaced some of the sugar with Vinteum Dust and now the cake seems to be infused with magical threads.",
+            "color": ""
+          },
+          {
+            "text": "\n\n"
+          },
+          {
+            "text": "If I eat the cake, it uses a portion of my mana and regenerates. But I have to be careful! If I don't have enough mana, I'll probably eat the whole cake!",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/mana_cake"
+      }
+    ]
+  },
+  "Bracelet of Friendship": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Bracelet of Friendship"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Wearing this bracelet will spare my allies if it would end up as collateral damage. "
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Using a "
+          },
+          {
+            "text": "player charm",
+            "color": "blue"
+          },
+          {
+            "text": " in the bracelet, I mark a player as my ally.\n\nMy animals and the animals of my allies will also be spared."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location": "mna:manaweaving/rituals/player_charm"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/bracelet_of_friendship"
+      }
+    ]
+  },
+  "Mutandis": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Mutandis"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A mysterious powder that causes the cells of the plants to mutate. This allows plants to transform into one another.\n\nThe Wither Rose is a dead plant and cannot be created or mutated by the powder.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The Fey can also refine the powder even further, so it only produces Magical Flowers.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/mutandis"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/purified_mutandis"
+      }
+    ]
+  },
+  "Faction Amulet": {
+    "index": "0",
+    "category": "eldrin_altar",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Faction Amulet"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "With this amulet I make peace with the other factions. I don't have to worry about enemies running around or even raids.\n\nBut the peace is fragile. An attack from my side declares war!",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "eldrin_altar",
+        "location":"dmnr:eldrin_altar/faction_amulet"
+      }
+    ]
+  },
+  "Dragon Magic": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Dragon Magic"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Many of my relics hold a second, hidden power: "
+          },
+          {
+            "text": "Dragon Magic",
+            "color": "blue"
+          },
+          {
+            "text": ". As long as it sleeps, its line in the description of the relic is written in a script I cannot read."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "To awaken it, I must wear the full "
+          },
+          {
+            "text": "Dragon Mage Armor",
+            "color": "gold"
+          },
+          {
+            "text": ". While I wear all four pieces, the Dragon Magic of every relic I use is active and its description becomes readable."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The armor cannot be forged by any ordinary means. It is the reward of one of the trials of the "
+          },
+          {
+            "text": "Totem of the Dragon",
+            "color": "dark_purple"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The magic of the dragons is not bound to my own relics. Some artifacts of the wizards of Mana and Artifice awaken as well:"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Warding Amulet",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Reduces magic damage by 40% instead of 20%."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Fortifying Amulet",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Its protection from death is ready again after 1 minute instead of 10, as long as it is fully charged."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Arcane Crown",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Grants 200 maximum mana instead of 100."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Ring of Silk",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Never runs out of charge."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Ring of Brittle Bone",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Doubles the souls I draw from my kills and through the Witherbone Armor."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Amulet of the Battlemage",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": My spells deal 60% more damage instead of 30% while I hold a sword in the other hand, and its melee bonus is doubled as well."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Eldritch Orb",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Its arcane bolts deal three times as much damage."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Prismatic Amulet",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": The Projectile shape fires five projectiles instead of three."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Enderguard Amulet",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Never runs out of charge, and Endermen no longer mind when I look at them."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Antidote Bracelet",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": Turns poison into Regeneration of the same level for half its remaining duration, without using up charge."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Witherguard Amulet",
+            "color": "dark_purple"
+          },
+          {
+            "text": ": As long as it has charge, whoever hurts me suffers Wither II for 5 seconds."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location": "dmnr:rituals/dragon_mage_ritual"
+      },
+      {
+        "type": "eldrin_altar",
+        "location": "dmnr:eldrin_altar/dragon_totem"
+      }
+    ]
+  },
+  "Totem of the Dragon": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Totem of the Dragon"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Through the "
+          },
+          {
+            "text": "Ritual of the Dragon",
+            "color": "blue"
+          },
+          {
+            "text": ", I can unite one of the world's relics with the ancient magic of dragons to forge an "
+          },
+          {
+            "text": "Empty Totem of the Dragon",
+            "color": "dark_purple"
+          },
+          {
+            "text": ". The ritual only answers to experienced mages: I must have reached at least "
+          },
+          {
+            "text": "Level 75",
+            "color": "gold"
+          },
+          {
+            "text": ".\n\nOnce forged, this empty vessel can be infused with raw magic at the Eldrin Altar."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The Totem holds enormous power, but it has no fixed form yet. If I complete one of its trials while holding it in either hand, it transforms:"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Dragon Mage Armor",
+            "color": "gold"
+          },
+          {
+            "text": ": slay the Ender Dragon without wearing any armor\n"
+          },
+          {
+            "text": "Amulet of the Dragon",
+            "color": "gold"
+          },
+          {
+            "text": ": reach Sorcerers Pride V or higher\n"
+          },
+          {
+            "text": "Ring of Power",
+            "color": "gold"
+          },
+          {
+            "text": ": slay a creature that suffers from at least five harmful effects\n"
+          },
+          {
+            "text": "Ring of Ruling",
+            "color": "gold"
+          },
+          {
+            "text": ": suffer from at least five harmful effects at once\n\nThe number of harmful effects may differ in some worlds; the Totem's tooltip always shows the exact one."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "But I must be careful. If I die while carrying it, its magic discharges and the Totem is left empty.",
+            "color": "dark_red"
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location": "dmnr:rituals/dragon_mage_ritual"
+      },
+      {
+        "type": "eldrin_altar",
+        "location": "dmnr:eldrin_altar/dragon_totem"
+      }
+    ]
+  },
+  "Dragon Mage Armor": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Dragon Mage Armor"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The path to true draconic might requires absolute vulnerability.",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Trial of the Totem: ",
+            "color": "dark_purple"
+          },
+          {
+            "text": "If I slay the "
+          },
+          {
+            "text": "Ender Dragon",
+            "color": "dark_purple"
+          },
+          {
+            "text": " while wearing absolutely "
+          },
+          {
+            "text": "no armor",
+            "color": "dark_red"
+          },
+          {
+            "text": ", all while holding the Totem of the Dragon in either hand, I will be rewarded with the true "
+          },
+          {
+            "text": "Dragon Mage Armor",
+            "color": "gold"
+          },
+          {
+            "text": "!"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This armor carries the magic of the dragon. It protects me better than netherite and never breaks. Each piece also grants me an additional curio slot."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Dragon Magic: ",
+            "color": "blue"
+          },
+          {
+            "text": "While I wear all four pieces, the Dragon Magic of my relics awakens."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The armor even takes on the colors I choose. If I right click with a piece of it while holding the "
+          },
+          {
+            "text": "Container Gui Open Modifier",
+            "color": "blue"
+          },
+          {
+            "text": " key, I can dye its golden "
+          },
+          {
+            "text": "accents",
+            "color": "gold"
+          },
+          {
+            "text": " and its dark "
+          },
+          {
+            "text": "plates",
+            "color": "dark_gray"
+          },
+          {
+            "text": " separately.\n\nThe pieces I wear are dyed together with the one in my hand, unless I leave some of them out. Nothing changes until I apply the colors.\n\nWhen the armor is bestowed upon me, it bears the colors of my faction, and I can always return to them."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location": "dmnr:rituals/dragon_mage_ritual"
+      },
+      {
+        "type": "eldrin_altar",
+        "location": "dmnr:eldrin_altar/dragon_totem"
+      }
+    ]
+  },
+  "Amulet of the Dragon": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Amulet of the Dragon"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "My spells can never be strong enough.",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Trial of the Totem: ",
+            "color": "dark_purple"
+          },
+          {
+            "text": "If I reach the "
+          },
+          {
+            "text": "Sorcerers Pride",
+            "color": "light_purple"
+          },
+          {
+            "text": " effect at level 5 or higher while holding the Totem of the Dragon in either hand, it will transform into the "
+          },
+          {
+            "text": "Amulet of the Dragon",
+            "color": "gold"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Wearing this amulet blesses me with permanent Sorcerers Pride II. My spells will be permanently empowered:\n"
+          },
+          {
+            "text": "- MAGNITUDE +1\n- DAMAGE +6\n- DURATION: +60%",
+            "color": "blue"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Dragon Magic: ",
+            "color": "blue"
+          },
+          {
+            "text": "The amulet grants Sorcerers Pride III instead: MAGNITUDE +2, DAMAGE +9, DURATION +90%."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location": "dmnr:rituals/dragon_mage_ritual"
+      },
+      {
+        "type": "eldrin_altar",
+        "location": "dmnr:eldrin_altar/dragon_totem"
+      },
+      {
+        "type": "spell_part",
+        "location": "dmnr:components/sorcerers_pride"
+      }
+    ]
+  },
+  "Ring of Power": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ring of Power"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Whoever dares to strike me shall feel my wrath in return!",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Trial of the Totem: ",
+            "color": "dark_purple"
+          },
+          {
+            "text": "If I slay a creature that suffers from at least "
+          },
+          {
+            "text": "five harmful effects",
+            "color": "dark_red"
+          },
+          {
+            "text": " at once (by default; the Totem's tooltip shows the exact number), all while holding the Totem of the Dragon in either hand, it will transform into the "
+          },
+          {
+            "text": "Ring of Power",
+            "color": "gold"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "Ring of Power",
+            "color": "blue"
+          },
+          {
+            "text": " holds a single spell. Whenever I take damage from a creature, the stored spell is cast on the "
+          },
+          {
+            "text": "attacker",
+            "color": "dark_purple"
+          },
+          {
+            "text": ". The spell costs its usual mana; if I don't have enough, nothing happens.\n\nTo insert the spell, hold the GUI key (default: Left Ctrl) and right-click the ring."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Dragon Magic: ",
+            "color": "blue"
+          },
+          {
+            "text": "The mana cost of the stored spell is halved."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location": "dmnr:rituals/dragon_mage_ritual"
+      },
+      {
+        "type": "eldrin_altar",
+        "location": "dmnr:eldrin_altar/dragon_totem"
+      }
+    ]
+  },
+  "Ring of Ruling": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ring of Ruling"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A wound is merely a reminder to tend to myself.",
+            "italic": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Trial of the Totem: ",
+            "color": "dark_purple"
+          },
+          {
+            "text": "If I suffer from at least "
+          },
+          {
+            "text": "five harmful effects",
+            "color": "dark_red"
+          },
+          {
+            "text": " at once (by default; the Totem's tooltip shows the exact number), all while holding the Totem of the Dragon in either hand, it will transform into the "
+          },
+          {
+            "text": "Ring of Ruling",
+            "color": "gold"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The "
+          },
+          {
+            "text": "Ring of Ruling",
+            "color": "blue"
+          },
+          {
+            "text": " holds a single spell. Whenever I take damage, the stored spell is cast on "
+          },
+          {
+            "text": "myself",
+            "color": "dark_purple"
+          },
+          {
+            "text": ", perfect for healing or protective magic. The spell costs its usual mana; if I don't have enough, nothing happens.\n\nTo insert the spell, hold the GUI key (default: Left Ctrl) and right-click the ring."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Dragon Magic: ",
+            "color": "blue"
+          },
+          {
+            "text": "The mana cost of the stored spell is halved."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location": "dmnr:rituals/dragon_mage_ritual"
+      },
+      {
+        "type": "eldrin_altar",
+        "location": "dmnr:eldrin_altar/dragon_totem"
+      }
+    ]
+  },
+  "Amulet of Curse Protection": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Amulet of Curse Protection"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Magic has controlled me in many places, but I will no longer bow to it for its sake!"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "If a negative effect were to burden me, the crystal's mana would offset the obstacle and protect me from it. However, the amulet cannot protect me from effects that last too long."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "In addition to negative effects, it also protects me from spells cast via the "
+          },
+          {
+            "text": "Curse",
+            "color": "dark_blue"
+          },
+          {
+            "text": " Shape."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/curse_protection_amulet"
+      },
+      {
+        "type": "spell_part",
+        "location":"dmnr:shapes/curse"
+      }
+    ]
+  },
+
+  "Shape: Curse": {
+    "index": "1",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Shape: Curse"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This shape allows me to curse other players from a distance, even if I can't see them.\n\nIf I hold a player charm in my hand and it is within range (Range Mod * 20), the charm will be destroyed, but the spell will hit the player.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "However, to escape the curse, I can protect myself with an Amulet of Curse Protection.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:shapes/curse"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/curse_protection_amulet"
+      }
+    ]
+  },
+  "Shape: Target Ally": {
+    "index": "1",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Shape: Target Ally"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "With this shape I can target all my allies within the defined radius with my magic.\n\nThe animal companions are not forgotten either!",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I need a Bracelet of Friendship to use this spell!",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This is the magic I discovered after testing the strength of my ties with that person. For that reason now I call it \"friendzone magic\" I'm fine ... really good ... ",
+            "color": "",
+            "italic": true
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:shapes/friends"
+      },
+      {
+        "type": "manaweaving_altar",
+        "location":"dmnr:manaweaving/bracelet_of_friendship"
+      }
+    ]
+  },
+  "Shape: At Mark": {
+    "index": "1",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Shape: At Mark"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This shape activates the spell where I placed my mark. To do this, I need a Rune of Marking in my offhand. The range is capped at 500 blocks, but I can increase that range with Magnitude.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "When I use a Spell with this Shape and don't have a Rune of Marking in my off-Hand, I cast the spell in the location, saved by the mark spell.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:shapes/atmark"
+      }
+    ]
+  },
+  "Shape: True Touch": {
+    "index": "1",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Shape: True Touch"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Against some opponents it is better to stand in pairs.\n\nThis shape allows me to boost my allies and myself with my magic alike. When I'm sneaking, the spell targets me. Otherwise, it'll target the person (or block) I'm hitting.\n\nPrecision set to 1 reverses the polarity of touch/self.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:shapes/true_touch"
+      }
+    ]
+  },
+
+  "Component: Nightfall": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Nightfall"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I've learned to bend time to my will. With this spell, I can turn day into night.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/moonrise"
+      }
+    ]
+  },
+  "Component: Saturate": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Saturate"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This fey exclusive spell replenishes a small portion of my hunger.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/saturate"
+      }
+    ]
+  },
+  "Component: Sunrise": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Sunrise"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I've learned to bend time to my will. With this spell, I can turn night into day.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/sunrise"
+      }
+    ]
+  },
+  "Component: Hellfire": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Hellfire"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This spell engulfs the target in hellfire! All fire damage the target receives during this period is doubled and ignores resistances."
+          },
+          {
+            "text": "This spell can only be crafted by those who have allied themselves to the "
+          },
+          {
+            "text": "Demons of the Nether",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/hellfire"
+      }
+    ]
+  },
+  "Component: Alternative Recall": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Alternative Recall"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I can focus my arcane magic on a Rune of Marking held in my hand to transport the spell's target to its marked location instantly. It can go about 1.000 blocks per range-mod. If I increase the range attribute to the maximum, my range is unlimited. \n\nIf I want to teleport creatures other than myself, my Magnitude must be high enough. I can transport 20 HP per Magnitude.\n\nIf I set the precision to 1, not the target hit by the spell is teleported, but I am teleported to the position/creature I teleported.\n\nI might get them into trouble if the marked location is in a different dimension. In those cases, a Ritual of Return would be the better choice.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Instead of a Rune of Marking, I am also able to use a "
+          },
+          {
+            "text": "Player Charm.",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "When I use the Mark Spell and don't have a Rune of Marking in my hand, I teleport to the location I marked by the ",
+            "color": ""
+          },
+          {
+            "text": "Mark Spell.",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Last but not least, If the Magnitude and Range of the spell is set to 5, I can use a ",
+            "color": ""
+          },
+          {
+            "text": "World Charm",
+            "bold": true
+          },
+          {
+            "text": "to teleport to the Mark (set by the "
+          },
+          {
+            "text": "Mark Spell",
+            "bold": true
+          },
+          {
+            "text": ") in that dimension!"
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/alternativerecall"
+      }
+    ]
+  },
+  "Component: Force Damage": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Force Damage"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Should my enemies wear armor, I'll just let their armor crush them!",
+            "color": ""
+          }
+        ]
+      },{
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This spell deals physical damage to opponents, some of which can be absorbed by armor. In addition, the opponent is thrown back a bit, which can cause additional impact damage.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "By increasing the Magnitude, the factor that the armor absorbs decreases more and more. At maximum strength, they take even more damage than if they were not wearing armor.",
+            "color": ""
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "text": "Lesser Magnitude increases the recoil the spell applies.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/forcedamage"
+      }
+    ]
+  },
+  "Component: Conjure Water": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Conjure Water"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Water, the source of all life, and I can summon it whenever I need it.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I believe that with enough effort, I can even produce water despite infernal heat.",
+            "color": ""
+          },
+          {
+            "text": "\n"
+          },
+          {
+            "text": "[This can be adjusted in the confings]",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/conjurewater"
+      }
+    ]
+  },
+  "Conjure Lava": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Conjure Lava"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "I can use my power to summon a small amount of the Infernal Lakes.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/conjurelava"
+      }
+    ]
+  },
+  "Component: Sorcerers Pride": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Sorcerers Pride"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This Effect Boosts the Spells of the user.\nBoosts per Level:\n- MAGNITUDE +0.5\n- DAMAGE +3\n- DURATION: +30%",
+            "color": ""
+          },
+          {
+            "text": "\n\n"
+          },
+          {
+            "text": "To use the spell, I need a Netherite Scrap.",
+            "color": ""
+          }
+        ]
+      }
+    ]
+  },
+  "Component: Accelerate Time": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Accelerate Time"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This spell accelerates the time of the targeted block: furnaces, machines and other blocks that work over time run faster.\n- MAGNITUDE: each point doubles the speed (1 = 2x, 2 = 4x, 3 = 8x, 4 = 16x)\n- DURATION: how long the time is accelerated\n- PRECISION: crops, saplings and other growing blocks are accelerated as well, but this is very expensive",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Bending time is exhausting: after the cast I suffer from Chrono Exhaustion for a minute. As long as it lasts, I can neither cast this spell again nor use Chrono Anchor.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Accelerate Time is a silver spell",
+            "color": "gray"
+          },
+          {
+            "text": ": I can only cast it once I know it by rote. Only those who bend time itself learn to accelerate it.\n\nOnce I have reached the fifth tier, every time I bend time deepens my understanding: with Sunrise, Nightfall, Chrono Anchor or the Staff of the Weather Fairy, and to a lesser extent with the Rituals of Aurora and Eventide."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Time needs a while to settle, so I gain new insight at most every 20 minutes. The powerful leaders of the factions might also leave an Arcane Thesis about this spell."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location": "dmnr:components/accelerate_time"
+      }
+    ]
+  },
+  "Component: Mark": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Mark"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "With this spell I can scribe the Rune of Marking. The place where the spell hits is marked in the rune.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "When I hit a Player with the spell and have an Player Charm in my Offhand, the charm will be bound to the player. (Can be deactivated via Config)",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "If I don't have a Rune of Marking in my hand, I memorize its location and can reuse it for other spells. In each dimension I can remember exactly one position.\n\nCompatible Spells: Alternative Recall or At Mark.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"dmnr:components/mark"
+      }
+    ]
+  },
+
+  "Ritual of the Dragon": {
+    "index": 0,
+    "category": "rituals",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ritual of the Dragon"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "With this ritual I can unite one of the world's relics with the ancient magic of dragons. The relic is consumed and forged into an ",
+            "color": ""
+          },
+          {
+            "text": "Empty Totem of the Dragon",
+            "color": "dark_purple"
+          },
+          {
+            "text": ".",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The empty Totem is only a vessel. I still have to infuse it with raw magic at the Eldrin Altar before it can undergo the trials of the dragon.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "It seems to me that I can only start the ritual if I have maxed out my magic skills. In other words, I have to be level 75 to use this ritual.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location":"dmnr:rituals/dragon_mage_ritual"
+      },
+      {
+        "type": "eldrin_altar",
+        "location": "dmnr:eldrin_altar/dragon_totem"
+      }
+    ]
+  },
+  "Ritual of Relict Trade": {
+    "index": 0,
+    "category": "rituals",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ritual of Relict Trade"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Even if I'm lucky enough to find one of the untold relicts, it might not be the one I want.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "With this ritual I can trade it with another relict.",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location":"dmnr:rituals/artefact_trade"
+      }
+    ]
+  },
+  "Ritual of Betrayal": {
+    "index": 0,
+    "category": "rituals",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ritual of Betrayal"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "My faction brought me to where I am today. But isn't my potential higher? Couldn't I reach more? Is my faction holding me back? Maybe I should free myself from this burden.",
+            "color": ""
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "WARNING: With this ritual I free myself from my faction. But I'm also losing every step I've made since then!",
+            "color": ""
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location":"dmnr:rituals/betrayal_ritual"
+      }
+    ]
+  },
+
+
+  "version": "1.0.0a"
+}

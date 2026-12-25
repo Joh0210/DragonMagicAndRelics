@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "dmnr:bracelet_of_water",
+    "mna:greater_mote_water",
+    "mna:rune_water",
+    "minecraft:scute",
+    "minecraft:scute",
+    "minecraft:tube_coral",
+    "minecraft:brain_coral",
+    "minecraft:bubble_coral"
+  ],
+  "output": "dmnr:bracelet_of_water_greater",
+  "patterns": [
+    "mna:manaweave_patterns/knot",
+    "mna:manaweave_patterns/knot2",
+    "mna:manaweave_patterns/star"
+  ],
+  "quantity": 1,
+  "tier": 4
+}

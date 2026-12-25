@@ -1,0 +1,24 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:witherguard_amulet",
+    "mna:antidote_bracelet",
+    "minecraft:dragon_breath",
+    "minecraft:milk_bucket",
+    "minecraft:milk_bucket",
+    "mna:greater_mote_arcane",
+    "mna:greater_mote_water",
+    "mna:rune_defense",
+    "minecraft:golden_apple"
+  ],
+  "output": "dmnr:curse_protection_amulet",
+  "patterns": [
+    "mna:manaweave_patterns/inverted_split_triangle",
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/infinity",
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/infinity"
+  ],
+  "quantity": 1,
+  "tier": 5
+}

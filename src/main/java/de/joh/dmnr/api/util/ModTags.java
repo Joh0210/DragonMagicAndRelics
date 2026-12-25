@@ -88,16 +88,25 @@ public class ModTags {
         public static ResourceLocation TALL_FLOWERS = new ResourceLocation("minecraft","tall_flowers");
         public static ResourceLocation MUTANDIS_PLANTS = RLoc.create("mutandis_plants");
         public static ResourceLocation MNA_FLOWERS = RLoc.create("mna_flowers");
+        public static ResourceLocation ACCELERATE_TIME_BLACKLIST = RLoc.create("accelerate_time_blacklist");
+        public static ResourceLocation TRANSPOSER_BLACKLIST = RLoc.create("transposer_blacklist");
 
         public Blocks() {
         }
     }
 
+    public static class EntityTypes {
+        public static ResourceLocation TRANSPOSER_BLACKLIST = RLoc.create("transposer_blacklist");
+
+        public EntityTypes() {
+        }
+    }
+
     public static class Items {
 
-        public static ResourceLocation UPGRADE_SEAL_TIER = RLoc.create("upgrade_seal_tier");
-        public static ResourceLocation DRAGON_MAGIC_CONTAINER = RLoc.create("dragon_magic_container");
-        public static ResourceLocation MNA_ARTIFACT = RLoc.create("mna_artifact");
+//        public static ResourceLocation UPGRADE_SEAL_TIER = RLoc.create("upgrade_seal_tier");
+//        public static ResourceLocation DRAGON_MAGIC_CONTAINER = RLoc.create("dragon_magic_container");
+//        public static ResourceLocation MNA_ARTIFACT = RLoc.create("mna_artifact");
 
         public Items() {
         }

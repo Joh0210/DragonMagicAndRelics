@@ -1,81 +1,48 @@
 package de.joh.dmnr.common.item;
 
-import de.joh.dmnr.DragonMagicAndRelics;
-import de.joh.dmnr.common.util.Registries;
-import de.joh.dmnr.api.armorupgrade.ArmorUpgrade;
-import de.joh.dmnr.capabilities.dragonmagic.ArmorUpgradeHelper;
-import de.joh.dmnr.capabilities.dragonmagic.PlayerDragonMagicProvider;
-import de.joh.dmnr.api.item.DragonMageArmorItem;
-import net.minecraft.nbt.CompoundTag;
+import de.joh.dmnr.client.gui.NamedRingOfPower;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import org.jetbrains.annotations.NotNull;
+import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.List;
 
-public class RingOfPowerItem extends DragonMageCuriosItem {
+public class RingOfPowerItem extends SpellRingBaseItem<RingOfPowerItem> {
     public RingOfPowerItem() {
-        super(16, "ring_of_power", new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+        super();
     }
 
-    @Override
-    public void addDragonMagic(ItemStack itemStack, Player player, String sourceExtension){
-        if(itemStack.getTag() != null && itemStack.getTag().contains(DragonMagicAndRelics.MOD_ID + "armor_upgrade")){
-            CompoundTag nbt = itemStack.getTag().getCompound(DragonMagicAndRelics.MOD_ID + "armor_upgrade");
-            player.getCapability(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC).ifPresent((playerCapability) -> {
-                for(String upgradeKey : nbt.getAllKeys()){
-                    int level = nbt.getInt(upgradeKey);
-                    ArmorUpgrade armorUpgrade = Registries.ARMOR_UPGRADE.get().getValue(new ResourceLocation(upgradeKey));
-                    if(armorUpgrade != null){
-                        playerCapability.addUpgrade(sourceExtension + armorUpgrade.getSourceID(level + 1), armorUpgrade, level + 1, player);
+    public static void eventHandleAttack(LivingHurtEvent event){
+        if(event.getEntity() instanceof Player defender){
+            CuriosApi.getCuriosInventory(defender).ifPresent(curiosProvider -> curiosProvider.getCurios().forEach((identifier, stackHandler) -> {
+                for (int k = 0; k < stackHandler.getSlots(); k++) {
+                    ItemStack stack = stackHandler.getStacks().getStackInSlot(k);
+                    if (!stack.isEmpty() && stack.getItem() instanceof RingOfPowerItem) {
+                        if(event.getSource().getEntity() instanceof LivingEntity attacker && attacker != defender){
+                            SpellRingBaseItem.applySpell(stack, true, defender, attacker);
+                        }
                     }
                 }
-            });
-
-            ArmorUpgradeHelper.deactivateAllPerma(player, false);
-            ArmorUpgradeHelper.activateOnEquipPerma(player);
-            ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-            if(!chest.isEmpty() && chest.getItem() instanceof DragonMageArmorItem dragonMageArmor && dragonMageArmor.isSetEquipped(player)){
-                ArmorUpgradeHelper.deactivateAll(player, false);
-                ArmorUpgradeHelper.activateOnEquip(player);
-            }
+            }));
         }
     }
 
     @Override
-    public void removeDragonMagic(ItemStack itemStack, Player player, String sourceExtension){
-        if(itemStack.getTag() != null && itemStack.getTag().contains(DragonMagicAndRelics.MOD_ID + "armor_upgrade")){
-            CompoundTag nbt = itemStack.getTag().getCompound(DragonMagicAndRelics.MOD_ID + "armor_upgrade");
-            player.getCapability(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC).ifPresent((playerCapability) -> {
-                for(String upgradeKey : nbt.getAllKeys()){
-                    ArmorUpgrade armorUpgrade = Registries.ARMOR_UPGRADE.get().getValue(new ResourceLocation(upgradeKey));
-                    if(armorUpgrade != null){
-                        playerCapability.removeUpgrade(sourceExtension + armorUpgrade.getSourceID(nbt.getInt(upgradeKey) + 1), player);
-                    }
-                }
-            });
-
-            ArmorUpgradeHelper.deactivateAllPerma(player, false);
-            ArmorUpgradeHelper.activateOnEquipPerma(player);
-            ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-            if(!chest.isEmpty() && chest.getItem() instanceof DragonMageArmorItem dragonMageArmor && dragonMageArmor.isSetEquipped(player)){
-                ArmorUpgradeHelper.deactivateAll(player, false);
-                ArmorUpgradeHelper.activateOnEquip(player);
-            }
-        }
+    public MenuProvider getProvider(ItemStack itemStack) {
+        return new NamedRingOfPower(itemStack);
     }
 
     @Override
     public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.dmnr.ring_of_power.tooltip.one"));
-        tooltip.add(Component.translatable("tooltip.dmnr.ring_of_power.tooltip.two"));
+        tooltip.add(Component.translatable("item.dmnr.ring_of_power.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("item.dmnr.ring_of_power.description2").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         super.appendHoverText(stack, world, tooltip, flag);
     }
 }

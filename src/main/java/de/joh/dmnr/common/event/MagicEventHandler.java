@@ -1,19 +1,18 @@
 package de.joh.dmnr.common.event;
 
 import com.mna.api.events.ComponentApplyingEvent;
+import com.mna.api.events.MasteryGainedEvent;
+import com.mna.api.events.RitualCompleteEvent;
+import com.mna.api.events.RoteProgressGainedEvent;
 import com.mna.api.events.SpellCastEvent;
-import com.mna.api.spells.attributes.Attribute;
-import com.mna.api.spells.base.IModifiedSpellPart;
-import com.mna.api.spells.parts.Shape;
 import de.joh.dmnr.DragonMagicAndRelics;
-import de.joh.dmnr.capabilities.dragonmagic.ArmorUpgradeHelper;
-import de.joh.dmnr.common.init.ArmorUpgradeInit;
-import de.joh.dmnr.common.item.AmuletOfHellfire;
-import de.joh.dmnr.common.item.BraceletOfFriendshipItem;
-import de.joh.dmnr.common.item.CurseProtectionAmuletItem;
-import de.joh.dmnr.common.item.DevilRingItem;
-import net.minecraft.world.entity.player.Player;
+import de.joh.dmnr.api.spell.ChronomancyProgress;
+import de.joh.dmnr.common.dragonmagic.PrismaticAmuletDragonMagic;
+import de.joh.dmnr.common.dragonmagic.RingOfSilkDragonMagic;
+import de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect;
+import de.joh.dmnr.common.item.*;
 import net.minecraftforge.event.entity.living.MobEffectEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -23,6 +22,12 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class MagicEventHandler {
+    @SubscribeEvent
+    public static void onPotionAdded(MobEffectEvent.Added event) {
+        DragonTotemItem.eventHandleSorcerersPride(event);
+        DragonTotemItem.eventHandleEnduredCurses(event);
+    }
+
     /**
      * Processing of {@link CurseProtectionAmuletItem}
      */
@@ -35,46 +40,56 @@ public class MagicEventHandler {
      * Prevents friends from getting hurt
      * @see BraceletOfFriendshipItem
      * @see AmuletOfHellfire
+     * @see RingOfSilkDragonMagic
      */
     @SubscribeEvent
     public static void onComponentApplying(ComponentApplyingEvent event){
         BraceletOfFriendshipItem.eventHandleProtectFriends(event);
         AmuletOfHellfire.eventHandleHellfire(event);
+        RingOfSilkDragonMagic.eventHandleRefill(event);
     }
 
     /**
-     * Processing of {@link ArmorUpgradeInit#SORCERERS_PRIDE}
+     * Counts the spell parts that grant rote progress for Accelerate Time.
+     * Lowest priority, so components canceled by other handlers don't count.
+     * @see ChronomancyProgress
      */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onComponentApplyingUncanceled(ComponentApplyingEvent event){
+        ChronomancyProgress.eventHandleComponentApplying(event);
+    }
+
+    /**
+     * Counts the rituals that grant rote progress for Accelerate Time.
+     * @see ChronomancyProgress
+     */
+    @SubscribeEvent
+    public static void onRitualComplete(RitualCompleteEvent event){
+        ChronomancyProgress.eventHandleRitualComplete(event);
+    }
+
     @SubscribeEvent
     public static void onSpellCast(SpellCastEvent event){
         DevilRingItem.eventHandleTurnIntoHellfire(event);
+        SorcerersPrideMobEffect.spellBoost(event);
+    }
 
-        Player caster = event.getSource().getPlayer();
-        if (caster != null){
-            IModifiedSpellPart<Shape> shape = event.getSpell().getShape();
+    /**
+     * Lowest priority, so spells canceled by other handlers don't get extra projectiles.
+     * @see PrismaticAmuletDragonMagic
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onSpellCastUncanceled(SpellCastEvent event){
+        PrismaticAmuletDragonMagic.eventHandleExtraProjectiles(event);
+    }
 
-            int level = ArmorUpgradeHelper.getUpgradeLevel(caster, ArmorUpgradeInit.SORCERERS_PRIDE);
-            if(level > 0 && shape != null){
-                shape.getContainedAttributes().stream()
-                        .filter(attribute -> attribute == Attribute.MAGNITUDE)
-                        .forEach(attribute -> shape.setValue(attribute, shape.getValue(attribute) + Math.round(level * 0.5f)));
-                shape.getContainedAttributes().stream()
-                        .filter(attribute -> attribute == Attribute.DAMAGE)
-                        .forEach(attribute -> shape.setValue(attribute, shape.getValue(attribute) + level * 3));
-                shape.getContainedAttributes().stream()
-                        .filter(attribute -> attribute == Attribute.DURATION)
-                        .forEach(attribute -> shape.setValue(attribute, shape.getValue(attribute) * (1 + level * 0.3f)));
+    @SubscribeEvent
+    public static void onRoteProgressGained(RoteProgressGainedEvent event) {
+        JournalOfMysteriesItem.roteBoost(event);
+    }
 
-                event.getSpell().getComponents().forEach(modifiedSpellPart -> modifiedSpellPart.getContainedAttributes().stream()
-                        .filter(attribute -> attribute == Attribute.MAGNITUDE)
-                        .forEach(attribute -> modifiedSpellPart.setValue(attribute, modifiedSpellPart.getValue(attribute) + Math.round(level * 0.5f))));
-                event.getSpell().getComponents().forEach(modifiedSpellPart -> modifiedSpellPart.getContainedAttributes().stream()
-                        .filter(attribute -> attribute == Attribute.DAMAGE)
-                        .forEach(attribute -> modifiedSpellPart.setValue(attribute, modifiedSpellPart.getValue(attribute) + level * 3)));
-                event.getSpell().getComponents().forEach(modifiedSpellPart -> modifiedSpellPart.getContainedAttributes().stream()
-                        .filter(attribute -> attribute == Attribute.DURATION)
-                        .forEach(attribute -> modifiedSpellPart.setValue(attribute, modifiedSpellPart.getValue(attribute) * (1 + level * 0.3f))));
-            }
-        }
+    @SubscribeEvent
+    public static void onMasteryProgressGained(MasteryGainedEvent event) {
+        JournalOfMysteriesItem.masteryBoost(event);
     }
 }

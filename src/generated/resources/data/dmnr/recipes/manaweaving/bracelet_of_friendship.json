@@ -1,0 +1,20 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:mundane_bracelet",
+    "mna:player_charm",
+    "mna:rune_defense",
+    "minecraft:golden_apple",
+    "minecraft:glistering_melon_slice",
+    "minecraft:golden_carrot",
+    "minecraft:gold_ingot"
+  ],
+  "output": "dmnr:bracelet_of_friendship",
+  "patterns": [
+    "mna:manaweave_patterns/triangle",
+    "mna:manaweave_patterns/slash",
+    "mna:manaweave_patterns/backslash"
+  ],
+  "quantity": 1,
+  "tier": 3
+}

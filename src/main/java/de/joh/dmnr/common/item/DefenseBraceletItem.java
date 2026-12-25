@@ -1,25 +1,34 @@
 package de.joh.dmnr.common.item;
 
-import com.mna.api.items.TieredItem;
+import de.joh.dmnr.common.util.CommonConfig;
+import de.joh.tnl.api.item.BaseDragonMagicItem;
+import de.joh.tnl.api.item.IDamageAdjustmentItem;
 import de.joh.dmnr.DragonMagicAndRelics;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public class DefenseBraceletItem extends TieredItem implements ICurioItem {
+/**
+ * Curio that grants bonus armor and armor toughness.
+ * <br> Dragon Magic: reduces all incoming damage by the percentage set in {@link CommonConfig#DEFENSE_BRACELET_DM_DAMAGE_REDUCTION}.
+ * @author Joh0210
+ */
+public class DefenseBraceletItem extends BaseDragonMagicItem implements ICurioItem, IDamageAdjustmentItem {
     private final AttributeModifier armorMod;
     private final AttributeModifier toughnessMod;
 
@@ -55,6 +64,32 @@ public class DefenseBraceletItem extends TieredItem implements ICurioItem {
         if(toughnessAttribute != null) {
             toughnessAttribute.removeModifier(toughnessMod);
         }
+    }
+
+    @Override
+    public boolean canAdjustDefending(LivingHurtEvent event, Player defender, ItemStack damageAdjustmentItem) {
+        // Only one Bracelet of Defense can be worn at a time (see CurioFamilies), so the reduction does not stack
+        return CommonConfig.DEFENSE_BRACELET_DM_DAMAGE_REDUCTION.get() > 0 && hasDragonMagic(defender);
+    }
+
+    @Override
+    public float adjustDefending(LivingHurtEvent event, Player defender, ItemStack damageAdjustmentItem, float amount) {
+        return amount * (1 - CommonConfig.DEFENSE_BRACELET_DM_DAMAGE_REDUCTION.get() / 100f);
+    }
+
+    @Override
+    public boolean canAdjustAttacking(LivingHurtEvent event, Player attacker, ItemStack damageAdjustmentItem) {
+        return false;
+    }
+
+    @Override
+    public float adjustAttacking(LivingHurtEvent event, Player attacker, ItemStack damageAdjustmentItem, float amount) {
+        return amount;
+    }
+
+    @Override
+    public String dragonMagicID() {
+        return "item.dmnr.defense_bracelet.dragonmagic";
     }
 
 

@@ -1,0 +1,20 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:emberglow_bracelet",
+    "mna:brimstone_charm",
+    "minecraft:magma_cream",
+    "minecraft:magma_cream",
+    "minecraft:obsidian",
+    "minecraft:obsidian"
+  ],
+  "output": "dmnr:fire_resistance_bracelet",
+  "patterns": [
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/star",
+    "mna:manaweave_patterns/bolt"
+  ],
+  "quantity": 1,
+  "requiredFaction": "mna:demons",
+  "tier": 4
+}

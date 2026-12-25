@@ -1,0 +1,22 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:basic_table",
+    "minecraft:ender_chest",
+    "minecraft:glass_bottle",
+    "mna:mote_ender",
+    "mna:rune_ender",
+    "minecraft:ender_pearl",
+    "minecraft:ender_pearl",
+    "minecraft:obsidian",
+    "minecraft:obsidian"
+  ],
+  "output": "dmnr:rift_emitter",
+  "patterns": [
+    "mna:manaweave_patterns/square",
+    "mna:manaweave_patterns/diamond",
+    "mna:manaweave_patterns/square"
+  ],
+  "quantity": 1,
+  "tier": 3
+}
