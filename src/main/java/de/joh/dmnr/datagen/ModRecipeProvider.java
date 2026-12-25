@@ -36,6 +36,7 @@ import static de.joh.tnl.api.datagen.SpellPartRecipeBuilder.shape;
 /**
  * The recipes are grouped by the item they craft instead of by crafting station, so the upgrade stages of an item
  * stay together.
+ * Plants of Mana and Artifice are the {@code *_BLOCK_ITEM} constants: the plant blocks resolve to their seeds.
  * @author Joh0210
  */
 public class ModRecipeProvider extends MnaRecipeProvider {
@@ -123,7 +124,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .items(ItemInit.OCELOT_RING.get())
                 .item(GREATER_MOTE_AIR.get(), 2)
                 .items(GREATER_MOTE_EARTH.get(), Items.RABBIT_FOOT, Items.PHANTOM_MEMBRANE,
-                        com.mna.blocks.BlockInit.TARMA_ROOT.get())
+                        TARMA_ROOT_BLOCK_ITEM.get())
                 .power(2500, Affinity.WIND)
                 .power(1000, Affinity.EARTH));
 
@@ -148,7 +149,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
         save(writer, "projectile_reflection_ring", eldrinAltar(ItemInit.PROJECTILE_REFLECTION_RING.get(), 4)
                 .requiredFaction(FactionIDs.COUNCIL)
                 .items(MUNDANE_RING.get(), RUNE_DEFENSE.get(), GREATER_MOTE_AIR.get(), GREATER_MOTE_AIR.get(),
-                        GREATER_MOTE_ARCANE.get(), Items.PHANTOM_MEMBRANE, com.mna.blocks.BlockInit.TARMA_ROOT.get())
+                        GREATER_MOTE_ARCANE.get(), Items.PHANTOM_MEMBRANE, TARMA_ROOT_BLOCK_ITEM.get())
                 .power(1500, Affinity.WIND)
                 .power(500, Affinity.ARCANE));
 
@@ -421,7 +422,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(SLASH, KNOT2, KNOT));
 
         save(writer, component(SpellInit.MOONRISE, 5)
-                .items(GREATER_MOTE_ENDER.get(), com.mna.blocks.BlockInit.CERUBLOSSOM.get(), RITUAL_FOCUS_GREATER.get(),
+                .items(GREATER_MOTE_ENDER.get(), CERUBLOSSOM_BLOCK_ITEM.get(), RITUAL_FOCUS_GREATER.get(),
                         Items.CLOCK, Items.ENDER_PEARL)
                 .patterns(STAR, INFINITY, HOURGLASS));
 
@@ -436,7 +437,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(INFINITY, STAR, HOURGLASS));
 
         save(writer, component(SpellInit.SUNRISE, 5)
-                .items(GREATER_MOTE_ARCANE.get(), com.mna.blocks.BlockInit.DESERT_NOVA.get(), RITUAL_FOCUS_GREATER.get(),
+                .items(GREATER_MOTE_ARCANE.get(), DESERT_NOVA_BLOCK_ITEM.get(), RITUAL_FOCUS_GREATER.get(),
                         Items.CLOCK, Items.ENDER_PEARL)
                 .patterns(STAR, INFINITY, HOURGLASS));
     }
@@ -457,7 +458,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(KNOT, SQUARE, TRIANGLE));
 
         save(writer, shape(SpellInit.TRUE_TOUCH, 2)
-                .items(com.mna.blocks.BlockInit.AUM.get(), Items.ARMOR_STAND, VINTEUM_DUST.get(), INFUSED_SILK.get(),
+                .items(AUM_BLOCK_ITEM.get(), Items.ARMOR_STAND, VINTEUM_DUST.get(), INFUSED_SILK.get(),
                         Items.FEATHER, Items.CLAY)
                 .patterns(CIRCLE, SQUARE));
     }

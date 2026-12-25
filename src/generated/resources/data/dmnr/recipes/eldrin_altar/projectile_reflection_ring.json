@@ -7,7 +7,7 @@
     "mna:greater_mote_air",
     "mna:greater_mote_arcane",
     "minecraft:phantom_membrane",
-    "mna:tarma_root_seeds"
+    "mna:tarma_root"
   ],
   "output": "dmnr:projectile_reflection_ring",
   "power_requirements": [

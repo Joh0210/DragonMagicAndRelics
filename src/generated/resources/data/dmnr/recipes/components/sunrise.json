@@ -2,7 +2,7 @@
   "type": "mna:component",
   "items": [
     "mna:greater_mote_arcane",
-    "mna:desert_nova_seeds",
+    "mna:desert_nova",
     "mna:ritual_focus_greater",
     "minecraft:clock",
     "minecraft:ender_pearl"
