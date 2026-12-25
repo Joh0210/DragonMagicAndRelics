@@ -1,0 +1,17 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:charm_pattern",
+    "mna:mana_crystal_fragment",
+    "mna:mote_earth",
+    "minecraft:diamond_sword",
+    "minecraft:cactus"
+  ],
+  "output": "dmnr:revenge_charm_dmg",
+  "patterns": [
+    "mna:manaweave_patterns/bolt",
+    "mna:manaweave_patterns/diamond"
+  ],
+  "quantity": 1,
+  "tier": 3
+}

@@ -1,0 +1,26 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:mundane_ring",
+    "minecraft:nether_star",
+    "mna:greater_mote_ender",
+    "mna:greater_mote_ender",
+    "mna:witherbone",
+    "mna:witherbone",
+    "minecraft:phantom_membrane",
+    "minecraft:phantom_membrane",
+    "minecraft:wither_rose"
+  ],
+  "output": "dmnr:fallen_angel_ring",
+  "patterns": [
+    "mna:manaweave_patterns/star",
+    "mna:manaweave_patterns/infinity",
+    "mna:manaweave_patterns/square",
+    "mna:manaweave_patterns/diamond",
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/hourglass"
+  ],
+  "quantity": 1,
+  "requiredFaction": "mna:undead",
+  "tier": 5
+}

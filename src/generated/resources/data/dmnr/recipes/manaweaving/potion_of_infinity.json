@@ -1,0 +1,20 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "minecraft:brewing_stand",
+    "minecraft:nether_wart",
+    "minecraft:ghast_tear",
+    "minecraft:clock",
+    "mna:arcanist_ink",
+    "mna:mote_water",
+    "mna:mote_arcane"
+  ],
+  "output": "dmnr:potion_of_infinity",
+  "patterns": [
+    "mna:manaweave_patterns/bolt",
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/bolt"
+  ],
+  "quantity": 1,
+  "tier": 3
+}

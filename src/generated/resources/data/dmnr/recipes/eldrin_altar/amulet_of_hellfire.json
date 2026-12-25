@@ -1,0 +1,27 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "mna:mundane_amulet",
+    "mna:rune_fire",
+    "mna:greater_mote_fire",
+    "mna:greater_mote_fire",
+    "mna:living_flame",
+    "mna:living_flame",
+    "minecraft:blaze_rod",
+    "minecraft:blaze_rod"
+  ],
+  "output": "dmnr:amulet_of_hellfire",
+  "power_requirements": [
+    {
+      "affinity": "FIRE",
+      "amount": 3000
+    },
+    {
+      "affinity": "ARCANE",
+      "amount": 1500
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "mna:demons",
+  "tier": 5
+}

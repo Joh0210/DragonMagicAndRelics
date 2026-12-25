@@ -1,0 +1,25 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "dmnr:revenge_charm_dmg",
+    "mna:greater_mote_earth",
+    "mna:greater_mote_earth",
+    "mna:greater_mote_arcane",
+    "minecraft:netherite_sword",
+    "minecraft:cactus",
+    "minecraft:cactus"
+  ],
+  "output": "dmnr:revenge_charm_dmg_major",
+  "power_requirements": [
+    {
+      "affinity": "EARTH",
+      "amount": 2500
+    },
+    {
+      "affinity": "ARCANE",
+      "amount": 1000
+    }
+  ],
+  "quantity": 1,
+  "tier": 5
+}

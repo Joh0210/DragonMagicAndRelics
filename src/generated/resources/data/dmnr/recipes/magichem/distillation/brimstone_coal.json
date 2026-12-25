@@ -1,0 +1,45 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "magichem"
+        }
+      ],
+      "recipe": {
+        "type": "magichem:distillation_fabrication",
+        "batch_size": 1,
+        "categories": 1,
+        "components": [
+          {
+            "count": 64,
+            "item": "magichem:essentia_fire"
+          },
+          {
+            "count": 16,
+            "item": "magichem:admixture_energy"
+          },
+          {
+            "count": 16,
+            "item": "magichem:admixture_permanence"
+          },
+          {
+            "count": 8,
+            "item": "magichem:admixture_hells"
+          },
+          {
+            "count": 6,
+            "item": "magichem:essentia_citrinitas"
+          }
+        ],
+        "object": {
+          "item": "dmnr:brimstone_coal"
+        },
+        "output_rate": 1.0,
+        "wisdom": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "dmnr:reach_ring_minor",
+    "mna:greater_mote_ender",
+    "mna:rune_ender",
+    "minecraft:ender_eye",
+    "minecraft:ender_eye",
+    "minecraft:popped_chorus_fruit",
+    "minecraft:popped_chorus_fruit"
+  ],
+  "output": "dmnr:reach_ring",
+  "patterns": [
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/inverted_triangle"
+  ],
+  "quantity": 1,
+  "tier": 4
+}

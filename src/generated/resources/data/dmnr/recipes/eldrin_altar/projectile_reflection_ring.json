@@ -1,0 +1,26 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "mna:mundane_ring",
+    "mna:rune_defense",
+    "mna:greater_mote_air",
+    "mna:greater_mote_air",
+    "mna:greater_mote_arcane",
+    "minecraft:phantom_membrane",
+    "mna:tarma_root"
+  ],
+  "output": "dmnr:projectile_reflection_ring",
+  "power_requirements": [
+    {
+      "affinity": "WIND",
+      "amount": 1500
+    },
+    {
+      "affinity": "ARCANE",
+      "amount": 500
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "mna:council",
+  "tier": 4
+}

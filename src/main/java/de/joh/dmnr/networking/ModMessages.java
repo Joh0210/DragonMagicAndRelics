@@ -34,12 +34,6 @@ public class ModMessages {
 
         INSTANCE = net;
 
-        net.messageBuilder(ToggleNightVisionC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
-                .decoder(ToggleNightVisionC2SPacket::new)
-                .encoder((ToggleNightVisionC2SPacket::toBytes))
-                .consumerMainThread(ToggleNightVisionC2SPacket::handle)
-                .add();
-
         net.messageBuilder(UseRingOfSpellStoringC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
                 .decoder(UseRingOfSpellStoringC2SPacket::new)
                 .encoder((UseRingOfSpellStoringC2SPacket::toBytes))
@@ -50,6 +44,12 @@ public class ModMessages {
                 .decoder(ToggleFlightC2SPacket::new)
                 .encoder((ToggleFlightC2SPacket::toBytes))
                 .consumerMainThread(ToggleFlightC2SPacket::handle)
+                .add();
+
+        net.messageBuilder(DyeDragonMageArmorC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(DyeDragonMageArmorC2SPacket::new)
+                .encoder((DyeDragonMageArmorC2SPacket::toBytes))
+                .consumerMainThread(DyeDragonMageArmorC2SPacket::handle)
                 .add();
 
         net.messageBuilder(SpawnRngParticleS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
@@ -77,10 +77,10 @@ public class ModMessages {
                 .consumerMainThread(ToggleBurningFrenzyS2CPacket::handle)
                 .add();
 
-        net.messageBuilder(IncrementWeatherC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
-                .decoder(IncrementWeatherC2SPacket::new)
-                .encoder((IncrementWeatherC2SPacket::toBytes))
-                .consumerMainThread(IncrementWeatherC2SPacket::handle)
+        net.messageBuilder(SpawnDragonMageArmorParticleS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(SpawnDragonMageArmorParticleS2CPacket::new)
+                .encoder(SpawnDragonMageArmorParticleS2CPacket::toBytes)
+                .consumerMainThread(SpawnDragonMageArmorParticleS2CPacket::handle)
                 .add();
     }
 

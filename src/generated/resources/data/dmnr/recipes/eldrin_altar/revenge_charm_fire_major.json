@@ -1,0 +1,26 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "dmnr:revenge_charm_fire",
+    "minecraft:netherite_sword",
+    "minecraft:magma_cream",
+    "mna:greater_mote_fire",
+    "mna:greater_mote_fire",
+    "mna:living_flame",
+    "mna:living_flame"
+  ],
+  "output": "dmnr:revenge_charm_fire_major",
+  "power_requirements": [
+    {
+      "affinity": "FIRE",
+      "amount": 2500
+    },
+    {
+      "affinity": "ARCANE",
+      "amount": 1000
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "mna:demons",
+  "tier": 5
+}

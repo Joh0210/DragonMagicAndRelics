@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "minecraft:iron_helmet",
+    "minecraft:fermented_spider_eye",
+    "minecraft:golden_carrot",
+    "forge:glass",
+    "forge:glass",
+    "mna:mote_arcane",
+    "mna:mote_air"
+  ],
+  "output": "dmnr:disappearing_tiara",
+  "patterns": [
+    "mna:manaweave_patterns/knot",
+    "mna:manaweave_patterns/knot2",
+    "mna:manaweave_patterns/knot3"
+  ],
+  "quantity": 1,
+  "requiredFaction": "mna:fey",
+  "tier": 3
+}

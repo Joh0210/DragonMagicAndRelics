@@ -1,0 +1,20 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "dmnr:ocelot_ring_minor",
+    "mna:mote_air",
+    "minecraft:rabbit_foot",
+    "minecraft:gold_block",
+    "minecraft:phantom_membrane",
+    "mna:purified_vinteum_dust",
+    "mna:purified_vinteum_dust"
+  ],
+  "output": "dmnr:ocelot_ring",
+  "patterns": [
+    "mna:manaweave_patterns/circle",
+    "mna:manaweave_patterns/bolt",
+    "mna:manaweave_patterns/circle"
+  ],
+  "quantity": 1,
+  "tier": 3
+}

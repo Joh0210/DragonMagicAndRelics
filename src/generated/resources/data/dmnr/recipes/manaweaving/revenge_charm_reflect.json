@@ -1,0 +1,17 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:charm_pattern",
+    "mna:mana_crystal_fragment",
+    "mna:mote_arcane",
+    "minecraft:diamond_sword",
+    "minecraft:shield"
+  ],
+  "output": "dmnr:revenge_charm_reflect",
+  "patterns": [
+    "mna:manaweave_patterns/bolt",
+    "mna:manaweave_patterns/knot"
+  ],
+  "quantity": 1,
+  "tier": 3
+}
