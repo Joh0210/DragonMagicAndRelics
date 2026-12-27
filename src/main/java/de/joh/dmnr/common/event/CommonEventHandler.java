@@ -34,7 +34,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 
 /**
  * These event handlers take care of processing events which are on the server and client. (No damage events)
- * Functions marked with @SubscribeEvent are called by the forge event bus handler.
+ * Functions marked with @SubscribeEvent are called by the NeoForge event bus.
  */
 @EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID)
 public class CommonEventHandler {
@@ -106,14 +106,16 @@ public class CommonEventHandler {
     }
 
     /**
-     * - Arcane Crown (Dragon Magic)
-     * <br> - Antidote Bracelet (Dragon Magic)
+     * - Antidote Bracelet (Dragon Magic)
      */
     @SubscribeEvent
     public static void onPlayerTickStart(PlayerTickEvent.Pre event){
         AntidoteBraceletDragonMagic.eventHandlePoisonConversion(event);
     }
 
+    /**
+     * - Arcane Crown (Dragon Magic)
+     */
     @SubscribeEvent
     public static void onPlayerTickEnd(PlayerTickEvent.Post event){
         ArcaneCrownDragonMagic.eventHandleManaBoost(event);

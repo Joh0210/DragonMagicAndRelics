@@ -186,7 +186,7 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
 
     /**
      * @return the fake player that acts for the owner in the protection checks. Without an owner, it is the anonymous
-     * fake player of Forge, which M&A uses as well.
+     * fake player of NeoForge, which M&A uses as well.
      */
     private @NotNull Player getOwnerPlayer(@NotNull ServerLevel level) {
         return owner == null ? FakePlayerFactory.getMinecraft(level) : FakePlayerFactory.get(level, owner);

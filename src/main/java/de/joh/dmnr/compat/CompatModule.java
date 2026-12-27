@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
  * <p>
  * Implementations may freely reference classes of their mod, because they are only loaded by {@link ModCompat}
  * after it has checked that the mod is installed. Client-only code belongs in a separate class that the
- * implementation calls via {@link net.neoforged.fml.DistExecutor}.
+ * implementation only calls if {@link net.neoforged.fml.loading.FMLEnvironment#dist} is the client.
  * @author Joh0210
  */
 public interface CompatModule {

@@ -10,6 +10,7 @@ import de.joh.dmnr.common.dragonmagic.WitherguardAmuletDragonMagic;
 import de.joh.dmnr.common.effects.harmful.HellfireMobEffect;
 import de.joh.dmnr.common.item.*;
 import de.joh.dmnr.DragonMagicAndRelics;
+import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -22,6 +23,14 @@ import net.neoforged.fml.common.EventBusSubscriber;
  */
 @EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID)
 public class DamageEventHandler {
+    /**
+     * Runs before the handlers of other mods, so they can still protect the entity.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onEntityInvulnerabilityCheck(EntityInvulnerabilityCheckEvent event) {
+        HellfireMobEffect.handleFireImmunity(event);
+    }
+
     /**
      * Runs before the other handlers (including those of Mana and Artifice) change the damage. Damage that Minecraft
      * ignores, because the entity was just hurt, is skipped.

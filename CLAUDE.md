@@ -39,7 +39,7 @@ Guidance for Claude Code when working in this repository.
 - `src/main/templates/META-INF/neoforge.mods.toml` and `src/main/templates/pack.mcmeta` are templates. The `generateModMetadata` task in `build.gradle` expands their `${...}` placeholders; every placeholder must be listed in its `replaceProperties` map. Never put `META-INF/neoforge.mods.toml` or `pack.mcmeta` into `src/main/resources`.
 - Mods for 1.21.1 use the Mojang mappings at runtime, so nothing is remapped and mod dependencies are declared with the normal configurations `implementation`, `compileOnly`, `runtimeOnly` and the custom `localRuntime` (development runs only). `magichemData` only resolves the MagiChem jar (the last version, for 1.20.1) as a file for `runData` (see "MagiChem recipes"). JEI comes from the BlameJared repository and needs its config library `mezz_config` as a separate dependency. They are **not transitive**; every required mod has to be listed explicitly. Every repository has a `content { includeGroup ... }` filter.
 - A new required mod needs: version + range in `gradle.properties`, a dependency in `build.gradle`, an entry in the `replaceProperties` map and a `[[dependencies.${mod_id}]]` block in the `neoforge.mods.toml` template.
-- There is no Mixin setup. If a Mixin ever becomes necessary, it only needs a Mixin config file and a `[[mixins]]` block in the `neoforge.mods.toml` template.
+- Mixins live in `de.joh.dmnr.mixin` and must be listed in `src/main/resources/dmnr.mixins.json`, which the `neoforge.mods.toml` template registers with a `[[mixins]]` block. MixinExtras is provided by NeoForge. The only one is `LivingEntityHellfireMixin`: Hellfire has to ignore Fire Resistance, and NeoForge fires no event before Minecraft checks that effect.
 - **Dedicated server:** M&A 5.0.0 (file 10581357) crashes on dedicated servers, so `runServer` and `runGameTestServer` fail during mod loading: `com.mna.events.FMLClientEventHandlers` has `@EventBusSubscriber` without `Dist.CLIENT`, but only `@OnlyIn(Dist.CLIENT)` listeners (the same goes for `LivingRenderEvents` and `PlayerRenderEvents`). This has to be fixed in M&A.
 
 ### Tomes And Libs (`lib/tnl-<tnl_version>.jar`)
@@ -103,9 +103,11 @@ src/main/java/de/joh/dmnr/
 │   ├── gametest/                  GameTests of the core content (those of the integrations live in compat/<mod>/gametest)
 │   └── util/                      CommonConfig (dmnr-common.toml), RLoc (ResourceLocation helper), TranspositionHelper
 ├── datagen/                       Data generators (GatherDataEvent): blockstates, block models, item models, tags, block loot tables
+├── mixin/                         Mixins (listed in dmnr.mixins.json), only where no event or API exists
 └── networking/                    ModMessages (payload registration) and packet/ (S2C/C2S packets as CustomPacketPayload records)
 src/main/templates/                META-INF/neoforge.mods.toml, pack.mcmeta (expanded from gradle.properties)
 src/main/resources/
+├── dmnr.mixins.json               Mixin config
 ├── assets/dmnr/                   lang/ (en_us, zh_cn, ko_kr, ru_ru), guide/ (Codex entries), textures/,
 │                                  models/block/<block_id>/ (hand-made parts: element models, OBJ wrappers + .obj,
 │                                  Flywheel partial models, additional models of block entity renderers),
@@ -144,4 +146,4 @@ src/generated/resources/           Datagen output (./gradlew runData), committed
 - **Recipes/data**: all other JSON files (all other recipe types: `rituals`, `progression`; advancements, damage types, Codex, lang) are maintained by hand. M&A-specific recipe types live in the respective subfolders of `data/dmnr/recipe`.
 - **Configuration**: balancing values should be `ModConfigSpec` entries in `CommonConfig` instead of hardcoded values whenever they should be adjustable for modpacks.
 - **Code style**: English identifiers and comments, Javadoc on classes with `@author Joh0210`, `@NotNull`/`@Nullable` from `org.jetbrains.annotations`. Follow the style of the surrounding class.
-- **Mixins** only when there is no other way via events/APIs – they can easily cause incompatibilities (see "Build configuration" for the required setup).
+- **Mixins** only when there is no other way via events/APIs – they can easily cause incompatibilities (see "Build configuration" for the setup).

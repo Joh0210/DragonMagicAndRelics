@@ -32,7 +32,6 @@ import top.theillusivec4.curios.api.SlotResult;
 
 import javax.annotation.Nullable;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Ring that can store a spell to be cast with a keybind

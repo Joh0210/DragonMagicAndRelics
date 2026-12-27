@@ -132,7 +132,11 @@ public class BraceletOfFriendshipItem extends ItemBagBase implements ICurioItem,
         // can't protect nonPlayer entities without owners
         if (referenceTarget == null) return false;
 
-        for (SlotResult result : CuriosApi.getCuriosHelper().findCurios(sourceEntity, de.joh.dmnr.common.init.ItemInit.BRACELET_OF_FRIENDSHIP.get())) {
+        List<SlotResult> bracelets = CuriosApi.getCuriosInventory(sourceEntity)
+                .map(curios -> curios.findCurios(de.joh.dmnr.common.init.ItemInit.BRACELET_OF_FRIENDSHIP.get()))
+                .orElse(List.of());
+
+        for (SlotResult result : bracelets) {
 
             ItemStack stack = result.stack();
             Item item = stack.getItem();

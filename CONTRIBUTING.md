@@ -28,6 +28,7 @@ Located in: `src/main/java/de/joh/dmnr`
   - `networking`: Handles communication between client and server using packets.
   - `api`: Exposed API allowing other mods to hook into DM&R features.
   - `capabilities`: Extensions to player data (NeoForge data attachments).
+  - `mixin`: Mixins into Minecraft, only used where no event or API exists.
 
 Subpackages in `common` group game areas. Content is initialized in the corresponding `init` classes.  
 Events are handled in the `event` package, and reusable helper functions are located in `util`.

@@ -40,13 +40,15 @@ public abstract class RevengeCharmItem extends ChargeableDragonMagicItem impleme
 
     public static void handleRevengeCharm(LivingIncomingDamageEvent event){
         if(event.getEntity() instanceof Player defender && event.getSource().getEntity() instanceof LivingEntity attacker){
+            // A shield only blocks the damage after this event. A blocked hit triggers the charm, but there is no damage to reflect.
+            float damage = defender.isDamageSourceBlocked(event.getSource()) ? 0.0f : event.getAmount();
             CuriosApi.getCuriosInventory(defender).ifPresent(curiosProvider -> {
                 curiosProvider.getCurios().forEach((identifier, stackHandler) -> {
                     for (int k = 0; k < stackHandler.getSlots(); k++) {
                         ItemStack stack = stackHandler.getStacks().getStackInSlot(k);
                         if (!stack.isEmpty() && stack.getItem() instanceof RevengeCharmItem revengeItem) {
                             if(revengeItem.isEquippedAndHasMana(event.getEntity(), revengeItem.amount, true)){
-                                revengeItem.revenge(defender, attacker, event.getAmount());
+                                revengeItem.revenge(defender, attacker, damage);
                                 // todo: add Particle?
                             }
                         }

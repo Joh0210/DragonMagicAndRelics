@@ -6,8 +6,6 @@ import com.mna.gui.containers.slots.ItemFilterSlot;
 import com.mna.inventory.ItemInventoryBase;
 import com.mna.items.filters.ItemFilterGroup;
 import de.joh.dmnr.client.init.ContainerInit;
-import de.joh.dmnr.common.init.ItemInit;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;

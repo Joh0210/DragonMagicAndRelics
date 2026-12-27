@@ -16,7 +16,7 @@ import com.illusivesoulworks.caelus.api.RenderCapeEvent;
 
 /**
  * These event handlers take care of processing events which are on client side only.
- * Functions marked with @SubscribeEvent are called by the forge event bus handler.
+ * Functions marked with @SubscribeEvent are called by the NeoForge event bus.
  */
 public class ClientEventHandler {
     @EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, value = Dist.CLIENT)

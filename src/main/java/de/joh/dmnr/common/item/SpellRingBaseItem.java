@@ -14,7 +14,6 @@ import com.mna.items.ItemInit;
 import com.mna.items.base.IItemWithGui;
 import com.mna.spells.SpellCaster;
 import com.mna.spells.crafting.SpellRecipe;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
