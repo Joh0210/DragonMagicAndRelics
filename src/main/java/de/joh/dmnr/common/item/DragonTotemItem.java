@@ -8,6 +8,7 @@ import de.joh.dmnr.networking.ModMessages;
 import de.joh.dmnr.networking.packet.SpawnDragonMageArmorParticleS2CPacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -24,11 +25,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -49,7 +49,7 @@ public class DragonTotemItem extends Item {
      */
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         if (this == ItemInit.DRAGON_TOTEM_EMPTY.get()) {
             tooltip.add(Component.translatable("item.dmnr.dragon_totem_empty.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         } else {
@@ -65,7 +65,7 @@ public class DragonTotemItem extends Item {
             }
             tooltip.add(Component.translatable("item.dmnr.dragon_totem.warning").withStyle(ChatFormatting.DARK_RED));
         }
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 
     /**
@@ -131,7 +131,7 @@ public class DragonTotemItem extends Item {
     public static void eventHandleSorcerersPride(MobEffectEvent.Added event) {
         if (event.getEntity() instanceof Player player) {
             MobEffectInstance prideEffect = event.getEffectInstance();
-            if (prideEffect.getEffect() == EffectInit.SORCERERS_PRIDE.get() && prideEffect.getAmplifier() >= 4) {
+            if (prideEffect.is(EffectInit.SORCERERS_PRIDE) && prideEffect.getAmplifier() >= 4) {
                 InteractionHand hand = getTotemHand(player);
 
                 if (hand != null) {
@@ -178,14 +178,14 @@ public class DragonTotemItem extends Item {
         }
     }
 
-    private static int countHarmfulEffects(LivingEntity entity, @Nullable MobEffect ignored) {
+    private static int countHarmfulEffects(LivingEntity entity, @Nullable Holder<MobEffect> ignored) {
         return (int) entity.getActiveEffects().stream()
                 .map(MobEffectInstance::getEffect)
-                .filter(effect -> effect != ignored && isCountedHarmful(effect))
+                .filter(effect -> !effect.equals(ignored) && isCountedHarmful(effect))
                 .count();
     }
 
-    private static boolean isCountedHarmful(@NotNull MobEffect effect) {
-        return effect.getCategory() == MobEffectCategory.HARMFUL && effect != EffectInit.SPELL_STORING_COOLDOWN.get();
+    private static boolean isCountedHarmful(@NotNull Holder<MobEffect> effect) {
+        return effect.value().getCategory() == MobEffectCategory.HARMFUL && !effect.is(EffectInit.SPELL_STORING_COOLDOWN);
     }
 }

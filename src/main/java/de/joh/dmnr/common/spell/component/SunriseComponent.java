@@ -11,7 +11,6 @@ import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.entities.EntityInit;
 import com.mna.entities.rituals.TimeChangeBall;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -33,7 +32,7 @@ public class SunriseComponent extends SpellEffect {
 
             BlockPos blockPos = (target.isBlock()) ? (new BlockPos(target.getBlock().getX(), (target.getBlock().getY() + 3), target.getBlock().getZ())) : (new BlockPos(target.getEntity().getOnPos().getX(), (target.getEntity().getOnPos().getY() + 3), target.getEntity().getOnPos().getZ()));
 
-            Entity auroraBall = EntityInit.STARBALL_ENTITY.get().spawn((ServerLevel)context.getLevel(), (CompoundTag) null, null, blockPos, MobSpawnType.TRIGGERED, true, false);
+            Entity auroraBall = EntityInit.STARBALL_ENTITY.get().spawn((ServerLevel)context.getLevel(), null, blockPos, MobSpawnType.TRIGGERED, true, false);
             if (auroraBall instanceof TimeChangeBall) {
                 ((TimeChangeBall) auroraBall).setTimeChangeType(TimeChangeBall.TIME_CHANGE_DAY);
                 return ComponentApplicationResult.SUCCESS;

@@ -10,9 +10,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -28,7 +28,7 @@ public class DragonPowerAmuletItem extends BaseDragonMagicItem implements ICurio
     public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
         ICurioItem.super.onUnequip(slotContext, newStack, stack);
 
-        slotContext.entity().removeEffect(EffectInit.SORCERERS_PRIDE.get());
+        slotContext.entity().removeEffect(EffectInit.SORCERERS_PRIDE);
     }
 
 
@@ -43,12 +43,12 @@ public class DragonPowerAmuletItem extends BaseDragonMagicItem implements ICurio
         ICurioItem.super.curioTick(slotContext, stack);
 
         LivingEntity livingEntity = slotContext.entity();
-        MobEffectInstance regen = livingEntity.getEffect(EffectInit.SORCERERS_PRIDE.get());
+        MobEffectInstance regen = livingEntity.getEffect(EffectInit.SORCERERS_PRIDE);
 
         int amplifier = this.hasDragonMagic(livingEntity) ? 2 : 1;
 
         if(regen == null || regen.getAmplifier() < amplifier) {
-            livingEntity.addEffect(new MobEffectInstance(EffectInit.SORCERERS_PRIDE.get(), -1, amplifier, false, false));
+            livingEntity.addEffect(new MobEffectInstance(EffectInit.SORCERERS_PRIDE, -1, amplifier, false, false));
         }
     }
 
@@ -59,13 +59,13 @@ public class DragonPowerAmuletItem extends BaseDragonMagicItem implements ICurio
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         int level = 2; // Sorcerers Pride II
         tooltip.add(Component.translatable("item.dmnr.amulet_of_dragon_power.description",
                 SorcerersPrideMobEffect.getMagnitudeBoost(level),
-                ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(SorcerersPrideMobEffect.getDamageBoost(level)),
+                ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(SorcerersPrideMobEffect.getDamageBoost(level)),
                 SorcerersPrideMobEffect.getDurationBoost(level)).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 }

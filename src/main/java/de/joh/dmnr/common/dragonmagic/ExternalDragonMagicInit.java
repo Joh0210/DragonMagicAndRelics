@@ -3,8 +3,8 @@ package de.joh.dmnr.common.dragonmagic;
 import com.mna.api.ManaAndArtificeMod;
 import com.mna.api.spells.adjusters.DefaultAdjusters;
 import de.joh.tnl.api.item.DragonMagicRegistry;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 
 /**
  * Dragon Magic of the items of other mods.

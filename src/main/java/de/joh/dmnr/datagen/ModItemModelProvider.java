@@ -8,11 +8,11 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.client.model.generators.loaders.CompositeModelBuilder;
-import net.minecraftforge.client.model.generators.loaders.ObjModelBuilder;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
+import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.Objects;
 
@@ -36,7 +36,7 @@ public class ModItemModelProvider extends DefaultItemModelProvider {
     @Override
     protected void defaultItem(Item item) {
         if (item instanceof DragonMageArmorItem) {
-            ResourceLocation id = Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item));
+            ResourceLocation id = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item));
             ResourceLocation texture = id.withPrefix(ITEM_FOLDER + "/");
             getBuilder(id.getPath())
                     .parent(GENERATED)
@@ -49,7 +49,7 @@ public class ModItemModelProvider extends DefaultItemModelProvider {
 
     private void fireResistanceBracelet() {
         getBuilder(ItemInit.FIRE_RESISTANCE_BRACELET.getId().getPath())
-                .parent(new ModelFile.UncheckedModelFile("forge:item/default"))
+                .parent(new ModelFile.UncheckedModelFile("neoforge:item/default"))
                 .customLoader(CompositeModelBuilder::begin)
                 .child("main", nested()
                         .customLoader(ObjModelBuilder::begin)
@@ -76,7 +76,7 @@ public class ModItemModelProvider extends DefaultItemModelProvider {
     private void riftEmitter() {
         getBuilder(ItemInit.RIFT_EMITTER_ITEM.getId().getPath())
                 .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
-                .texture("particle", new ResourceLocation("mna", "block/artifice/wizard_lab/inscription_table"))
+                .texture("particle", ResourceLocation.fromNamespaceAndPath("mna", "block/artifice/wizard_lab/inscription_table"))
                 .transforms()
                 .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).scale(0.375F).rotation(75, 45, 0).translation(0, 1.5F, 0).end()
                 .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).scale(0.375F).rotation(75, 45, 0).translation(0, 1.5F, 0).end()

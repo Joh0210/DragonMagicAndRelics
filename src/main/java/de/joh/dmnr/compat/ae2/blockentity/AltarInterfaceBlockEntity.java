@@ -5,20 +5,17 @@ import appeng.api.upgrades.IUpgradeInventory;
 import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.util.IConfigManager;
 import appeng.api.util.IConfigurableObject;
-import appeng.blockentity.grid.AENetworkBlockEntity;
+import appeng.blockentity.grid.AENetworkedBlockEntity;
 import de.joh.dmnr.compat.ae2.AE2Init;
 import de.joh.dmnr.compat.ae2.logic.AltarInterfaceLogic;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -30,14 +27,13 @@ import java.util.List;
  * @see AltarInterfaceLogic
  * @author Joh0210
  */
-public class AltarInterfaceBlockEntity extends AENetworkBlockEntity implements IUpgradeableObject, IConfigurableObject {
+public class AltarInterfaceBlockEntity extends AENetworkedBlockEntity implements IUpgradeableObject, IConfigurableObject {
     private final AltarInterfaceLogic logic = new AltarInterfaceLogic(getMainNode(), this);
     /**
      * The altar remembers the item handlers of the inventories it found, so there must be one instance for the whole
      * lifetime of the block entity.
      */
     private final IItemHandler altarItemHandler = new ExtractOnlyItemHandler(logic.getStorage().toItemHandler());
-    private LazyOptional<IItemHandler> itemHandlerCapability = LazyOptional.of(() -> altarItemHandler);
 
     public AltarInterfaceBlockEntity(BlockPos pos, BlockState state) {
         super(AE2Init.ALTAR_INTERFACE_ENTITY.get(), pos, state);
@@ -45,6 +41,13 @@ public class AltarInterfaceBlockEntity extends AENetworkBlockEntity implements I
 
     public @NotNull AltarInterfaceLogic getLogic() {
         return logic;
+    }
+
+    /**
+     * @return the item handler capability of this block
+     */
+    public @NotNull IItemHandler getAltarItemHandler() {
+        return altarItemHandler;
     }
 
     @Override
@@ -58,15 +61,15 @@ public class AltarInterfaceBlockEntity extends AENetworkBlockEntity implements I
     }
 
     @Override
-    public void saveAdditional(CompoundTag data) {
-        super.saveAdditional(data);
-        logic.writeToNBT(data);
+    public void saveAdditional(CompoundTag data, HolderLookup.Provider registries) {
+        super.saveAdditional(data, registries);
+        logic.writeToNBT(data, registries);
     }
 
     @Override
-    public void loadTag(CompoundTag data) {
-        super.loadTag(data);
-        logic.readFromNBT(data);
+    public void loadTag(CompoundTag data, HolderLookup.Provider registries) {
+        super.loadTag(data, registries);
+        logic.readFromNBT(data, registries);
     }
 
     @Override
@@ -90,27 +93,6 @@ public class AltarInterfaceBlockEntity extends AENetworkBlockEntity implements I
             return logic.getStorage();
         }
         return super.getSubInventory(id);
-    }
-
-    @Override
-    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        // Without a side too, because the altar asks for the inventories like that.
-        if (cap == ForgeCapabilities.ITEM_HANDLER) {
-            return itemHandlerCapability.cast();
-        }
-        return super.getCapability(cap, side);
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        itemHandlerCapability.invalidate();
-    }
-
-    @Override
-    public void reviveCaps() {
-        super.reviveCaps();
-        itemHandlerCapability = LazyOptional.of(() -> altarItemHandler);
     }
 
     /**

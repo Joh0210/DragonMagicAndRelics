@@ -24,9 +24,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
@@ -79,10 +79,10 @@ public class BraceletOfFriendshipItem extends ItemBagBase implements ICurioItem,
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level worldIn, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(Component.translatable("tooltip.dmnr.bracelet_of_friendship").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     @Override
@@ -169,7 +169,7 @@ public class BraceletOfFriendshipItem extends ItemBagBase implements ICurioItem,
     /**
      * Friendly Fire off: Protects friends from dmg by the user if BraceletOfFriendshipItem is worn.
      */
-    public static void eventHandleProtectFriends(LivingAttackEvent event){
+    public static void eventHandleProtectFriends(LivingIncomingDamageEvent event){
         if(event.getSource().getEntity() instanceof LivingEntity sourceEntity && shouldProtect(sourceEntity, event.getEntity())){
             event.setCanceled(true);
         }

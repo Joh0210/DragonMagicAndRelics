@@ -21,8 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import org.jetbrains.annotations.NotNull;
@@ -36,13 +36,13 @@ public class JournalOfMysteriesItem extends Item implements IRelic, ICurioItem, 
     }
 
     public static void roteBoost(RoteProgressGainedEvent event) {
-        if (CuriosApi.getCuriosHelper().findFirstCurio(event.getPlayer(), ItemInit.JOURNAL_OF_MYSTERIES.get()).isPresent()) {
+        if (CuriosApi.getCuriosInventory(event.getPlayer()).flatMap(curios -> curios.findFirstCurio(ItemInit.JOURNAL_OF_MYSTERIES.get())).isPresent()) {
             event.setAmount(event.getAmount() * 2.5f * (ItemInit.JOURNAL_OF_MYSTERIES.get() instanceof IDragonMagicItem dmItem && dmItem.hasDragonMagic(event.getPlayer()) ? 2 : 1));
         }
     }
 
     public static void masteryBoost(MasteryGainedEvent event) {
-        if (CuriosApi.getCuriosHelper().findFirstCurio(event.getPlayer(), ItemInit.JOURNAL_OF_MYSTERIES.get()).isPresent()) {
+        if (CuriosApi.getCuriosInventory(event.getPlayer()).flatMap(curios -> curios.findFirstCurio(ItemInit.JOURNAL_OF_MYSTERIES.get())).isPresent()) {
             event.setAmount(event.getAmount() * 2.5f * (ItemInit.JOURNAL_OF_MYSTERIES.get() instanceof IDragonMagicItem dmItem && dmItem.hasDragonMagic(event.getPlayer()) ? 2 : 1));
         }
     }
@@ -60,7 +60,7 @@ public class JournalOfMysteriesItem extends Item implements IRelic, ICurioItem, 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, @NotNull Player player, @NotNull InteractionHand hand) {
         if (this.hasDragonMagic(player)) {
-            player.getCapability(PlayerRoteSpellsProvider.ROTE).ifPresent((p) -> {
+            player.getExistingData(PlayerRoteSpellsProvider.ROTE).ifPresent((p) -> {
                 if(!p.isRote(SpellInit.SORCERERS_PRIDE)) {
                     p.setRoteXP(RLoc.create("components/sorcerers_pride"), SpellInit.SORCERERS_PRIDE.requiredXPForRote()+1);
                     player.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1.0F, 1.0F);
@@ -71,7 +71,7 @@ public class JournalOfMysteriesItem extends Item implements IRelic, ICurioItem, 
         if (!level.isClientSide()) {
             MutableComponent text = Component.translatable("item.dmnr.journal_of_mysteries.chat");
             if (!this.hasDragonMagic(player)) {
-                text.withStyle(style -> style.withFont(new ResourceLocation("minecraft", "alt")));
+                text.withStyle(style -> style.withFont(ResourceLocation.withDefaultNamespace("alt")));
             }
             player.sendSystemMessage(text);
         }
@@ -81,11 +81,11 @@ public class JournalOfMysteriesItem extends Item implements IRelic, ICurioItem, 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level worldIn, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(Component.translatable("item.dmnr.journal_of_mysteries.lore").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.dmnr.journal_of_mysteries.lore_2").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         this.tooltipAddition(tooltip);
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 }

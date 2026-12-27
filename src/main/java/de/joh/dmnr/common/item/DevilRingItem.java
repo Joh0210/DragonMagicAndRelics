@@ -13,10 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.extensions.IForgeItem;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -29,15 +27,15 @@ import java.util.List;
  * @see MagicEventHandler
  * @author Joh0210
  */
-public class DevilRingItem extends TieredItem implements IForgeItem, ICurioItem, IFactionSpecific {
+public class DevilRingItem extends TieredItem implements ICurioItem, IFactionSpecific {
     private int _tier = -1;
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level worldIn, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(Component.translatable("tooltip.dmnr.devil_ring").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     @Override
@@ -71,7 +69,7 @@ public class DevilRingItem extends TieredItem implements IForgeItem, ICurioItem,
     public static void eventHandleTurnIntoHellfire(SpellCastEvent event){
         LivingEntity caster = event.getSource().getCaster();
         if (caster != null) {
-            if (CuriosApi.getCuriosHelper().findFirstCurio(caster, ItemInit.DEVIL_RING.get()).isPresent() &&
+            if (CuriosApi.getCuriosInventory(caster).flatMap(curios -> curios.findFirstCurio(ItemInit.DEVIL_RING.get())).isPresent() &&
                     (event.getSpell().getHighestAffinity() == Affinity.FIRE || event.getSpell().getHighestAffinity() == Affinity.LIGHTNING)) {
                 event.getSpell().setOverrideAffinity(Affinity.HELLFIRE);
             }

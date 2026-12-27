@@ -8,6 +8,7 @@ import de.joh.tnl.api.item.IDragonMagicItem;
 import de.joh.dmnr.api.util.PotionFilter;
 import de.joh.dmnr.client.gui.NamedPotionOfInfinity;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
@@ -18,12 +19,11 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -40,11 +40,11 @@ public class PotionOfInfinityItem extends ItemBagBase implements ITieredItem<Pot
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.dmnr.potion_of_infinity.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         this.tooltipAddition(tooltip);
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 
     @Override
@@ -53,7 +53,7 @@ public class PotionOfInfinityItem extends ItemBagBase implements ITieredItem<Pot
     }
 
     @Override
-    public int getUseDuration(@NotNull ItemStack stack) {
+    public int getUseDuration(@NotNull ItemStack stack, @NotNull LivingEntity entity) {
         return 32;
     }
 
@@ -64,9 +64,9 @@ public class PotionOfInfinityItem extends ItemBagBase implements ITieredItem<Pot
             ItemInventoryBase inv = new ItemInventoryBase(itemstack);
             ItemStack potion = inv.getStackInSlot(0);
             if (potion.getItem() instanceof PotionItem) {
-                for(MobEffectInstance mobEffectInstance : PotionUtils.getMobEffects(potion)) {
-                    if (mobEffectInstance.getEffect().isInstantenous()) {
-                        mobEffectInstance.getEffect().applyInstantenousEffect(entity, entity, entity, mobEffectInstance.getAmplifier(), 1.0F);
+                for(MobEffectInstance mobEffectInstance : potion.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects()) {
+                    if (mobEffectInstance.getEffect().value().isInstantenous()) {
+                        mobEffectInstance.getEffect().value().applyInstantenousEffect(entity, entity, entity, mobEffectInstance.getAmplifier(), 1.0F);
                     } else {
                         entity.addEffect(new MobEffectInstance(mobEffectInstance));
                     }

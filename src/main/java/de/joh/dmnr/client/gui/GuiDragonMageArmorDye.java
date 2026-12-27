@@ -33,6 +33,7 @@ import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -231,7 +232,6 @@ public class GuiDragonMageArmorDye extends GuiJEIDisable<ContainerDragonMageArmo
 
     @Override
     protected void renderBg(@NotNull GuiGraphics pGuiGraphics, float partialTicks, int mouseX, int mouseY) {
-        this.renderBackground(pGuiGraphics);
         RenderSystem.enableBlend();
         pGuiGraphics.blit(GuiTextures.Items.SPELL_RECIPE, leftPos, topPos, imageWidth, imageHeight, 0, 0, VELLUM_WIDTH, VELLUM_HEIGHT, 256, 256);
         RenderSystem.disableBlend();
@@ -258,9 +258,10 @@ public class GuiDragonMageArmorDye extends GuiJEIDisable<ContainerDragonMageArmo
         pGuiGraphics.fill(x + 1, y + 1, x + PIECE_SIZE - 1, y + PIECE_SIZE - 1, wingCape ? SLOT_COLOR : SLOT_COLOR_UNSELECTED);
 
         Player player = this.minecraft.player;
-        if (player instanceof AbstractClientPlayer clientPlayer && clientPlayer.isCapeLoaded() && clientPlayer.getCloakTextureLocation() != null) {
+        ResourceLocation cape = player instanceof AbstractClientPlayer clientPlayer ? clientPlayer.getSkin().capeTexture() : null;
+        if (cape != null) {
             // The outside of the cape is 10x16 pixels at (1, 1) of the 64x32 cape texture
-            pGuiGraphics.blit(clientPlayer.getCloakTextureLocation(), x + 4, y + 1, 10, 16, 1, 1, 10, 16, 64, 32);
+            pGuiGraphics.blit(cape, x + 4, y + 1, 10, 16, 1, 1, 10, 16, 64, 32);
         } else {
             pGuiGraphics.renderItem(new ItemStack(Items.ELYTRA), x + 1, y + 1);
         }
@@ -327,7 +328,7 @@ public class GuiDragonMageArmorDye extends GuiJEIDisable<ContainerDragonMageArmo
             player.yHeadRot = player.getYRot();
             player.yHeadRotO = player.getYRot();
             InventoryScreen.renderEntityInInventory(pGuiGraphics, leftPos + PREVIEW_X, topPos + PREVIEW_Y, PREVIEW_SCALE,
-                    new Quaternionf().rotateZ((float) Math.PI), null, player);
+                    new Vector3f(), new Quaternionf().rotateZ((float) Math.PI), null, player);
         } finally {
             for (int i = 0; i < armor.size(); i++) {
                 armor.set(i, original[i]);
@@ -341,7 +342,7 @@ public class GuiDragonMageArmorDye extends GuiJEIDisable<ContainerDragonMageArmo
     }
 
     private void renderPieces(GuiGraphics pGuiGraphics) {
-        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+        for (ArmorItem.Type type : DragonMageArmorItem.PIECES) {
             int x = pieceX(type);
             int y = topPos + PIECES_Y;
             boolean isSelected = selected.contains(type);
@@ -415,7 +416,7 @@ public class GuiDragonMageArmorDye extends GuiJEIDisable<ContainerDragonMageArmo
         if (mouseY < topPos + PIECES_Y || mouseY >= topPos + PIECES_Y + PIECE_SIZE) {
             return null;
         }
-        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+        for (ArmorItem.Type type : DragonMageArmorItem.PIECES) {
             if (mouseX >= pieceX(type) && mouseX < pieceX(type) + PIECE_SIZE) {
                 return type;
             }

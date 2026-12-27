@@ -13,10 +13,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -33,13 +32,13 @@ public class BattleMageRingItem extends Item implements IDamageAdjustmentItem, I
     }
 
     @Override
-    public boolean canAdjustAttacking(LivingHurtEvent event, Player attacker, ItemStack damageAdjustmentItem) {
+    public boolean canAdjustAttacking(LivingIncomingDamageEvent event, Player attacker, ItemStack damageAdjustmentItem) {
         return event.getSource().is(DamageTypeTags.BYPASSES_ARMOR); // More or less IS_MAGIC
 
     }
 
     @Override
-    public float adjustAttacking(LivingHurtEvent event, Player attacker, ItemStack damageAdjustmentItem, float amount) {
+    public float adjustAttacking(LivingIncomingDamageEvent event, Player attacker, ItemStack damageAdjustmentItem, float amount) {
         AttributeInstance attackAttribute = attacker.getAttribute(Attributes.ATTACK_DAMAGE);
         int attack = (attackAttribute != null) ? (int) Math.round(attackAttribute.getValue()) : 1;
         attack = Math.max(1, attack);
@@ -50,20 +49,20 @@ public class BattleMageRingItem extends Item implements IDamageAdjustmentItem, I
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level worldIn, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(Component.translatable("item.dmnr.battle_mage_ring.lore_1").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.dmnr.battle_mage_ring.lore_2").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     @Override
-    public boolean canAdjustDefending(LivingHurtEvent event, Player defender, ItemStack damageAdjustmentItem) {
+    public boolean canAdjustDefending(LivingIncomingDamageEvent event, Player defender, ItemStack damageAdjustmentItem) {
         return false;
     }
 
     @Override
-    public float adjustDefending(LivingHurtEvent event, Player defender, ItemStack damageAdjustmentItem, float amount) {
+    public float adjustDefending(LivingIncomingDamageEvent event, Player defender, ItemStack damageAdjustmentItem, float amount) {
         return amount;
     }
 }

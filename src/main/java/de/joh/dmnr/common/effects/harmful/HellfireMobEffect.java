@@ -10,8 +10,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Converts fire-dmg into magical dmg, ignoring resistances
@@ -27,9 +26,9 @@ public class HellfireMobEffect extends MobEffect {
         return ResourceKey.create(Registries.DAMAGE_TYPE, RLoc.create("spell_hellfire"));
     }
 
-    public static void handleHellfire(LivingAttackEvent event){
+    public static void handleHellfire(LivingIncomingDamageEvent event){
         LivingEntity targetEntity = event.getEntity();
-        if(event.getSource().is(DamageTypeTags.IS_FIRE) && targetEntity.hasEffect(EffectInit.HELLFIRE_EFFECT.get())){
+        if(event.getSource().is(DamageTypeTags.IS_FIRE) && targetEntity.hasEffect(EffectInit.HELLFIRE_EFFECT)){
 
             float amount = event.getAmount()* 2;
 

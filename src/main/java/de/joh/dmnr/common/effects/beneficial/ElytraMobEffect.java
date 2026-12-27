@@ -12,9 +12,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
 import org.jetbrains.annotations.NotNull;
-import top.theillusivec4.caelus.api.CaelusApi;
+import com.illusivesoulworks.caelus.api.CaelusApi;
+import com.mna.effects.interfaces.IEntityAttributeEffect;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * This effect gives an elytra fly.
@@ -25,19 +26,20 @@ import top.theillusivec4.caelus.api.CaelusApi;
  * todo: refactor
  * @author Joh0210
  */
-public class ElytraMobEffect extends MobEffect {
+public class ElytraMobEffect extends MobEffect implements IEntityAttributeEffect {
     public ElytraMobEffect() {
         super(MobEffectCategory.BENEFICIAL, 0);
     }
 
-    public boolean isDurationEffectTick(int pDuration, int pAmplifier) {
+    @Override
+    public boolean shouldApplyEffectTickThisTick(int pDuration, int pAmplifier) {
         return true;
     }
 
     @Override
-    public void applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
         if(livingEntity instanceof Player player) {
-            if (!player.hasEffect(de.joh.dmnr.common.init.EffectInit.FLY_DISABLED.get()) && amplifier>= 1) {
+            if (!player.hasEffect(de.joh.dmnr.common.init.EffectInit.FLY_DISABLED) && amplifier>= 1) {
                 ManaAndArtifice.instance.proxy.setFlightEnabled(player, true);
                 if (!player.isCreative() && !player.isSpectator()) {
                     ManaAndArtifice.instance.proxy.setFlySpeed(player, Math.max((amplifier + 1-1) * CommonConfig.getFlySpeedPerLevel(player), 0.05f));
@@ -88,11 +90,12 @@ public class ElytraMobEffect extends MobEffect {
                 }
             }
         }
+        return true;
     }
 
     @Override
     public void removeAttributeModifiers(@NotNull LivingEntity living, @NotNull AttributeMap attributemods, int p_111187_3_) {
-        super.removeAttributeModifiers(living, attributemods, p_111187_3_);
+        super.removeAttributeModifiers(attributemods);
         if (living instanceof ServerPlayer) {
             ManaAndArtifice.instance.proxy.setFlightEnabled((ServerPlayer)living, false);
         } else if (living instanceof Player && living.level().isClientSide) {
@@ -103,11 +106,11 @@ public class ElytraMobEffect extends MobEffect {
     /**
      * If the player has the Elytra effect, they can fly through this event like with an Elytra.
      */
-    public static void eventHandleElytraFly(TickEvent.PlayerTickEvent event){
-        if(event.player.hasEffect(de.joh.dmnr.common.init.EffectInit.ELYTRA.get())
-                && !event.player.hasEffect(de.joh.dmnr.common.init.EffectInit.FLY_DISABLED.get())) {
-            AttributeInstance attributeInstance = event.player.getAttribute(CaelusApi.getInstance().getFlightAttribute());
-            if(attributeInstance != null && !attributeInstance.hasModifier(CaelusApi.getInstance().getElytraModifier()))
+    public static void eventHandleElytraFly(PlayerTickEvent event){
+        if(event.getEntity().hasEffect(de.joh.dmnr.common.init.EffectInit.ELYTRA)
+                && !event.getEntity().hasEffect(de.joh.dmnr.common.init.EffectInit.FLY_DISABLED)) {
+            AttributeInstance attributeInstance = event.getEntity().getAttribute(CaelusApi.getInstance().getFallFlyingAttribute());
+            if(attributeInstance != null && !attributeInstance.hasModifier(CaelusApi.getInstance().getElytraModifier().id()))
                 attributeInstance.addTransientModifier(CaelusApi.getInstance().getElytraModifier());
         }
     }

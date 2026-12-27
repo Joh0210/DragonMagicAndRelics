@@ -5,10 +5,9 @@ import de.joh.dmnr.common.init.CreativeModeTabInit;
 import de.joh.dmnr.common.util.RLoc;
 import de.joh.dmnr.compat.CompatModule;
 import de.joh.dmnr.compat.create.client.CreateClientCompat;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.DistExecutor;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -28,7 +27,9 @@ public class CreateCompat implements CompatModule {
         modBus.addListener(CreateCompat::onBuildCreativeModeTabContents);
         forgeBus.addListener(CreateCompat::onRegisterGuidebooks);
 
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> CreateClientCompat.init(modBus));
+        if (FMLEnvironment.dist.isClient()) {
+            CreateClientCompat.init(modBus);
+        }
     }
 
     /**
@@ -41,8 +42,8 @@ public class CreateCompat implements CompatModule {
 
     private static void onBuildCreativeModeTabContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(CreativeModeTabInit.DMNR_TAB.getKey())) {
-            event.accept(CreateInit.ARCANE_ENGINE_ITEM);
-            event.accept(CreateInit.BRIMSTONE_ENGINE_ITEM);
+            event.accept(CreateInit.ARCANE_ENGINE_ITEM.get());
+            event.accept(CreateInit.BRIMSTONE_ENGINE_ITEM.get());
         }
     }
 }

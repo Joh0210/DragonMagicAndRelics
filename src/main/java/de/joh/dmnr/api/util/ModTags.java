@@ -1,11 +1,13 @@
 package de.joh.dmnr.api.util;
 
 import de.joh.dmnr.common.util.RLoc;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.tags.ITag;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -20,26 +22,24 @@ import java.util.stream.Collectors;
 public class ModTags {
     public static List<Item> getItemTagContents(ResourceLocation tagID) {
         try {
-            ITag<Item> tag = ForgeRegistries.ITEMS.tags().getTag(ForgeRegistries.ITEMS.tags().createTagKey(tagID));
-            if (tag != null) {
-                return (List)tag.stream().collect(Collectors.toList());
-            }
+            return getTagContents(BuiltInRegistries.ITEM, tagID);
         } catch (Exception var2) {
+            return new ArrayList<>();
         }
-
-        return new ArrayList();
     }
 
     public static List<Block> getBlockTagContents(ResourceLocation tagID) {
         try {
-            ITag<Block> tag = ForgeRegistries.BLOCKS.tags().getTag(ForgeRegistries.BLOCKS.tags().createTagKey(tagID));
-            if (tag != null) {
-                return (List)tag.stream().collect(Collectors.toList());
-            }
+            return getTagContents(BuiltInRegistries.BLOCK, tagID);
         } catch (Exception var2) {
+            return new ArrayList<>();
         }
+    }
 
-        return new ArrayList();
+    private static <T> List<T> getTagContents(Registry<T> registry, ResourceLocation tagID) {
+        return registry.getTag(TagKey.create(registry.key(), tagID))
+                .map(tag -> tag.stream().map(Holder::value).collect(Collectors.toList()))
+                .orElseGet(ArrayList::new);
     }
 
     @Nullable
@@ -85,7 +85,7 @@ public class ModTags {
     }
 
     public static class Blocks {
-        public static ResourceLocation TALL_FLOWERS = new ResourceLocation("minecraft","tall_flowers");
+        public static ResourceLocation TALL_FLOWERS = ResourceLocation.withDefaultNamespace("tall_flowers");
         public static ResourceLocation MUTANDIS_PLANTS = RLoc.create("mutandis_plants");
         public static ResourceLocation MNA_FLOWERS = RLoc.create("mna_flowers");
         public static ResourceLocation ACCELERATE_TIME_BLACKLIST = RLoc.create("accelerate_time_blacklist");

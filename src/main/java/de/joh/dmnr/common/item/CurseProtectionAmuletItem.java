@@ -12,12 +12,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.common.EffectCures;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -38,10 +37,10 @@ public class CurseProtectionAmuletItem extends ChargeableDragonMagicItem impleme
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level worldIn, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(Component.translatable("tooltip.dmnr.curse_protection_amulet").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     @Override
@@ -60,7 +59,7 @@ public class CurseProtectionAmuletItem extends ChargeableDragonMagicItem impleme
     public static void eventHandleDenyHarmful(MobEffectEvent.Applicable event) {
         MobEffectInstance effectInstance = event.getEffectInstance();
 
-        if (effectInstance.getEffect().getCategory() != MobEffectCategory.HARMFUL) {
+        if (effectInstance.getEffect().value().getCategory() != MobEffectCategory.HARMFUL) {
             return;
         }
 
@@ -71,8 +70,7 @@ public class CurseProtectionAmuletItem extends ChargeableDragonMagicItem impleme
         int duration = effectInstance.getDuration();
 
 
-        boolean isMilkCurable = effectInstance.getEffect().getCurativeItems().stream()
-                .anyMatch(s -> s.getItem() == Items.MILK_BUCKET);
+        boolean isMilkCurable = effectInstance.getCures().contains(EffectCures.MILK);
         boolean isBlockableWithoutMagic = duration > 0 && duration < 6000 && isMilkCurable;
 
 
@@ -84,7 +82,7 @@ public class CurseProtectionAmuletItem extends ChargeableDragonMagicItem impleme
         int baseAmount = (int) ((duration * amplifier) / 20.0f);
         int amount = hasDM ? (int)Math.min(baseAmount*0.75f, 200) : baseAmount;
         if (amulet.isEquippedAndHasMana(wearer, amount, true)) {
-            event.setResult(Event.Result.DENY);
+            event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
     }
 }

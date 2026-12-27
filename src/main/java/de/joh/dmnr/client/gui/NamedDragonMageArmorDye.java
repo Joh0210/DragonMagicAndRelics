@@ -32,7 +32,7 @@ public class NamedDragonMageArmorDye implements MenuProvider {
     }
 
     /**
-     * Writes the data the client needs to create the menu, pass it to {@code NetworkHooks.openScreen}.
+     * Writes the data the client needs to create the menu, pass it to {@code ServerPlayer.openMenu}.
      */
     public void writeOpenData(FriendlyByteBuf buffer) {
         ContainerDragonMageArmorDye.writeOpenData(buffer, this.hand, this.defaultColors);

@@ -20,9 +20,9 @@ public class FireRevengeCharmItem extends RevengeCharmItem implements IFactionSp
     @Override
     public void revenge(Player revengeSource, LivingEntity revengeTarget, float damage) {
         int time = this.hasDragonMagic(revengeSource) ? 15 : 10;
-        revengeTarget.setSecondsOnFire(time);
+        revengeTarget.igniteForSeconds(time);
         if(this.level > 1){
-            revengeTarget.addEffect(new MobEffectInstance((EffectInit.HELLFIRE_EFFECT.get()), 20*time, 0, true, true, true));
+            revengeTarget.addEffect(new MobEffectInstance((EffectInit.HELLFIRE_EFFECT), 20*time, 0, true, true, true));
         }
         usedByPlayer(revengeSource);
     }

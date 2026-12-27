@@ -7,7 +7,7 @@ import appeng.menu.MenuOpener;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.implementations.UpgradeableMenu;
-import appeng.menu.locator.MenuLocator;
+import appeng.menu.locator.MenuHostLocator;
 import appeng.menu.locator.MenuLocators;
 import appeng.menu.slot.AppEngSlot;
 import com.mna.items.runes.ItemRuneMarking;
@@ -22,7 +22,6 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -101,7 +100,7 @@ public class AltarInterfaceMenu extends UpgradeableMenu<AltarInterfaceBlockEntit
      * from the packet sent by {@link #open}.
      */
     public static AltarInterfaceMenu fromNetwork(int containerId, Inventory playerInventory, FriendlyByteBuf buffer) {
-        MenuLocator locator = MenuLocators.readFromPacket(buffer);
+        MenuHostLocator locator = MenuLocators.readFromPacket(buffer);
         AltarInterfaceBlockEntity host = locator.locate(playerInventory.player, AltarInterfaceBlockEntity.class);
         if (host == null) {
             throw new IllegalStateException("Couldn't find the Altar ME Interface for the menu at " + locator + " on the client.");
@@ -116,7 +115,7 @@ public class AltarInterfaceMenu extends UpgradeableMenu<AltarInterfaceBlockEntit
      * Opens the menu for the player on the server. Registered at the {@link MenuOpener} of AE2, which is also what
      * AE2 uses to return to a menu after one of its sub screens.
      */
-    public static boolean open(@NotNull Player player, @NotNull MenuLocator locator, boolean fromSubMenu) {
+    public static boolean open(@NotNull Player player, @NotNull MenuHostLocator locator, boolean fromSubMenu) {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return false;
         }
@@ -133,7 +132,7 @@ public class AltarInterfaceMenu extends UpgradeableMenu<AltarInterfaceBlockEntit
             return menu;
         }, host.getBlockState().getBlock().getName());
 
-        NetworkHooks.openScreen(serverPlayer, provider, buffer -> {
+        serverPlayer.openMenu(provider, buffer -> {
             MenuLocators.writeToPacket(buffer, locator);
             buffer.writeBoolean(fromSubMenu);
         });

@@ -12,7 +12,7 @@
     "rotor",
     "crystal"
   ],
-  "loader": "forge:composite",
+  "loader": "neoforge:composite",
   "textures": {
     "particle": "mna:block/artifice/decoration/transmuted_silver_block"
   }

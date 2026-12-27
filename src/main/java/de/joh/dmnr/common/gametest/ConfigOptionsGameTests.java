@@ -9,11 +9,13 @@ import com.mna.spells.crafting.SpellRecipe;
 import com.mojang.authlib.GameProfile;
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect;
+import de.joh.dmnr.common.init.DataComponentInit;
 import de.joh.dmnr.common.init.EffectInit;
 import de.joh.dmnr.common.init.ItemInit;
 import de.joh.dmnr.common.init.SpellInit;
 import de.joh.dmnr.common.item.BattleMageRingItem;
 import de.joh.dmnr.common.item.ForceRevengeCharmItem;
+import de.joh.dmnr.common.item.KeyOfHomestead;
 import de.joh.dmnr.common.spell.component.AccelerateTimeComponent;
 import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.tnl.capabilities.CurioBoostProvider;
@@ -32,13 +34,14 @@ import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 import java.util.UUID;
@@ -59,7 +62,7 @@ public class ConfigOptionsGameTests {
 
     @GameTest(template = TEMPLATE)
     public static void battleMageRingBonus(GameTestHelper helper) {
-        Player player = helper.makeMockPlayer();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         BattleMageRingItem ring = (BattleMageRingItem) ItemInit.BATTLE_MAGE_RING.get();
         ItemStack stack = new ItemStack(ring);
 
@@ -76,8 +79,8 @@ public class ConfigOptionsGameTests {
 
     @GameTest(template = TEMPLATE)
     public static void sorcerersPrideBoosts(GameTestHelper helper) {
-        Player player = helper.makeMockPlayer();
-        player.addEffect(new MobEffectInstance(EffectInit.SORCERERS_PRIDE.get(), 200, 2)); // level III
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.addEffect(new MobEffectInstance(EffectInit.SORCERERS_PRIDE, 200, 2)); // level III
 
         withDefault(CommonConfig.SORCERERS_PRIDE_MAGNITUDE, () -> withDefault(CommonConfig.SORCERERS_PRIDE_DAMAGE, () ->
                 withDefault(CommonConfig.SORCERERS_PRIDE_DURATION, () -> assertSpellBoost(helper, player, 2, 9, 1.9F))));
@@ -140,9 +143,9 @@ public class ConfigOptionsGameTests {
     /**
      * Checks the damage an attacker takes from the charm after dealing 20 damage.
      */
-    private static void assertReflects(GameTestHelper helper, RegistryObject<Item> charm, boolean dragonMagic, float expected) {
-        Player player = helper.makeMockPlayer();
-        player.getCapability(CurioBoostProvider.CURIO_BOOST).ifPresent(boost -> boost.setEnabled(dragonMagic));
+    private static void assertReflects(GameTestHelper helper, DeferredHolder<Item, Item> charm, boolean dragonMagic, float expected) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.getData(CurioBoostProvider.CURIO_BOOST).setEnabled(dragonMagic);
         IronGolem attacker = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, CENTER);
         float health = attacker.getHealth();
 
@@ -161,7 +164,7 @@ public class ConfigOptionsGameTests {
     private static void assertLightningBolts(GameTestHelper helper, int expected) {
         LivingEntity target = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, CENTER);
         ItemStack staff = new ItemStack(ItemInit.WEATHER_FAIRY_STAFF.get());
-        staff.getItem().hurtEnemy(staff, target, helper.makeMockPlayer());
+        staff.getItem().hurtEnemy(staff, target, helper.makeMockPlayer(GameType.SURVIVAL));
 
         List<LightningBolt> bolts = helper.getLevel().getEntitiesOfClass(LightningBolt.class, new AABB(helper.absolutePos(CENTER)).inflate(1));
         // Removed before they strike, so they don't set fires or hurt anything
@@ -204,9 +207,9 @@ public class ConfigOptionsGameTests {
             helper.assertFalse(item.isFoil(key), "The key kept the return point after the way back");
 
             // The return point is in another dimension: it is kept
-            String levelTag = DragonMagicAndRelics.MOD_ID + "_tp_level";
-            helper.assertTrue(foreignKey.getOrCreateTag().contains(levelTag), "The return point has no dimension");
-            foreignKey.getOrCreateTag().putString(levelTag, Level.NETHER.location().toString());
+            KeyOfHomestead.ReturnPoint returnPoint = foreignKey.get(DataComponentInit.RETURN_POINT);
+            helper.assertTrue(returnPoint != null && returnPoint.dimension() == dimension, "The return point has the wrong dimension");
+            foreignKey.set(DataComponentInit.RETURN_POINT, new KeyOfHomestead.ReturnPoint(returnPoint.position(), Level.NETHER));
             player = playerWithHome(helper, dimension);
             useKey(player, foreignKey);
             helper.assertTrue(item.isFoil(foreignKey), "The key lost a return point it can't reach");
@@ -249,14 +252,14 @@ public class ConfigOptionsGameTests {
         }
     }
 
-    private static <T> void withDefault(ForgeConfigSpec.ConfigValue<T> option, Runnable test) {
+    private static <T> void withDefault(ModConfigSpec.ConfigValue<T> option, Runnable test) {
         withConfig(option, option.getDefault(), test);
     }
 
     /**
      * Runs the code with another value of the option.
      */
-    private static <T> void withConfig(ForgeConfigSpec.ConfigValue<T> option, T value, Runnable test) {
+    private static <T> void withConfig(ModConfigSpec.ConfigValue<T> option, T value, Runnable test) {
         T previous = option.get();
         option.set(value);
         try {

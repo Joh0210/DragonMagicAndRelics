@@ -3,6 +3,7 @@
     "description": {
       "text": "${mod_name} resources"
     },
-    "pack_format": ${pack_format_number}
+    "pack_format": ${pack_format_number},
+    "supported_formats": [${pack_format_number}, ${data_pack_format_number}]
   }
 }

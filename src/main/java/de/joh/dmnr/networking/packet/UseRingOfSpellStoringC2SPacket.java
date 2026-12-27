@@ -1,30 +1,29 @@
 package de.joh.dmnr.networking.packet;
 
 import de.joh.dmnr.common.item.spellstoring.RingOfSpellStoringItem;
-import net.minecraft.network.FriendlyByteBuf;
+import de.joh.dmnr.common.util.RLoc;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.NotNull;
 
-import java.util.function.Supplier;
+public record UseRingOfSpellStoringC2SPacket() implements CustomPacketPayload {
+    public static final Type<UseRingOfSpellStoringC2SPacket> TYPE = new Type<>(RLoc.create("use_ring_of_spell_storing"));
+    public static final StreamCodec<ByteBuf, UseRingOfSpellStoringC2SPacket> STREAM_CODEC = StreamCodec.unit(new UseRingOfSpellStoringC2SPacket());
 
-public class UseRingOfSpellStoringC2SPacket {
-    public UseRingOfSpellStoringC2SPacket(){}
-
-    public UseRingOfSpellStoringC2SPacket(FriendlyByteBuf buf){}
-
-    public void toBytes(FriendlyByteBuf buf){}
+    @Override
+    public @NotNull Type<UseRingOfSpellStoringC2SPacket> type() {
+        return TYPE;
+    }
 
     /**
      * Processing of the event on the SERVER SIDE!
      */
-    public boolean handle(Supplier<NetworkEvent.Context> supplier){
-        NetworkEvent.Context context = supplier.get();
-        context.enqueueWork(()->{
-            ServerPlayer player = context.getSender();
-            if(player != null){
-                RingOfSpellStoringItem.castSpell(player);
-            }
-        });
-        return true;
+    public void handle(IPayloadContext context){
+        if(context.player() instanceof ServerPlayer player){
+            RingOfSpellStoringItem.castSpell(player);
+        }
     }
 }

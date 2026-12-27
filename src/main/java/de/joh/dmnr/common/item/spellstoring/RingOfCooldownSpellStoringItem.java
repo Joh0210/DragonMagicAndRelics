@@ -25,7 +25,7 @@ public class RingOfCooldownSpellStoringItem extends RingOfSpellStoringItem{
 
     protected void onUse(Player player, ItemStack ring, SpellRecipe recipe) {
         player.getCooldowns().addCooldown(this, recipe.getCooldown(player) * CommonConfig.SPELL_STORING_COOLDOWN_FACTOR.get());
-        player.addEffect(new MobEffectInstance(EffectInit.SPELL_STORING_COOLDOWN.get(), recipe.getCooldown(player) * CommonConfig.SPELL_STORING_COOLDOWN_FACTOR.get(), 0, false, false, true));
+        player.addEffect(new MobEffectInstance(EffectInit.SPELL_STORING_COOLDOWN, recipe.getCooldown(player) * CommonConfig.SPELL_STORING_COOLDOWN_FACTOR.get(), 0, false, false, true));
     }
 
     @Override

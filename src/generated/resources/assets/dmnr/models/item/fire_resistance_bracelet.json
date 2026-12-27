@@ -1,11 +1,11 @@
 {
-  "parent": "forge:item/default",
+  "parent": "neoforge:item/default",
   "children": {
     "main": {
       "automatic_culling": true,
       "emissive_ambient": false,
       "flip_v": true,
-      "loader": "forge:obj",
+      "loader": "neoforge:obj",
       "model": "dmnr:models/item/obj/fire_resistance_bracelet.obj",
       "shade_quads": true
     }
@@ -119,5 +119,5 @@
   "item_render_order": [
     "main"
   ],
-  "loader": "forge:composite"
+  "loader": "neoforge:composite"
 }

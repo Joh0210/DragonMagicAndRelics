@@ -9,7 +9,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
-import appeng.blockentity.storage.ChestBlockEntity;
+import appeng.blockentity.storage.MEChestBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import com.mna.blocks.BlockInit;
@@ -24,25 +24,29 @@ import de.joh.dmnr.compat.ae2.logic.AltarLink;
 import de.joh.dmnr.compat.ae2.logic.AltarLinkStatus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.neoforge.capabilities.Capabilities;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * GameTests of the Altar ME Interface. Run with {@code ./gradlew runGameTestServer}; the class is only loaded when
@@ -93,8 +97,10 @@ public class AltarInterfaceGameTests {
                 .thenWaitUntil(() -> assertCounts(helper, scenario, REAGENT_COUNT, NETWORK_STOCK - REAGENT_COUNT))
                 .thenExecute(() -> {
                     // What the altar does: ask the inventory by capability, without a side, and take the items out.
-                    IItemHandler handler = scenario.altarInterface().getCapability(ForgeCapabilities.ITEM_HANDLER, null)
-                            .orElseThrow(() -> new GameTestAssertException("The interface offers no item handler without a side"));
+                    IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(INTERFACE), null);
+                    if (handler == null) {
+                        throw new GameTestAssertException("The interface offers no item handler without a side");
+                    }
                     int taken = 0;
                     for (int slot = 0; slot < handler.getSlots(); slot++) {
                         taken += handler.extractItem(slot, REAGENT_COUNT - taken, false).getCount();
@@ -127,12 +133,12 @@ public class AltarInterfaceGameTests {
      * as well, even though they are different items for the ME network than the plain ones.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT)
-    public static void suppliesItemsWithDurabilityAndNbt(GameTestHelper helper) {
+    public static void suppliesItemsWithDurabilityAndComponents(GameTestHelper helper) {
         Scenario scenario = buildNetworkWithAltar(helper);
         ItemStack flintAndSteel = new ItemStack(Items.FLINT_AND_STEEL);
         flintAndSteel.setDamageValue(30);
         ItemStack crossbow = new ItemStack(Items.CROSSBOW);
-        crossbow.enchant(Enchantments.QUICK_CHARGE, 2);
+        crossbow.enchant(helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.QUICK_CHARGE), 2);
 
         startWithStock(helper, scenario, new GenericStack(AEItemKey.of(flintAndSteel), 1), new GenericStack(AEItemKey.of(crossbow), 1))
                 .thenExecute(() -> {
@@ -161,14 +167,14 @@ public class AltarInterfaceGameTests {
     }
 
     /**
-     * The altar accepts any variant of a reagent, so a pattern whose result carries NBT (like many items of other
+     * The altar accepts any variant of a reagent, so a pattern whose result carries data components (like many items of other
      * mods) is a way to get it.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = TIMEOUT)
-    public static void startsAutocraftingForResultWithNbt(GameTestHelper helper) {
-        CompoundTag nbt = new CompoundTag();
-        nbt.putInt("dmnr_test", 1);
-        assertRequestsCraftingOfFlint(helper, AEItemKey.of(Items.FLINT, nbt));
+    public static void startsAutocraftingForResultWithComponents(GameTestHelper helper) {
+        ItemStack flint = new ItemStack(Items.FLINT);
+        flint.set(DataComponents.CUSTOM_NAME, Component.literal("dmnr_test"));
+        assertRequestsCraftingOfFlint(helper, AEItemKey.of(flint));
     }
 
     /**
@@ -178,7 +184,8 @@ public class AltarInterfaceGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = CRAFTING_TIMEOUT)
     public static void deliversCraftedReagent(GameTestHelper helper) {
         Scenario scenario = buildNetworkWithAltar(helper);
-        CraftingRecipe recipe = (CraftingRecipe) helper.getLevel().getRecipeManager().byKey(new ResourceLocation("minecraft", "stick")).orElseThrow();
+        RecipeHolder<?> holder = helper.getLevel().getRecipeManager().byKey(ResourceLocation.withDefaultNamespace("stick")).orElseThrow();
+        RecipeHolder<CraftingRecipe> recipe = new RecipeHolder<>(holder.id(), (CraftingRecipe) holder.value());
         ItemStack[] grid = new ItemStack[9];
         Arrays.fill(grid, ItemStack.EMPTY);
         grid[0] = new ItemStack(Items.OAK_PLANKS);
@@ -259,8 +266,8 @@ public class AltarInterfaceGameTests {
     private static void assertRequestsCraftingOfFlint(GameTestHelper helper, AEItemKey flint) {
         Scenario scenario = buildNetworkWithAltar(helper);
         addAutocrafting(helper, scenario, PatternDetailsHelper.encodeProcessingPattern(
-                new GenericStack[]{stack(Items.COBBLESTONE, 1)},
-                new GenericStack[]{new GenericStack(flint, 1)}));
+                List.of(stack(Items.COBBLESTONE, 1)),
+                List.of(new GenericStack(flint, 1))));
 
         startWithStock(helper, scenario, stack(Items.COBBLESTONE, 16))
                 .thenExecute(() -> altarWaitsFor(scenario, Items.FLINT, 2))
@@ -286,11 +293,11 @@ public class AltarInterfaceGameTests {
 
     private static Scenario buildNetworkWithAltar(GameTestHelper helper) {
         helper.setBlock(CELL, AEBlocks.CREATIVE_ENERGY_CELL.block());
-        helper.setBlock(CHEST, AEBlocks.CHEST.block());
+        helper.setBlock(CHEST, AEBlocks.ME_CHEST.block());
         helper.setBlock(INTERFACE, AE2Init.ALTAR_INTERFACE.get());
         helper.setBlock(ALTAR, BlockInit.ALTAR_OF_ARCANA.get());
 
-        ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(CHEST);
+        MEChestBlockEntity chest = (MEChestBlockEntity) helper.getBlockEntity(CHEST);
         chest.setCell(AEItems.ITEM_CELL_1K.stack());
 
         Scenario scenario = new Scenario((AltarInterfaceBlockEntity) helper.getBlockEntity(INTERFACE), (ArcanaAltarTile) helper.getBlockEntity(ALTAR));
@@ -341,7 +348,7 @@ public class AltarInterfaceGameTests {
         } catch (ReflectiveOperationException e) {
             throw new GameTestAssertException("Could not set the state of the altar: " + e);
         }
-        scenario.altar().getRemainingReagents().put(ForgeRegistries.ITEMS.getKey(reagent), count);
+        scenario.altar().getRemainingReagents().put(BuiltInRegistries.ITEM.getKey(reagent), count);
     }
 
     private static void assertCounts(GameTestHelper helper, Scenario scenario, int inInterface, int inNetwork) {

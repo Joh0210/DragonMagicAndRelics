@@ -15,7 +15,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * This class is a replacement for the Rune of Marking. Up to one instance of this class is saved per player and per dimension.
@@ -100,13 +99,7 @@ public class MarkSave {
 
         // MarkSave:
         if (source instanceof Player) {
-            AtomicReference<MarkSave> playerMark = new AtomicReference<>(null);
-            source.getCapability(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC).ifPresent(magic -> {
-                if(magic.hasValidMark(world)){
-                    playerMark.set(magic.getMark(world));
-                }
-            });
-            return playerMark.get();
+            return source.getData(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC).getMark(world);
         }
         return null;
     }

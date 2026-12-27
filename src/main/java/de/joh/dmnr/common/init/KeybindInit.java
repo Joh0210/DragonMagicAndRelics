@@ -1,14 +1,18 @@
 package de.joh.dmnr.common.init;
 
+import de.joh.dmnr.DragonMagicAndRelics;
 import net.minecraft.client.KeyMapping;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import org.lwjgl.glfw.GLFW;
 
 /**
  * Client-side initialization of the keybindings.
  * @author Joh0210
  */
+@EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, value = Dist.CLIENT)
 public class KeybindInit {
     public KeybindInit() {
     }

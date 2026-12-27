@@ -22,10 +22,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.InvWrapper;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
@@ -48,9 +48,9 @@ public abstract class RingOfSpellStoringItem extends Item implements ITieredItem
 
 
     public static void castSpell(@NotNull Player caster) {
-        List<SlotResult> rings = CuriosApi.getCuriosHelper().findCurios(caster, de.joh.dmnr.common.init.ItemInit.RING_OF_SPELL_STORING.get());
+        List<SlotResult> rings = findRings(caster, de.joh.dmnr.common.init.ItemInit.RING_OF_SPELL_STORING.get());
         if(rings.isEmpty()){
-            rings = CuriosApi.getCuriosHelper().findCurios(caster, de.joh.dmnr.common.init.ItemInit.RING_OF_SPELL_STORING_COOLDOWN.get());
+            rings = findRings(caster, de.joh.dmnr.common.init.ItemInit.RING_OF_SPELL_STORING_COOLDOWN.get());
         }
 
 
@@ -61,7 +61,7 @@ public abstract class RingOfSpellStoringItem extends Item implements ITieredItem
                 ItemStack slot = inv.getStackInSlot(0);
                 if (slot.getItem() != ItemInit.ENCHANTED_VELLUM.get()) {
                     if (!slot.isEmpty() && SpellRecipe.stackContainsSpell(slot) && !caster.level().isClientSide) {
-                        SpellRecipe recipe = SpellRecipe.fromNBT(slot.getTag());
+                        SpellRecipe recipe = SpellRecipe.fromStack(slot);
                         if (recipe.isValid() && ringOfSpellStoring.canUse(caster, ring, recipe)) {
                             if(!recipe.getShape().getPart().isChanneled()){
                                 HashMap<Item, Boolean> missing = checkReagents(caster, recipe);
@@ -92,6 +92,10 @@ public abstract class RingOfSpellStoringItem extends Item implements ITieredItem
         } else {
             caster.displayClientMessage(Component.translatable("dmnr.ring_of_spell_storing.no_ring.error"), true);
         }
+    }
+
+    private static List<SlotResult> findRings(Player caster, Item ring) {
+        return CuriosApi.getCuriosInventory(caster).map(curios -> curios.findCurios(ring)).orElse(List.of());
     }
 
     private static HashMap<Item, Boolean> checkReagents(Player caster, SpellRecipe recipe) {
@@ -130,7 +134,7 @@ public abstract class RingOfSpellStoringItem extends Item implements ITieredItem
                 }
 
                 if (item.getPatchLevel(invStack, PractitionersPouchPatches.RIFT) > 0) {
-                    caster.getCapability(PlayerMagicProvider.MAGIC).ifPresent((m) -> {
+                    caster.getExistingData(PlayerMagicProvider.MAGIC).ifPresent((m) -> {
                         output.add(new Pair<>(new InvWrapper(m.getRiftInventory()), Direction.UP));
                     });
                 }

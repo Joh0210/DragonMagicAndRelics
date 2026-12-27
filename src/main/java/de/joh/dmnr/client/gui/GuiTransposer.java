@@ -67,7 +67,6 @@ public class GuiTransposer extends AbstractContainerScreen<ContainerTransposer> 
 
     @Override
     protected void renderBg(@NotNull GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
-        this.renderBackground(pGuiGraphics);
         RenderSystem.enableBlend();
         pGuiGraphics.blit(GuiTextures.Items.SPELL_RECIPE, leftPos, topPos, GUI_WIDTH, VELLUM_GUI_HEIGHT, 0, 0, VELLUM_WIDTH, VELLUM_HEIGHT, 256, 256);
         RenderSystem.disableBlend();

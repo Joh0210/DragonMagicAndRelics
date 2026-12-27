@@ -1,6 +1,7 @@
 package de.joh.dmnr.datagen;
 
 import de.joh.dmnr.common.init.BlockInit;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
@@ -9,19 +10,19 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.TagEntry;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
 
 /**
- * Loot tables have no conditions in this Forge version, so the blocks of the integrations drop themselves through
+ * The generated loot tables have no conditions, so the blocks of the integrations drop themselves through
  * their {@link ModItemTagsProvider#selfDropTag self drop tag} instead of their item, which may not exist.
  * @author Joh0210
  */
 public class ModBlockLootProvider extends BlockLootSubProvider {
-    public ModBlockLootProvider() {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags());
+    public ModBlockLootProvider(HolderLookup.Provider registries) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
     @Override
@@ -29,7 +30,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(BlockInit.RIFT_EMITTER.get());
         dropSelf(BlockInit.TRANSPOSER.get());
 
-        for (RegistryObject<? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
+        for (DeferredHolder<Block, ? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
             add(block.get(), LootTable.lootTable().withPool(LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1.0F))
                     .add(TagEntry.tagContents(ModItemTagsProvider.selfDropTag(block)))
@@ -39,6 +40,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected @NotNull Iterable<Block> getKnownBlocks() {
-        return DataGenerators.blockEntries().map(RegistryObject::get).toList();
+        return DataGenerators.blockEntries().map(DeferredHolder::get).toList();
     }
 }

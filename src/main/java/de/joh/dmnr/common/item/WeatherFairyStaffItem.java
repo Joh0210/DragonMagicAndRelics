@@ -9,7 +9,6 @@ import de.joh.tnl.api.item.IDragonMagicItem;
 import de.joh.tnl.api.item.ScrollableItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
@@ -23,10 +22,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -39,7 +39,7 @@ import java.util.function.Consumer;
  */
 public class WeatherFairyStaffItem extends SwordItem implements ScrollableItem, IRelic, IDragonMagicItem {
     public WeatherFairyStaffItem() {
-        super(Tiers.IRON, 3, -3.1F, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC).setNoRepair());
+        super(Tiers.IRON, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.IRON, 3, -3.1F)).stacksTo(1).fireResistant().rarity(Rarity.EPIC).setNoRepair());
     }
 
     @Override
@@ -93,10 +93,10 @@ public class WeatherFairyStaffItem extends SwordItem implements ScrollableItem, 
             } else if (hasDragonMagic(user)) {
                 user.displayClientMessage(Component.literal(Component.translatable("dmnr.feedback.selected.time").getString() + getSelectedWeatherText(user.getItemInHand(hand)).getString()), true);
                 BlockPos blockPos = new BlockPos(user.getOnPos().getX(), (user.getOnPos().getY() + 3), user.getOnPos().getZ());
-                TimeChangeBall auroraBall = EntityInit.STARBALL_ENTITY.get().spawn((ServerLevel) world, (CompoundTag) null, null, blockPos, MobSpawnType.TRIGGERED, true, false);
+                TimeChangeBall auroraBall = EntityInit.STARBALL_ENTITY.get().spawn((ServerLevel) world, null, blockPos, MobSpawnType.TRIGGERED, true, false);
                 if (auroraBall instanceof TimeChangeBall) {
                     auroraBall.setTimeChangeType(iterator == 3 ? TimeChangeBall.TIME_CHANGE_DAY : TimeChangeBall.TIME_CHANGE_NIGHT);
-                    ChronomancyProgress.grant(user, ForgeRegistries.ITEMS.getKey(this));
+                    ChronomancyProgress.grant(user, BuiltInRegistries.ITEM.getKey(this));
                 }
             }
         }
@@ -106,7 +106,7 @@ public class WeatherFairyStaffItem extends SwordItem implements ScrollableItem, 
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         if(getIterator(stack) < 3){
             tooltip.add(Component.translatable("dmnr.feedback.selected.weather"));
         } else {
@@ -126,7 +126,7 @@ public class WeatherFairyStaffItem extends SwordItem implements ScrollableItem, 
     }
 
     @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBroken) {
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
         return super.damageItem(stack, 0, entity, onBroken);
     }
 

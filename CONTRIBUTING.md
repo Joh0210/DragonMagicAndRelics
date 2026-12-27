@@ -4,7 +4,7 @@ Welcome to the Contribution Guide for Dragon Magic And Relics!
 <br>Thank you for your interest in improving the project — whether you're fixing bugs, adding features, or helping with documentation. Every contribution helps! 
 
 ## Requirements
-- [Java Development Kit](https://www.oracle.com/ae/java/technologies/downloads/) with Java 17 or higher.
+- [Java Development Kit](https://www.oracle.com/ae/java/technologies/downloads/) with Java 21 or higher.
 - Recommended is an IDE to make coding more enjoyable (I use [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/download/?section=windows)).
 - The remaining configs and data are included in the Git.
 
@@ -27,7 +27,7 @@ Located in: `src/main/java/de/joh/dmnr`
   - `common`: Shared code (items, handlers, etc.).
   - `networking`: Handles communication between client and server using packets.
   - `api`: Exposed API allowing other mods to hook into DM&R features.
-  - `capabilities`: Extensions to player data.
+  - `capabilities`: Extensions to player data (NeoForge data attachments).
 
 Subpackages in `common` group game areas. Content is initialized in the corresponding `init` classes.  
 Events are handled in the `event` package, and reusable helper functions are located in `util`.
@@ -48,6 +48,6 @@ Blockstates, block models (`models/block/<block_id>.json`), item models, tags (i
 
 ### Build configuration
 - **`gradle.properties`**: All versions (Minecraft, NeoForge, dependencies) and mod metadata. Change versions only here.
-- **`build.gradle`**: Build logic based on [ModDevGradle Legacy](https://github.com/neoforged/ModDevGradle/blob/main/LEGACY.md).
-- **`src/main/templates`**: `META-INF/mods.toml` and `pack.mcmeta`. Their placeholders are filled from `gradle.properties` during the build.
+- **`build.gradle`**: Build logic based on [ModDevGradle](https://github.com/neoforged/ModDevGradle).
+- **`src/main/templates`**: `META-INF/neoforge.mods.toml` and `pack.mcmeta`. Their placeholders are filled from `gradle.properties` during the build.
 - **`lib`**: Local mod libraries that are not available from a Maven repository (Tomes And Libs).

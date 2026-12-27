@@ -1,5 +1,5 @@
 {
-  "loader": "forge:obj",
+  "loader": "neoforge:obj",
   "model": "dmnr:models/block/arcane_engine/caps.obj",
   "flip_v": true,
   "automatic_culling": false,

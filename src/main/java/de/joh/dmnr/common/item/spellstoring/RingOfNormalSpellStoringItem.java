@@ -24,7 +24,7 @@ public class RingOfNormalSpellStoringItem extends RingOfSpellStoringItem{
     }
 
     protected boolean canUse(Player player, ItemStack ring, SpellRecipe recipe) {
-        Optional<IPlayerMagic> magic =  player.getCapability(PlayerMagicProvider.MAGIC).resolve();
+        Optional<IPlayerMagic> magic =  player.getExistingData(PlayerMagicProvider.MAGIC);
 
         return magic.filter(iPlayerMagic -> !player.getCooldowns().isOnCooldown(this) && iPlayerMagic.getCastingResource().hasEnoughAbsolute(player, recipe.getManaCost())).isPresent();
     }
@@ -32,9 +32,9 @@ public class RingOfNormalSpellStoringItem extends RingOfSpellStoringItem{
     protected void onUse(Player player, ItemStack ring, SpellRecipe recipe) {
         SpellCaster.setCooldown(ring, player, recipe.getCooldown(player));
         player.getCooldowns().addCooldown(this, recipe.getCooldown(player));
-        player.addEffect(new MobEffectInstance(EffectInit.SPELL_STORING_COOLDOWN.get(), recipe.getCooldown(player), 0, false, false, true));
+        player.addEffect(new MobEffectInstance(EffectInit.SPELL_STORING_COOLDOWN, recipe.getCooldown(player), 0, false, false, true));
 
-        player.getCapability(PlayerMagicProvider.MAGIC).ifPresent(magic -> magic.getCastingResource().consume(player, recipe.getManaCost()));
+        player.getExistingData(PlayerMagicProvider.MAGIC).ifPresent(magic -> magic.getCastingResource().consume(player, recipe.getManaCost()));
     }
 
     @Override

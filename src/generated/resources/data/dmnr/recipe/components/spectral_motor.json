@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "mna:component",
+  "items": [
+    "create:precision_mechanism",
+    "create:cogwheel",
+    "create:shaft",
+    "mna:mote_air",
+    "mna:purified_vinteum_dust"
+  ],
+  "output": "dmnr:components/spectral_motor",
+  "patterns": [
+    "mna:manaweave_patterns/circle",
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/circle"
+  ],
+  "tier": 3
+}

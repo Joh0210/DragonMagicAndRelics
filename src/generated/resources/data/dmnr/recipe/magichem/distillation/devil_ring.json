@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "magichem"
+    }
+  ],
+  "type": "magichem:distillation_fabrication",
+  "batch_size": 1,
+  "categories": 1,
+  "components": [
+    {
+      "count": 120,
+      "item": "magichem:essentia_fire"
+    },
+    {
+      "count": 48,
+      "item": "magichem:admixture_demon"
+    },
+    {
+      "count": 24,
+      "item": "magichem:admixture_sorcery"
+    },
+    {
+      "count": 10,
+      "item": "magichem:admixture_adornment"
+    },
+    {
+      "count": 16,
+      "item": "magichem:essentia_rubedo"
+    }
+  ],
+  "object": {
+    "item": "dmnr:devil_ring"
+  },
+  "output_rate": 1.0,
+  "wisdom": 6
+}

@@ -4,12 +4,14 @@ import com.mna.ManaAndArtifice;
 import de.joh.dmnr.client.event.ClientEventHandler;
 import de.joh.dmnr.common.init.EffectInit;
 import de.joh.dmnr.common.init.KeybindInit;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.server.level.ServerPlayer;
+import de.joh.dmnr.common.util.RLoc;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraftforge.network.NetworkEvent;
-
-import java.util.function.Supplier;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * This class is the package that is sent to the server when the DISABLE_FLIGHT_KEY is pressed.
@@ -18,30 +20,28 @@ import java.util.function.Supplier;
  * @see EffectInit
  * @author Joh0210
  */
-public class ToggleFlightC2SPacket {
-    public ToggleFlightC2SPacket(){}
+public record ToggleFlightC2SPacket() implements CustomPacketPayload {
+    public static final Type<ToggleFlightC2SPacket> TYPE = new Type<>(RLoc.create("toggle_flight"));
+    public static final StreamCodec<ByteBuf, ToggleFlightC2SPacket> STREAM_CODEC = StreamCodec.unit(new ToggleFlightC2SPacket());
 
-    public ToggleFlightC2SPacket(FriendlyByteBuf buf){}
-
-    public void toBytes(FriendlyByteBuf buf){}
+    @Override
+    public @NotNull Type<ToggleFlightC2SPacket> type() {
+        return TYPE;
+    }
 
     /**
      * Processing of the event on the SERVER SIDE!
      */
-    public boolean handle(Supplier<NetworkEvent.Context> supplier){
-        NetworkEvent.Context context = supplier.get();
-        context.enqueueWork(()->{
-            ServerPlayer player = context.getSender();
+    public void handle(IPayloadContext context){
+        Player player = context.player();
 
-            if(player.hasEffect(EffectInit.FLY_DISABLED.get())){
-                player.removeEffect(EffectInit.FLY_DISABLED.get());
-            }else{
-                player.addEffect(new MobEffectInstance(EffectInit.FLY_DISABLED.get(), -1, 0, false, false, true));
+        if(player.hasEffect(EffectInit.FLY_DISABLED)){
+            player.removeEffect(EffectInit.FLY_DISABLED);
+        }else{
+            player.addEffect(new MobEffectInstance(EffectInit.FLY_DISABLED, -1, 0, false, false, true));
 
-                ManaAndArtifice.instance.proxy.setFlySpeed(player, 0.05F);
-                ManaAndArtifice.instance.proxy.setFlightEnabled(player, false);
-            }
-        });
-        return true;
+            ManaAndArtifice.instance.proxy.setFlySpeed(player, 0.05F);
+            ManaAndArtifice.instance.proxy.setFlightEnabled(player, false);
+        }
     }
 }

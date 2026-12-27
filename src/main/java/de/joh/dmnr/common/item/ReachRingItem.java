@@ -1,19 +1,18 @@
 package de.joh.dmnr.common.item;
 
 import de.joh.tnl.api.item.BaseDragonMagicItem;
-import de.joh.dmnr.DragonMagicAndRelics;
+import de.joh.dmnr.common.util.RLoc;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -31,61 +30,61 @@ public class ReachRingItem extends BaseDragonMagicItem implements ICurioItem {
 
     public ReachRingItem(int level) {
         super(new Item.Properties().stacksTo(1));
-        reachMod = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "_reach_ring", level, AttributeModifier.Operation.ADDITION);
-        reachModDM = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "_reach_ring_dm", 0.5, AttributeModifier.Operation.MULTIPLY_BASE);
+        reachMod = new AttributeModifier(RLoc.create("reach_ring_" + level), level, AttributeModifier.Operation.ADD_VALUE);
+        reachModDM = new AttributeModifier(RLoc.create("reach_ring_dm"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
     @Override
     public void onEquip(SlotContext slotContext, ItemStack prevStack, ItemStack stack) {
         ICurioItem.super.onEquip(slotContext, prevStack, stack);
-        AttributeInstance entityReachAttribute = slotContext.entity().getAttribute(ForgeMod.BLOCK_REACH.get());
-        if(entityReachAttribute != null && !entityReachAttribute.hasModifier(reachMod)) {
-            entityReachAttribute.addTransientModifier(reachMod);
+        AttributeInstance blockReachAttribute = slotContext.entity().getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+        if(blockReachAttribute != null && !blockReachAttribute.hasModifier(reachMod.id())) {
+            blockReachAttribute.addTransientModifier(reachMod);
         }
 
-        AttributeInstance blockReachAttribute = slotContext.entity().getAttribute(ForgeMod.ENTITY_REACH.get());
-        if(blockReachAttribute != null && !blockReachAttribute.hasModifier(reachMod)) {
-            blockReachAttribute.addTransientModifier(reachMod);
+        AttributeInstance entityReachAttribute = slotContext.entity().getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        if(entityReachAttribute != null && !entityReachAttribute.hasModifier(reachMod.id())) {
+            entityReachAttribute.addTransientModifier(reachMod);
         }
     }
 
     @Override
     public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
         ICurioItem.super.onUnequip(slotContext, newStack, stack);
-        AttributeInstance entityReachAttribute = slotContext.entity().getAttribute(ForgeMod.BLOCK_REACH.get());
-        if(entityReachAttribute != null) {
-            entityReachAttribute.removeModifier(reachMod);
+        AttributeInstance blockReachAttribute = slotContext.entity().getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+        if(blockReachAttribute != null) {
+            blockReachAttribute.removeModifier(reachMod.id());
         }
 
-        AttributeInstance blockReachAttribute = slotContext.entity().getAttribute(ForgeMod.ENTITY_REACH.get());
-        if(blockReachAttribute != null) {
-            blockReachAttribute.removeModifier(reachMod);
+        AttributeInstance entityReachAttribute = slotContext.entity().getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        if(entityReachAttribute != null) {
+            entityReachAttribute.removeModifier(reachMod.id());
         }
     }
 
     @Override
     public void onDMEquip(ItemStack itemStack, Player entity) {
-        AttributeInstance entityReachAttribute = entity.getAttribute(ForgeMod.BLOCK_REACH.get());
-        if(entityReachAttribute != null && !entityReachAttribute.hasModifier(reachModDM)) {
-            entityReachAttribute.addTransientModifier(reachModDM);
+        AttributeInstance blockReachAttribute = entity.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+        if(blockReachAttribute != null && !blockReachAttribute.hasModifier(reachModDM.id())) {
+            blockReachAttribute.addTransientModifier(reachModDM);
         }
 
-        AttributeInstance blockReachAttribute = entity.getAttribute(ForgeMod.ENTITY_REACH.get());
-        if(blockReachAttribute != null && !blockReachAttribute.hasModifier(reachModDM)) {
-            blockReachAttribute.addTransientModifier(reachModDM);
+        AttributeInstance entityReachAttribute = entity.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        if(entityReachAttribute != null && !entityReachAttribute.hasModifier(reachModDM.id())) {
+            entityReachAttribute.addTransientModifier(reachModDM);
         }
     }
 
     @Override
     public void onDMDiscard(ItemStack itemStack, Player entity) {
-        AttributeInstance entityReachAttribute = entity.getAttribute(ForgeMod.BLOCK_REACH.get());
-        if(entityReachAttribute != null) {
-            entityReachAttribute.removeModifier(reachModDM);
+        AttributeInstance blockReachAttribute = entity.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+        if(blockReachAttribute != null) {
+            blockReachAttribute.removeModifier(reachModDM.id());
         }
 
-        AttributeInstance blockReachAttribute = entity.getAttribute(ForgeMod.ENTITY_REACH.get());
-        if(blockReachAttribute != null) {
-            blockReachAttribute.removeModifier(reachModDM);
+        AttributeInstance entityReachAttribute = entity.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        if(entityReachAttribute != null) {
+            entityReachAttribute.removeModifier(reachModDM.id());
         }
     }
 
@@ -96,9 +95,9 @@ public class ReachRingItem extends BaseDragonMagicItem implements ICurioItem {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.dmnr.reach_ring.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 }

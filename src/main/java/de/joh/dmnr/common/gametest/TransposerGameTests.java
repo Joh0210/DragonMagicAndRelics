@@ -21,11 +21,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -85,11 +85,11 @@ public class TransposerGameTests {
                         event.setCanceled(true);
                     }
                 };
-                MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.BreakEvent.class, claim);
+                NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.BreakEvent.class, claim);
                 try {
                     helper.assertFalse(transposer.transpose(), owner.getName() + " could change the protected position " + protectedPos);
                 } finally {
-                    MinecraftForge.EVENT_BUS.unregister(claim);
+                    NeoForge.EVENT_BUS.unregister(claim);
                 }
                 assertStatus(helper, transposer, TransposerStatus.AREA_PROTECTED);
                 helper.assertBlockPresent(Blocks.GOLD_BLOCK, FIRST.above());
@@ -120,7 +120,7 @@ public class TransposerGameTests {
         withPause(pause, () -> helper.assertTrue(transposer.transpose(), "The first transposition failed"));
         assertPaused.run();
         // The pause survives a restart
-        transposer.load(transposer.saveWithoutMetadata());
+        transposer.loadWithComponents(transposer.saveWithoutMetadata(helper.getLevel().registryAccess()), helper.getLevel().registryAccess());
         assertPaused.run();
         withPause(0, () -> assertStatus(helper, transposer, TransposerStatus.READY));
 

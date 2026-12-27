@@ -25,13 +25,13 @@ public class BetrayalRitual extends RitualEffect {
         Player caster = context.getCaster();
         BlockPos pos = context.getCenter();
 
-        caster.getCapability(PlayerProgressionProvider.PROGRESSION).ifPresent((p) -> {
+        caster.getExistingData(PlayerProgressionProvider.PROGRESSION).ifPresent((p) -> {
             p.setFactionStanding(0);
             p.setAlliedFaction(null, caster);
             p.setTier(2, caster);
         });
 
-        caster.getCapability(PlayerMagicProvider.MAGIC).ifPresent((m) -> m.setMagicLevel(caster,29));
+        caster.getExistingData(PlayerMagicProvider.MAGIC).ifPresent((m) -> m.setMagicLevel(caster,29));
 
         LightningBolt lightningboltentity = EntityType.LIGHTNING_BOLT.create(context.getLevel());
         lightningboltentity.setPos((double)pos.getX() + 0.5D, pos.getY(), (double)pos.getZ() + 0.5D);

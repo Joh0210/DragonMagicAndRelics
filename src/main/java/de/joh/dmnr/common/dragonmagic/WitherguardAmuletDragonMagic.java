@@ -7,7 +7,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Dragon Magic of the Witherguard Amulet of Mana and Artifice, which removes Wither from its wearer for 1 charge.
@@ -19,10 +19,10 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
  */
 public class WitherguardAmuletDragonMagic extends ExternalDragonMagic {
     public WitherguardAmuletDragonMagic() {
-        super(new ResourceLocation("mna", "witherguard_amulet"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "witherguard_amulet"));
     }
 
-    public static void eventHandleWitherAttacker(LivingHurtEvent event) {
+    public static void eventHandleWitherAttacker(LivingIncomingDamageEvent event) {
         int duration = CommonConfig.WITHERGUARD_AMULET_DM_WITHER_DURATION.get() * 20;
         if (duration > 0
                 && event.getEntity() instanceof Player player

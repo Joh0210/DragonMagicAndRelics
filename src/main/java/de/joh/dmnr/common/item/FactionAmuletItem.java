@@ -20,11 +20,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.extensions.IForgeItem;
-import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
@@ -37,7 +36,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * @see BrokenPeaceMobEffect
  * @author Joh0210
  */
-public class FactionAmuletItem extends ChargeableItem implements IForgeItem, ICurioItem {
+public class FactionAmuletItem extends ChargeableItem implements ICurioItem {
 
     public FactionAmuletItem(Properties itemProperties) {
         super(itemProperties, 2500.0F);
@@ -45,7 +44,7 @@ public class FactionAmuletItem extends ChargeableItem implements IForgeItem, ICu
 
     @Override
     protected boolean tickEffect(ItemStack stack, Player player, Level world, int slot, float mana, boolean selected) {
-        player.getCapability(ManaAndArtificeMod.getProgressionCapability()).ifPresent((p)-> Registries.Factions.get().getValues().forEach((faction) -> {
+        player.getExistingData(ManaAndArtificeMod.getProgressionCapability()).ifPresent((p)-> Registries.Factions.forEach((faction) -> {
             if(p.getRaidChance(faction) >= 0.5*PlayerProgression.RAID_IRE && this.isEquippedAndHasMana(player,1.0F, true)){
                 p.setRaidChance(faction, 0);
             }
@@ -63,26 +62,26 @@ public class FactionAmuletItem extends ChargeableItem implements IForgeItem, ICu
      */
     public static void eventHandlePeaceOffering(LivingChangeTargetEvent event) {
         if(event.getEntity() instanceof IFactionEnemy){
-            if(event.getNewTarget() == null){
+            if(event.getNewAboutToBeSetTarget() == null){
                 return;
             }
 
-            if(event.getNewTarget().hasEffect(EffectInit.PEACE_EFFECT.get())){
-                event.setNewTarget(null);
-            } else if(!event.getNewTarget().hasEffect(EffectInit.BROKEN_PEACE_EFFECT.get())
-                    && ((ChargeableItem)(ItemInit.FACTION_AMULET.get())).isEquippedAndHasMana(event.getNewTarget(), 50.0F, true)){
-                event.getNewTarget().addEffect(new MobEffectInstance((EffectInit.PEACE_EFFECT.get()), 600, 0, false, false, true));
-                event.setNewTarget(null);
+            if(event.getNewAboutToBeSetTarget().hasEffect(EffectInit.PEACE_EFFECT)){
+                event.setNewAboutToBeSetTarget(null);
+            } else if(!event.getNewAboutToBeSetTarget().hasEffect(EffectInit.BROKEN_PEACE_EFFECT)
+                    && ((ChargeableItem)(ItemInit.FACTION_AMULET.get())).isEquippedAndHasMana(event.getNewAboutToBeSetTarget(), 50.0F, true)){
+                event.getNewAboutToBeSetTarget().addEffect(new MobEffectInstance((EffectInit.PEACE_EFFECT), 600, 0, false, false, true));
+                event.setNewAboutToBeSetTarget(null);
             }
         }
     }
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level worldIn, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(Component.translatable("tooltip.dmnr.faction_amulet").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     /**
@@ -90,20 +89,20 @@ public class FactionAmuletItem extends ChargeableItem implements IForgeItem, ICu
      * @see PeaceMobEffect
      * @see BrokenPeaceMobEffect
      */
-    public static void eventHandleDeclarationOfWar(LivingHurtEvent event){
-        if(event.getSource().getEntity() instanceof LivingEntity sourceEntity && sourceEntity.hasEffect(EffectInit.PEACE_EFFECT.get())){
+    public static void eventHandleDeclarationOfWar(LivingIncomingDamageEvent event){
+        if(event.getSource().getEntity() instanceof LivingEntity sourceEntity && sourceEntity.hasEffect(EffectInit.PEACE_EFFECT)){
             LivingEntity targetEntity = event.getEntity();
 
             AtomicReference<IFaction> faction = new AtomicReference<>(null);
             if(targetEntity instanceof Player player){
-                player.getCapability(ManaAndArtificeMod.getProgressionCapability()).ifPresent((p)-> faction.set(p.getAlliedFaction()));
+                player.getExistingData(ManaAndArtificeMod.getProgressionCapability()).ifPresent((p)-> faction.set(p.getAlliedFaction()));
             }
 
             if((targetEntity instanceof IFactionEnemy || faction.get() != null) && sourceEntity instanceof LivingEntity){
-                sourceEntity.removeEffect(EffectInit.PEACE_EFFECT.get());
-                sourceEntity.addEffect(new MobEffectInstance((EffectInit.BROKEN_PEACE_EFFECT.get()), 12000));
+                sourceEntity.removeEffect(EffectInit.PEACE_EFFECT);
+                sourceEntity.addEffect(new MobEffectInstance((EffectInit.BROKEN_PEACE_EFFECT), 12000));
                 if(sourceEntity instanceof Player){
-                    sourceEntity.level().playSeededSound(null, sourceEntity.getX(), sourceEntity.getY(), sourceEntity.getZ(), SoundEvents.RAID_HORN.get(), SoundSource.PLAYERS, 1F, 0.9F + (float)Math.random() * 0.2F, 0);
+                    sourceEntity.level().playSeededSound(null, sourceEntity.getX(), sourceEntity.getY(), sourceEntity.getZ(), SoundEvents.RAID_HORN.value(), SoundSource.PLAYERS, 1F, 0.9F + (float)Math.random() * 0.2F, 0);
                 }
             }
         }

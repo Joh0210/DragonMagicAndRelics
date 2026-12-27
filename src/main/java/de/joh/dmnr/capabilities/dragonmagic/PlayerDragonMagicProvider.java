@@ -1,61 +1,59 @@
 package de.joh.dmnr.capabilities.dragonmagic;
 
+import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.spell.component.AlternativeRecallComponent;
 import de.joh.dmnr.common.spell.component.MarkComponent;
 import de.joh.dmnr.common.spell.shape.AtMarkShape;
-import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.INBTSerializable;
-import net.minecraftforge.common.util.LazyOptional;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.attachment.IAttachmentHolder;
+import net.neoforged.neoforge.attachment.IAttachmentSerializer;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 /**
- * Generate, load and save the NBT data from the player for PlayerDragonMagic
+ * Registers the data attachment that stores the {@link PlayerDragonMagic} of a player:
+ * {@code player.getData(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC)}. It is saved with the player and kept on death.
  * @see PlayerDragonMagic
  * @see MarkComponent
  * @see AlternativeRecallComponent
  * @see AtMarkShape
  * @author Joh0210
  */
-public class PlayerDragonMagicProvider implements ICapabilityProvider, INBTSerializable<CompoundTag> {
-    public static Capability<PlayerDragonMagic> PLAYER_DRAGON_MAGIC = CapabilityManager.get(new CapabilityToken<>() {
-    });
+public final class PlayerDragonMagicProvider {
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, DragonMagicAndRelics.MOD_ID);
 
-    private PlayerDragonMagic secondChance = null;
-    private final LazyOptional<PlayerDragonMagic> optional = LazyOptional.of(this::createPlayerDragonMagic);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<PlayerDragonMagic>> PLAYER_DRAGON_MAGIC =
+            ATTACHMENT_TYPES.register("dragon_magic", () -> AttachmentType.builder(() -> new PlayerDragonMagic())
+                    .serialize(new Serializer())
+                    .copyOnDeath()
+                    .build());
 
-    private PlayerDragonMagic createPlayerDragonMagic() {
-        if(this.secondChance == null){
-            this.secondChance = new PlayerDragonMagic();
+    private PlayerDragonMagicProvider() {
+    }
+
+    public static void register(IEventBus eventBus) {
+        ATTACHMENT_TYPES.register(eventBus);
+    }
+
+    private static class Serializer implements IAttachmentSerializer<CompoundTag, PlayerDragonMagic> {
+        @Override
+        public @NotNull PlayerDragonMagic read(@NotNull IAttachmentHolder holder, @NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+            PlayerDragonMagic dragonMagic = new PlayerDragonMagic();
+            dragonMagic.loadNBT(tag);
+            return dragonMagic;
         }
 
-        return this.secondChance;
-    }
-
-    @NotNull
-    @Override
-    public <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if(cap == PLAYER_DRAGON_MAGIC){
-            return optional.cast();
+        @Override
+        public CompoundTag write(@NotNull PlayerDragonMagic dragonMagic, HolderLookup.@NotNull Provider provider) {
+            CompoundTag nbt = new CompoundTag();
+            dragonMagic.saveNBT(nbt);
+            return nbt;
         }
-
-        return LazyOptional.empty();
-    }
-
-    @Override
-    public CompoundTag serializeNBT() {
-        CompoundTag nbt = new CompoundTag();
-        createPlayerDragonMagic().saveNBT(nbt);
-        return nbt;
-    }
-
-    @Override
-    public void deserializeNBT(CompoundTag nbt) {
-        createPlayerDragonMagic().loadNBT(nbt);
     }
 }

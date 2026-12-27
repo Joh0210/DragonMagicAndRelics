@@ -1,5 +1,6 @@
 package de.joh.dmnr.datagen;
 
+import java.util.concurrent.CompletableFuture;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import com.mna.api.affinity.Affinity;
@@ -11,18 +12,18 @@ import de.joh.dmnr.compat.ae2.AE2Init;
 import de.joh.dmnr.compat.create.CreateInit;
 import de.joh.tnl.api.datagen.MagiChemDistillationRecipeBuilder.Category;
 import de.joh.tnl.api.datagen.MnaRecipeProvider;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.function.Consumer;
 
 import static com.mna.items.ItemInit.*;
 import static de.joh.tnl.api.datagen.EldrinAltarRecipeBuilder.eldrinAltar;
@@ -43,14 +44,14 @@ public class ModRecipeProvider extends MnaRecipeProvider {
     private static final String AE2 = "ae2";
     private static final String CREATE = "create";
 
-    private static final TagKey<Item> MA_FLOWERS = ItemTags.create(new ResourceLocation("mna", "ma_flowers"));
+    private static final TagKey<Item> MA_FLOWERS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("mna", "ma_flowers"));
 
-    public ModRecipeProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-        super(output, DragonMagicAndRelics.MOD_ID, existingFileHelper);
+    public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
+        super(output, lookupProvider, DragonMagicAndRelics.MOD_ID, existingFileHelper);
     }
 
     @Override
-    protected void buildRecipes(@NotNull Consumer<FinishedRecipe> writer) {
+    protected void buildRecipes(@NotNull RecipeOutput writer, @NotNull HolderLookup.Provider registries) {
         materials(writer);
         rings(writer);
         bracelets(writer);
@@ -65,7 +66,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
         magichem(writer);
     }
 
-    private void materials(Consumer<FinishedRecipe> writer) {
+    private void materials(RecipeOutput writer) {
         save(writer, "mutandis", manaweaving(ItemInit.MUTANDIS.get(), 2)
                 .quantity(16)
                 .items(VINTEUM_DUST.get(), Items.EGG, Items.NETHER_WART, Items.BONE_MEAL)
@@ -109,7 +110,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .power(2500, ALL_AFFINITIES));
     }
 
-    private void rings(Consumer<FinishedRecipe> writer) {
+    private void rings(RecipeOutput writer) {
         save(writer, "ocelot_ring_minor", manaweaving(ItemInit.OCELOT_RING_MINOR.get(), 2)
                 .items(MUNDANE_RING.get(), MOTE_AIR.get(), Items.SUGAR, Items.FEATHER)
                 .patterns(CIRCLE, DIAMOND));
@@ -186,7 +187,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(STAR, INFINITY, SQUARE, DIAMOND, HOURGLASS, HOURGLASS));
     }
 
-    private void bracelets(Consumer<FinishedRecipe> writer) {
+    private void bracelets(RecipeOutput writer) {
         save(writer, "bracelet_of_water", manaweaving(ItemInit.BRACELET_OF_WATER.get(), 2)
                 .tag(ItemTags.FISHES)
                 .tag(ItemTags.FISHES)
@@ -195,7 +196,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
 
         save(writer, "bracelet_of_water_greater", manaweaving(ItemInit.BRACELET_OF_WATER_GREATER.get(), 4)
                 .items(ItemInit.BRACELET_OF_WATER.get(), GREATER_MOTE_WATER.get(), RUNE_WATER.get())
-                .item(Items.SCUTE, 2)
+                .item(Items.TURTLE_SCUTE, 2)
                 .items(Items.TUBE_CORAL, Items.BRAIN_CORAL, Items.BUBBLE_CORAL)
                 .patterns(KNOT, KNOT2, STAR));
 
@@ -230,7 +231,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(TRIANGLE, SLASH, BACKSLASH));
     }
 
-    private void amuletsAndBelts(Consumer<FinishedRecipe> writer) {
+    private void amuletsAndBelts(RecipeOutput writer) {
         save(writer, "collectors_amulet", manaweaving(ItemInit.COLLECTORS_AMULET.get(), 3)
                 .items(MUNDANE_AMULET.get())
                 .item(MUNDANE_RING.get(), 3)
@@ -286,7 +287,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
 
     }
 
-    private void charms(Consumer<FinishedRecipe> writer) {
+    private void charms(RecipeOutput writer) {
         save(writer, "revenge_charm_dmg", manaweaving(ItemInit.REVENGE_CHARM_DMG.get(), 3)
                 .items(CHARM_PATTERN.get(), MANA_CRYSTAL_FRAGMENT.get(), MOTE_EARTH.get(), Items.DIAMOND_SWORD,
                         Items.CACTUS)
@@ -329,7 +330,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(TRIANGLE, SQUARE));
     }
 
-    private void headgearAndArmor(Consumer<FinishedRecipe> writer) {
+    private void headgearAndArmor(RecipeOutput writer) {
         save(writer, "night_goggles", manaweaving(ItemInit.NIGHT_GOGGLES.get(), 2)
                 .items(Items.AMETHYST_SHARD, RITUAL_FOCUS_LESSER.get(), Items.AMETHYST_SHARD, Items.LEATHER,
                         Items.GOLDEN_CARROT, Items.LEATHER)
@@ -338,8 +339,8 @@ public class ModRecipeProvider extends MnaRecipeProvider {
         save(writer, "disappearing_tiara", manaweaving(ItemInit.DISAPPEARING_TIARA.get(), 3)
                 .requiredFaction(FactionIDs.FEY)
                 .items(Items.IRON_HELMET, Items.FERMENTED_SPIDER_EYE, Items.GOLDEN_CARROT)
-                .tag(Tags.Items.GLASS)
-                .tag(Tags.Items.GLASS)
+                .tag(Tags.Items.GLASS_BLOCKS)
+                .tag(Tags.Items.GLASS_BLOCKS)
                 .items(MOTE_ARCANE.get(), MOTE_AIR.get())
                 .patterns(KNOT, KNOT2, KNOT3));
 
@@ -368,7 +369,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(CIRCLE, DIAMOND));
     }
 
-    private void blocks(Consumer<FinishedRecipe> writer) {
+    private void blocks(RecipeOutput writer) {
         // a table of the M&A wizard lab: built on the Basic Table like the other desks, the bottle holds the Rift
         save(writer, "rift_emitter", manaweaving(ItemInit.RIFT_EMITTER_ITEM.get(), 3)
                 .items(com.mna.blocks.BlockInit.BASIC_TABLE.get(), Items.ENDER_CHEST, Items.GLASS_BOTTLE,
@@ -387,7 +388,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(TRIANGLE, BOLT, INVERTED_TRIANGLE));
     }
 
-    private void components(Consumer<FinishedRecipe> writer) {
+    private void components(RecipeOutput writer) {
         // silver spell: becomes rote by bending time (ChronomancyProgress)
         save(writer, component(SpellInit.ACCELERATE_TIME, 5)
                 .items(GREATER_MOTE_ARCANE.get(), RITUAL_FOCUS_GREATER.get(), TRANSMUTED_SILVER.get(), Items.ECHO_SHARD)
@@ -442,7 +443,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(STAR, INFINITY, HOURGLASS));
     }
 
-    private void shapes(Consumer<FinishedRecipe> writer) {
+    private void shapes(RecipeOutput writer) {
         save(writer, shape(SpellInit.ATMARK, 3)
                 .items(BOOK_MARKS.get(), RUNE_MARKING.get(), RUNE_ENDER.get(), MOTE_ENDER.get())
                 .patterns(KNOT, KNOT2, KNOT3, KNOT4));
@@ -463,7 +464,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(CIRCLE, SQUARE));
     }
 
-    private void ae2(Consumer<FinishedRecipe> writer) {
+    private void ae2(RecipeOutput writer) {
         saveIntegration(writer, AE2, "altar_me_interface", manaweaving(AE2Init.ALTAR_INTERFACE_ITEM.get(), 3)
                 .items(AEBlocks.INTERFACE, RUNE_MARKING.get(), AEItems.ENGINEERING_PROCESSOR, AEItems.FLUIX_CRYSTAL,
                         PURIFIED_VINTEUM_DUST.get(), CHIMERITE_GEM.get())
@@ -471,7 +472,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
     }
 
     // Create's registry constants need Registrate, which is not on the compile classpath
-    private void create(Consumer<FinishedRecipe> writer) {
+    private void create(RecipeOutput writer) {
         saveIntegration(writer, CREATE, "arcane_engine", manaweaving(CreateInit.ARCANE_ENGINE_ITEM.get(), 2)
                 .item(createItem("andesite_casing"))
                 .item(createItem("shaft"))
@@ -494,7 +495,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
     }
 
     private static ResourceLocation createItem(String path) {
-        return new ResourceLocation(CREATE, path);
+        return ResourceLocation.fromNamespaceAndPath(CREATE, path);
     }
 
     /**
@@ -504,7 +505,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
      * The total grows with the tier (about 30-40 / 50-90 / 90-140 / 150-250) and with every upgrade stage. Relics
      * without a recipe yield {@code legend} and citrinitas like the Mana and Artifice relics.
      */
-    private void magichem(Consumer<FinishedRecipe> writer) {
+    private void magichem(RecipeOutput writer) {
         save(writer, distillation(ItemInit.MUTANDIS.get())
                 .outputRate(0.15f)
                 .admixture("plant", 2).essentia("nourishing", 2).admixture("change", 1));

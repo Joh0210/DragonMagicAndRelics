@@ -109,7 +109,7 @@ public class SpectralMotorComponent extends SpellEffect {
      */
     @Override
     public SoundEvent SoundEffect() {
-        return SFX.Entity.SpectralHorse.SUMMON;
+        return SFX.Entity.SpectralHorse.SUMMON.get();
     }
 
     @Override

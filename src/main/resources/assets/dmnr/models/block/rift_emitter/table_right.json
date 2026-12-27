@@ -1,5 +1,5 @@
 {
-  "loader": "forge:obj",
+  "loader": "neoforge:obj",
   "model": "mna:models/block/obj/wizard_lab/desk_right.obj",
   "flip_v": true,
   "shade_quads": false,

@@ -26,8 +26,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -45,7 +45,7 @@ public abstract class SpellRingBaseItem<T extends SpellRingBaseItem<T>> extends 
         ItemStack slot = inv.getStackInSlot(0);
         if (slot.getItem() != ItemInit.ENCHANTED_VELLUM.get() && (!isOther || other != null)) {
             if (!slot.isEmpty() && SpellRecipe.stackContainsSpell(slot) && !self.level().isClientSide) {
-                SpellRecipe recipe = SpellRecipe.fromNBT(slot.getTag());
+                SpellRecipe recipe = SpellRecipe.fromStack(slot);
                 if (recipe.isValid()) {
                     MutableBoolean consumed = new MutableBoolean(false);
                     float manaCost = recipe.getManaCost();
@@ -54,7 +54,7 @@ public abstract class SpellRingBaseItem<T extends SpellRingBaseItem<T>> extends 
                     }
 
                     float finalManaCost = manaCost;
-                    self.getCapability(PlayerMagicProvider.MAGIC).ifPresent((c) -> {
+                    self.getExistingData(PlayerMagicProvider.MAGIC).ifPresent((c) -> {
                         if (c.getCastingResource().hasEnoughAbsolute(self, finalManaCost)) {
                             c.getCastingResource().consume(self, finalManaCost);
                             consumed.setTrue();
@@ -103,9 +103,9 @@ public abstract class SpellRingBaseItem<T extends SpellRingBaseItem<T>> extends 
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         this.tooltipAddition(tooltip);
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 
     @Override

@@ -6,6 +6,7 @@ import com.mna.api.particles.ParticleInit;
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.spell.component.AccelerateTimeComponent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -33,6 +34,8 @@ import java.util.Map;
 public class TimeAccelerationData extends SavedData {
     private static final String NAME = DragonMagicAndRelics.MOD_ID + "_time_acceleration";
 
+    private static final Factory<TimeAccelerationData> FACTORY = new Factory<>(TimeAccelerationData::new, TimeAccelerationData::load);
+
     private final Map<BlockPos, Acceleration> accelerations = new HashMap<>();
 
     /**
@@ -47,7 +50,7 @@ public class TimeAccelerationData extends SavedData {
      * Accelerates the time of the block. Replaces a running acceleration of the same block.
      */
     public static void accelerate(ServerLevel level, BlockPos pos, int extraTicks, int durationTicks, boolean randomTicks) {
-        TimeAccelerationData data = level.getDataStorage().computeIfAbsent(TimeAccelerationData::load, TimeAccelerationData::new, NAME);
+        TimeAccelerationData data = level.getDataStorage().computeIfAbsent(FACTORY, NAME);
         data.accelerations.put(pos.immutable(), new Acceleration(extraTicks, level.getGameTime() + durationTicks, randomTicks));
         data.setDirty();
     }
@@ -57,7 +60,7 @@ public class TimeAccelerationData extends SavedData {
      */
     public static void tick(ServerLevel level) {
         // get instead of computeIfAbsent: dimensions without accelerations don't need a file
-        TimeAccelerationData data = level.getDataStorage().get(TimeAccelerationData::load, NAME);
+        TimeAccelerationData data = level.getDataStorage().get(FACTORY, NAME);
         if (data == null || data.accelerations.isEmpty()) {
             return;
         }
@@ -156,7 +159,7 @@ public class TimeAccelerationData extends SavedData {
         return state.getTicker(level, (BlockEntityType<T>) blockEntity.getType());
     }
 
-    private static TimeAccelerationData load(CompoundTag nbt) {
+    private static TimeAccelerationData load(CompoundTag nbt, HolderLookup.Provider registries) {
         TimeAccelerationData data = new TimeAccelerationData();
         for (Tag tag : nbt.getList("accelerations", Tag.TAG_COMPOUND)) {
             CompoundTag entry = (CompoundTag) tag;
@@ -167,7 +170,7 @@ public class TimeAccelerationData extends SavedData {
     }
 
     @Override
-    public @NotNull CompoundTag save(@NotNull CompoundTag nbt) {
+    public @NotNull CompoundTag save(@NotNull CompoundTag nbt, @NotNull HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         for (Map.Entry<BlockPos, Acceleration> entry : accelerations.entrySet()) {
             CompoundTag tag = new CompoundTag();

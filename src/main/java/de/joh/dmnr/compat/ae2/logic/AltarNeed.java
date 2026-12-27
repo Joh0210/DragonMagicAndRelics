@@ -28,11 +28,11 @@ import java.util.Map;
  * One thing the Altar of Arcana is currently waiting for.
  * @param options items that all satisfy the requirement (a reagent can be an item tag), in the order of preference
  * @param count how many items in total are required
- * @param ignoreNbt whether items match regardless of their durability and NBT. The altar does that for reagents, so a
+ * @param ignoreComponents whether items match regardless of their durability and data components. The altar does that for reagents, so a
  *                  damaged Flint and Steel or an enchanted Crossbow satisfy it, but not for manaweave bottles.
  * @author Joh0210
  */
-public record AltarNeed(@NotNull List<AEItemKey> options, int count, boolean ignoreNbt) {
+public record AltarNeed(@NotNull List<AEItemKey> options, int count, boolean ignoreComponents) {
     /**
      * The manaweave bottles still required are only exposed by the altar as a list that is not updated while the
      * bottles are used up, so the map behind it is read directly.
@@ -43,15 +43,15 @@ public record AltarNeed(@NotNull List<AEItemKey> options, int count, boolean ign
      * Whether the item is one the altar accepts for this requirement.
      */
     public boolean accepts(@NotNull AEItemKey key) {
-        return ignoreNbt ? indexOfItem(key) >= 0 : options.contains(key);
+        return ignoreComponents ? indexOfItem(key) >= 0 : options.contains(key);
     }
 
     /**
      * The items of the network that satisfy this requirement, the best choice first: the order of the options, and
-     * of those the ones without damage and NBT.
+     * of those the ones without damage and data components.
      */
     public @NotNull List<AEItemKey> candidates(@NotNull KeyCounter network) {
-        if (!ignoreNbt) {
+        if (!ignoreComponents) {
             return options;
         }
 
@@ -67,18 +67,18 @@ public record AltarNeed(@NotNull List<AEItemKey> options, int count, boolean ign
 
     /**
      * How well the item suits the need, lower is better: the order of the options, and for the same option the plain
-     * item before one with damage or NBT.
+     * item before one with damage or data components.
      */
     public int preference(@NotNull AEItemKey key) {
         int index = indexOfItem(key);
         if (index < 0) {
             index = options.size();
         }
-        return index * 2 + (key.hasTag() || key.isDamaged() ? 1 : 0);
+        return index * 2 + (key.hasComponents() || key.isDamaged() ? 1 : 0);
     }
 
     /**
-     * @return the index of the first option with the same item, regardless of damage and NBT, or -1
+     * @return the index of the first option with the same item, regardless of damage and data components, or -1
      */
     private int indexOfItem(@NotNull AEItemKey key) {
         for (int i = 0; i < options.size(); i++) {

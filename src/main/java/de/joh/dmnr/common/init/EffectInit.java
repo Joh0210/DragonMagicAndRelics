@@ -9,10 +9,10 @@ import de.joh.dmnr.common.effects.harmful.HellfireMobEffect;
 import de.joh.dmnr.common.effects.harmful.SpellStoringCooldownMobEffect;
 import de.joh.dmnr.common.effects.neutral.FlyDisabledMobEffect;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
  * Inits of all mod effects.
@@ -22,20 +22,20 @@ import net.minecraftforge.registries.RegistryObject;
  */
 public class EffectInit {
     public static final DeferredRegister<MobEffect> EFFECTS =
-            DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, DragonMagicAndRelics.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, DragonMagicAndRelics.MOD_ID);
 
     //beneficial
-    public static final RegistryObject<MobEffect> ELYTRA = EFFECTS.register("elytra", ElytraMobEffect::new);
-    public static final RegistryObject<MobEffect> SORCERERS_PRIDE = EFFECTS.register("sorcerers_pride", SorcerersPrideMobEffect::new);
-    public static final RegistryObject<MobEffect> PEACE_EFFECT = EFFECTS.register("peace", PeaceMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> ELYTRA = EFFECTS.register("elytra", ElytraMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> SORCERERS_PRIDE = EFFECTS.register("sorcerers_pride", SorcerersPrideMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> PEACE_EFFECT = EFFECTS.register("peace", PeaceMobEffect::new);
 
     //neutral
-    public static final RegistryObject<MobEffect> FLY_DISABLED = EFFECTS.register("fly_disabled", FlyDisabledMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> FLY_DISABLED = EFFECTS.register("fly_disabled", FlyDisabledMobEffect::new);
 
     //harmful
-    public static final RegistryObject<MobEffect> BROKEN_PEACE_EFFECT = EFFECTS.register("broken_peace", BrokenPeaceMobEffect::new);
-    public static final RegistryObject<MobEffect> HELLFIRE_EFFECT = EFFECTS.register("hellfire", HellfireMobEffect::new);
-    public static final RegistryObject<MobEffect> SPELL_STORING_COOLDOWN = EFFECTS.register("spell_storing_cooldown", SpellStoringCooldownMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> BROKEN_PEACE_EFFECT = EFFECTS.register("broken_peace", BrokenPeaceMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> HELLFIRE_EFFECT = EFFECTS.register("hellfire", HellfireMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> SPELL_STORING_COOLDOWN = EFFECTS.register("spell_storing_cooldown", SpellStoringCooldownMobEffect::new);
 
     public static void register(IEventBus eventBus){
         EFFECTS.register(eventBus);

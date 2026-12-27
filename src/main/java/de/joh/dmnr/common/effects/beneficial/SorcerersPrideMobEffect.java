@@ -25,7 +25,7 @@ public class SorcerersPrideMobEffect extends MobEffect {
     public static void spellBoost(SpellCastEvent event) {
         LivingEntity caster = event.getSource().getCaster();
         if (caster != null) {
-            int level = caster.hasEffect(EffectInit.SORCERERS_PRIDE.get()) ? caster.getEffect(EffectInit.SORCERERS_PRIDE.get()).getAmplifier() + 1 : 0;
+            int level = caster.hasEffect(EffectInit.SORCERERS_PRIDE) ? caster.getEffect(EffectInit.SORCERERS_PRIDE).getAmplifier() + 1 : 0;
             if (level > 0 && event.getSpell().getShape() != null) {
                 boost(event.getSpell().getShape(), level);
                 event.getSpell().getComponents().forEach(component -> boost(component, level));

@@ -4,10 +4,10 @@ import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.block.entity.RiftEmitterBlockEntity;
 import de.joh.dmnr.common.block.entity.TransposerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
  * Inits of all mod Blocks-Entities.
@@ -17,14 +17,14 @@ import net.minecraftforge.registries.RegistryObject;
  */
 public class BlockEntitieInit {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, DragonMagicAndRelics.MOD_ID);
+            DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, DragonMagicAndRelics.MOD_ID);
 
-    public static final RegistryObject<BlockEntityType<RiftEmitterBlockEntity>> RIFT_EMITTER_ENTITY =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RiftEmitterBlockEntity>> RIFT_EMITTER_ENTITY =
             BLOCK_ENTITIES.register("rift_emitter_entity", () ->
                     BlockEntityType.Builder.of(RiftEmitterBlockEntity::new,
                             BlockInit.RIFT_EMITTER.get()).build(null));
 
-    public static final RegistryObject<BlockEntityType<TransposerBlockEntity>> TRANSPOSER_ENTITY =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransposerBlockEntity>> TRANSPOSER_ENTITY =
             BLOCK_ENTITIES.register("transposer_entity", () ->
                     BlockEntityType.Builder.of(TransposerBlockEntity::new,
                             BlockInit.TRANSPOSER.get()).build(null));

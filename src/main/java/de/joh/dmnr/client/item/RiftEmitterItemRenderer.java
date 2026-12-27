@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -41,7 +41,7 @@ public class RiftEmitterItemRenderer extends BlockEntityWithoutLevelRenderer {
         BlockState state = BlockInit.RIFT_EMITTER.get().defaultBlockState();
         BakedModel model = minecraft.getBlockRenderer().getBlockModel(state);
         ModelBlockRenderer renderer = minecraft.getBlockRenderer().getModelRenderer();
-        float time = minecraft.level == null ? 0 : RiftEmitterRenderer.animationTime(minecraft.level.getGameTime(), minecraft.getFrameTime());
+        float time = minecraft.level == null ? 0 : RiftEmitterRenderer.animationTime(minecraft.level.getGameTime(), minecraft.getTimer().getGameTimeDeltaPartialTick(false));
 
         renderer.renderModel(poseStack.last(), buffer.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS)),
                 state, model, 1, 1, 1, packedLight, packedOverlay, ModelData.EMPTY, RenderType.cutout());

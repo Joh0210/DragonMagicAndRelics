@@ -16,10 +16,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
@@ -37,10 +36,10 @@ public class FireResistanceBraceletItem extends TieredItem implements ICurioItem
         super(new Item.Properties().fireResistant().stacksTo(1));
     }
 
-    public static boolean eventHandleFireAndExplosionProtection(LivingAttackEvent event) {
+    public static boolean eventHandleFireAndExplosionProtection(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if(event.getEntity() instanceof Player player){
-            if (!player.level().isClientSide && (source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FIRE)) && CuriosApi.getCuriosHelper().findFirstCurio(player, ItemInit.FIRE_RESISTANCE_BRACELET.get()).isPresent()) {
+            if (!player.level().isClientSide && (source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FIRE)) && CuriosApi.getCuriosInventory(player).flatMap(curios -> curios.findFirstCurio(ItemInit.FIRE_RESISTANCE_BRACELET.get())).isPresent()) {
                 event.setCanceled(true);
                 return true;
             }
@@ -71,9 +70,9 @@ public class FireResistanceBraceletItem extends TieredItem implements ICurioItem
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.dmnr.fire_resistance_bracelet.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 }

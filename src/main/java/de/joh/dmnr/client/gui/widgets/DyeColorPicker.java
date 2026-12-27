@@ -162,12 +162,12 @@ public class DyeColorPicker extends AbstractWidget {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         int channel = getChannelAt(mouseY);
-        if (!this.active || !this.visible || !this.isMouseOver(mouseX, mouseY) || channel == -1 || delta == 0) {
+        if (!this.active || !this.visible || !this.isMouseOver(mouseX, mouseY) || channel == -1 || scrollY == 0) {
             return false;
         }
-        setValue(channel, values[channel] + (delta > 0 ? step() : -step()));
+        setValue(channel, values[channel] + (scrollY > 0 ? step() : -step()));
         return true;
     }
 

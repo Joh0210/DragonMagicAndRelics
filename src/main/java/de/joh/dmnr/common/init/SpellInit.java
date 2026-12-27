@@ -11,15 +11,15 @@ import de.joh.dmnr.common.spell.shape.CurseShape;
 import de.joh.dmnr.common.spell.shape.FriendsShape;
 import de.joh.dmnr.common.spell.shape.TrueTouchShape;
 import de.joh.dmnr.common.util.RLoc;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegisterEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * Register all spell-components and shapes. Call via the event bus.
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID)
 public class SpellInit {
 
     public static Shape ATMARK;
@@ -43,14 +43,14 @@ public class SpellInit {
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
-        event.register(Registries.Shape.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.Shape.key(), (helper) -> {
             helper.register(RLoc.create("shapes/atmark"), SpellInit.ATMARK);
             helper.register(RLoc.create("shapes/true_touch"), SpellInit.TRUE_TOUCH);
             helper.register(RLoc.create("shapes/curse"), SpellInit.CURSE);
             helper.register(RLoc.create("shapes/friends"), SpellInit.FRIENDS);
         });
 
-        event.register(Registries.SpellEffect.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.SpellEffect.key(), (helper) -> {
             helper.register(RLoc.create("components/sunrise"), SpellInit.SUNRISE);
             helper.register(RLoc.create("components/moonrise"), SpellInit.MOONRISE);
             helper.register(RLoc.create("components/sorcerers_pride"), SpellInit.SORCERERS_PRIDE);

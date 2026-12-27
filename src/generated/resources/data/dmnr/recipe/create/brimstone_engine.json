@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "dmnr:arcane_engine",
+    "mna:brimstone_charm",
+    "create:blaze_burner"
+  ],
+  "output": "dmnr:brimstone_engine",
+  "patterns": [
+    "mna:manaweave_patterns/triangle",
+    "mna:manaweave_patterns/star",
+    "mna:manaweave_patterns/triangle"
+  ],
+  "quantity": 1,
+  "tier": 4
+}

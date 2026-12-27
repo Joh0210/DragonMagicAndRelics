@@ -19,9 +19,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.entity.PartEntity;
-import net.minecraftforge.event.level.BlockEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.entity.PartEntity;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -85,7 +85,7 @@ public class TranspositionHelper {
             BlockPos pos = mutablePos.immutable();
             BlockState state = level.getBlockState(pos);
             for (Player player : players) {
-                if (MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player))) {
+                if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled()) {
                     return false;
                 }
             }
@@ -141,7 +141,7 @@ public class TranspositionHelper {
         moved.forEach((pos, snapshot) -> {
             if (snapshot.blockEntity() != null) {
                 BlockState state = level.getBlockState(pos);
-                BlockEntity blockEntity = BlockEntity.loadStatic(pos, state, snapshot.blockEntity());
+                BlockEntity blockEntity = BlockEntity.loadStatic(pos, state, snapshot.blockEntity(), level.registryAccess());
                 if (blockEntity != null) {
                     level.setBlockEntity(blockEntity);
                     // Also sends the block entity if the block itself did not change (e.g. two chests swapped)
@@ -187,7 +187,7 @@ public class TranspositionHelper {
 
     private static Snapshot snapshot(ServerLevel level, BlockPos pos) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        return new Snapshot(level.getBlockState(pos), blockEntity == null ? null : blockEntity.saveWithId());
+        return new Snapshot(level.getBlockState(pos), blockEntity == null ? null : blockEntity.saveWithId(level.registryAccess()));
     }
 
     /**
@@ -201,7 +201,7 @@ public class TranspositionHelper {
     private static boolean canTeleport(Entity entity) {
         // Entities that can't use portals (e.g. the Ender Dragon) can't be transposed either
         return !(entity instanceof PartEntity<?>) && !entity.isPassenger() && !entity.isSpectator()
-                && entity.canChangeDimensions() && !entity.getType().is(ENTITY_BLACKLIST);
+                && entity.canUsePortal(true) && !entity.getType().is(ENTITY_BLACKLIST);
     }
 
     private static void teleport(ServerLevel level, Entity entity, BlockPos offset) {

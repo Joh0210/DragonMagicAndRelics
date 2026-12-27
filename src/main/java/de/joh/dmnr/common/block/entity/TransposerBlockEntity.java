@@ -10,11 +10,13 @@ import de.joh.dmnr.common.init.BlockEntitieInit;
 import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.dmnr.common.util.TranspositionHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,9 +30,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -201,11 +203,11 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
         if (focus.isEmpty()) {
             return CommonConfig.TRANSPOSER_RADIUS_NO_FOCUS.get();
         }
-        ForgeConfigSpec.ConfigValue<Integer> config = radiusConfig(focus);
+        ModConfigSpec.ConfigValue<Integer> config = radiusConfig(focus);
         return config == null ? -1 : config.get();
     }
 
-    private static @Nullable ForgeConfigSpec.ConfigValue<Integer> radiusConfig(ItemStack focus) {
+    private static @Nullable ModConfigSpec.ConfigValue<Integer> radiusConfig(ItemStack focus) {
         return switch (getFocusTier(focus)) {
             case 1 -> CommonConfig.TRANSPOSER_RADIUS_MINOR;
             case 2 -> CommonConfig.TRANSPOSER_RADIUS_LESSER;
@@ -379,7 +381,7 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
         adoptRedstoneSignal(serverLevel, other.worldPosition);
         for (BlockPos transposer : List.of(worldPosition, other.worldPosition)) {
             serverLevel.blockEvent(transposer, getBlockState().getBlock(), TransposerBlock.EVENT_TRANSPOSED, radius);
-            serverLevel.playSound(null, transposer.above(radius + 1), SFX.Spell.Impact.Single.ENDER, SoundSource.BLOCKS, 1.0F, 1.0F);
+            serverLevel.playSound(null, transposer.above(radius + 1), SFX.Spell.Impact.Single.ENDER.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return true;
     }
@@ -412,11 +414,11 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag pTag) {
-        super.saveAdditional(pTag);
-        pTag.put(TAG_INVENTORY, inventory.serializeNBT());
+    protected void saveAdditional(@NotNull CompoundTag pTag, @NotNull HolderLookup.Provider pRegistries) {
+        super.saveAdditional(pTag, pRegistries);
+        pTag.put(TAG_INVENTORY, inventory.serializeNBT(pRegistries));
         if (owner != null) {
-            pTag.put(TAG_OWNER, NbtUtils.writeGameProfile(new CompoundTag(), owner));
+            ExtraCodecs.GAME_PROFILE.encodeStart(NbtOps.INSTANCE, owner).ifSuccess(tag -> pTag.put(TAG_OWNER, tag));
         }
         if (lastTransposition >= 0) {
             pTag.putLong(TAG_LAST_TRANSPOSITION, lastTransposition);
@@ -424,10 +426,10 @@ public class TransposerBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    public void load(@NotNull CompoundTag pTag) {
-        super.load(pTag);
-        inventory.deserializeNBT(pTag.getCompound(TAG_INVENTORY));
-        owner = pTag.contains(TAG_OWNER) ? NbtUtils.readGameProfile(pTag.getCompound(TAG_OWNER)) : null;
+    protected void loadAdditional(@NotNull CompoundTag pTag, @NotNull HolderLookup.Provider pRegistries) {
+        super.loadAdditional(pTag, pRegistries);
+        inventory.deserializeNBT(pRegistries, pTag.getCompound(TAG_INVENTORY));
+        owner = pTag.contains(TAG_OWNER) ? ExtraCodecs.GAME_PROFILE.parse(NbtOps.INSTANCE, pTag.get(TAG_OWNER)).result().orElse(null) : null;
         lastTransposition = pTag.contains(TAG_LAST_TRANSPOSITION) ? pTag.getLong(TAG_LAST_TRANSPOSITION) : -1;
     }
 

@@ -3,8 +3,8 @@ package de.joh.dmnr.compat;
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.compat.ae2.AE2Compat;
 import de.joh.dmnr.compat.create.CreateCompat;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
@@ -18,8 +18,8 @@ import java.util.function.Supplier;
  * {@code AE2Compat}, is not resolved before it is executed.
  * <p>
  * Pure data integrations (recipes, tags, loot) do not need an entry here, but their files must also load without the
- * mod. Recipes use the {@code forge:mod_loaded} condition (see the MagiChem recipes), tag entries are marked with
- * {@code "required": false}. Loot tables have no conditions in this Forge version, and an unknown item name in them
+ * mod. Recipes use the {@code neoforge:mod_loaded} condition (see the MagiChem recipes), tag entries are marked with
+ * {@code "required": false}. Loot tables get no conditions from the data generators, and an unknown item name in them
  * is logged as an error on every reload, so blocks of an integration drop themselves through a {@code minecraft:tag}
  * entry with an item tag that contains the block optionally (see the loot table of the Altar ME Interface).
  * @author Joh0210
@@ -50,7 +50,7 @@ public enum ModCompat {
      * Initializes the {@link CompatModule} of every installed optional mod.
      * Must be called from the constructor of {@link DragonMagicAndRelics}.
      * @param modBus event bus of this mod
-     * @param forgeBus {@link net.minecraftforge.common.MinecraftForge#EVENT_BUS}
+     * @param forgeBus {@link net.neoforged.neoforge.common.NeoForge#EVENT_BUS}
      */
     public static void init(@NotNull IEventBus modBus, @NotNull IEventBus forgeBus) {
         for (ModCompat compat : values()) {

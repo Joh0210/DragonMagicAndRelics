@@ -9,10 +9,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.function.Supplier;
 
@@ -23,12 +23,12 @@ import java.util.function.Supplier;
  * @author Joh0210
  */
 public class BlockInit {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, DragonMagicAndRelics.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(BuiltInRegistries.BLOCK, DragonMagicAndRelics.MOD_ID);
 
-    public static final RegistryObject<Block> RIFT_EMITTER = registerBlockWithoutBlockItem("rift_emitter",
-            () -> new RiftEmitterBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(12.5F, 600.0F).requiresCorrectToolForDrops().noOcclusion()));
-    public static final RegistryObject<Block> TRANSPOSER = registerBlockWithoutBlockItem("transposer",
-            () -> new TransposerBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(12.5F, 600.0F).requiresCorrectToolForDrops()
+    public static final DeferredHolder<Block, Block> RIFT_EMITTER = registerBlockWithoutBlockItem("rift_emitter",
+            () -> new RiftEmitterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(12.5F, 600.0F).requiresCorrectToolForDrops().noOcclusion()));
+    public static final DeferredHolder<Block, Block> TRANSPOSER = registerBlockWithoutBlockItem("transposer",
+            () -> new TransposerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(12.5F, 600.0F).requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(TransposerBlock.LINKED) ? 7 : 0)));
 
 
@@ -36,20 +36,20 @@ public class BlockInit {
      * Registration of blocks without automatic generation of drop items
      * <br>e.g. with GeckoLib Blocks
      */
-    private static <T extends Block> RegistryObject<T> registerBlockWithoutBlockItem(String name, Supplier<T> block) {
+    private static <T extends Block> DeferredHolder<Block, T> registerBlockWithoutBlockItem(String name, Supplier<T> block) {
         return BLOCKS.register(name, block);
     }
 
     /**
      * In addition to the block, the items are also automatically registered.
      */
-    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block, CreativeModeTab tab) {
-        RegistryObject<T> toReturn = BLOCKS.register(name, block);
+    private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block, CreativeModeTab tab) {
+        DeferredHolder<Block, T> toReturn = BLOCKS.register(name, block);
         registerBlockItem(name, toReturn, tab);
         return toReturn;
     }
 
-    private static <T extends Block> RegistryObject<Item> registerBlockItem(String name, RegistryObject<T> block, CreativeModeTab tab) {
+    private static <T extends Block> DeferredHolder<Item, BlockItem> registerBlockItem(String name, DeferredHolder<Block, T> block, CreativeModeTab tab) {
         return ItemInit.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
 

@@ -15,11 +15,11 @@ import net.minecraft.world.entity.player.Player;
  */
 public class RingOfSilkDragonMagic extends ExternalDragonMagic {
     public RingOfSilkDragonMagic() {
-        super(new ResourceLocation("mna", "silk_touch_ring"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "silk_touch_ring"));
     }
 
     public static void eventHandleRefill(ComponentApplyingEvent event) {
-        if (event.getComponent() == Components.BREAK
+        if (event.getComponent() == Components.BREAK.get()
                 && event.getSource().getCaster() instanceof Player player
                 && !player.level().isClientSide()
                 && ExternalDragonMagicInit.RING_OF_SILK.hasDragonMagic(player)) {

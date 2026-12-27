@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
@@ -38,7 +38,7 @@ public abstract class RevengeCharmItem extends ChargeableDragonMagicItem impleme
 //        }
 //    }
 
-    public static void handleRevengeCharm(LivingHurtEvent event){
+    public static void handleRevengeCharm(LivingIncomingDamageEvent event){
         if(event.getEntity() instanceof Player defender && event.getSource().getEntity() instanceof LivingEntity attacker){
             CuriosApi.getCuriosInventory(defender).ifPresent(curiosProvider -> {
                 curiosProvider.getCurios().forEach((identifier, stackHandler) -> {

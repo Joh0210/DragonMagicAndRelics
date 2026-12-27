@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "magichem"
+    }
+  ],
+  "type": "magichem:distillation_fabrication",
+  "batch_size": 1,
+  "categories": 1,
+  "components": [
+    {
+      "count": 24,
+      "item": "magichem:admixture_protection"
+    },
+    {
+      "count": 8,
+      "item": "magichem:admixture_domestication"
+    },
+    {
+      "count": 8,
+      "item": "magichem:admixture_thought"
+    },
+    {
+      "count": 4,
+      "item": "magichem:admixture_adornment"
+    },
+    {
+      "count": 5,
+      "item": "magichem:essentia_albedo"
+    }
+  ],
+  "object": {
+    "item": "dmnr:bracelet_of_friendship"
+  },
+  "output_rate": 1.0,
+  "wisdom": 6
+}

@@ -3,9 +3,10 @@ package de.joh.dmnr.common.effects.harmful;
 import de.joh.dmnr.common.effects.beneficial.PeaceMobEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.item.ItemStack;
-import java.util.ArrayList;
-import java.util.List;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.neoforged.neoforge.common.EffectCure;
+import org.jetbrains.annotations.NotNull;
+import java.util.Set;
 
 /**
  * If a player had the Peace effect and attacks a monster from another faction, the peace will be broken and they will attack normally again.
@@ -18,7 +19,7 @@ public class BrokenPeaceMobEffect extends MobEffect {
     }
 
     @Override
-    public List<ItemStack> getCurativeItems() {
-        return new ArrayList<>();
+    public void fillEffectCures(@NotNull Set<EffectCure> cures, @NotNull MobEffectInstance effectInstance) {
+        // Cannot be cured
     }
 }

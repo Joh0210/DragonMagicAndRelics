@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import de.joh.dmnr.common.item.spellstoring.RingOfCooldownSpellStoringItem;
 
 import java.util.ArrayList;
@@ -18,305 +18,305 @@ import java.util.List;
  * @author Joh0210
  */
 public class CommonConfig {
-    public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    public static final ForgeConfigSpec SPEC;
+    public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SPEC;
 
     /**
      * @see ConjureFluidComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> CAN_CONJURE_FLUID_IGNORE_VAPORIZE;
+    public static final ModConfigSpec.ConfigValue<Boolean> CAN_CONJURE_FLUID_IGNORE_VAPORIZE;
 
     /**
      * Can the Mark Component use PlayerCharms?
      * @see MarkComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> MARK_SUPPORT_PLAYERCHARM;
+    public static final ModConfigSpec.ConfigValue<Boolean> MARK_SUPPORT_PLAYERCHARM;
 
     /**
      * Can the Alternative Recall Component use PlayerCharms?
      * @see MarkComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> RECALL_SUPPORT_PLAYERCHARM;
+    public static final ModConfigSpec.ConfigValue<Boolean> RECALL_SUPPORT_PLAYERCHARM;
 
 
     /**
      * Is the range of the Alternative Recall Component unlimited when at maximum level?
      * @see de.joh.dmnr.common.spell.component.AlternativeRecallComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> RECALL_UNLIMITED_RANGE;
+    public static final ModConfigSpec.ConfigValue<Boolean> RECALL_UNLIMITED_RANGE;
 
     /**
      * Belt of the Minotaur Multiplication Factor
      * @see RingOfCooldownSpellStoringItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SPELL_STORING_COOLDOWN_FACTOR;
+    public static final ModConfigSpec.ConfigValue<Integer> SPELL_STORING_COOLDOWN_FACTOR;
 
     /**
      * fly upgrade:
      * This times level = speed when flying. (0.5 is default creative)
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FLY_SPEED_PER_LEVEL;
+    public static final ModConfigSpec.ConfigValue<Integer> FLY_SPEED_PER_LEVEL;
 
     /**
      * projectile reflection upgrade:
      * How many ticks it takes to regenerate a Charge
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> PROJECTILE_REFLECTION_TICKS_PER_CHARGE;
+    public static final ModConfigSpec.ConfigValue<Integer> PROJECTILE_REFLECTION_TICKS_PER_CHARGE;
 
     /**
      * How many harmful effects are needed to transform the Dragon Totem into the Ring of Power or the Ring of Ruling
      * @see de.joh.dmnr.common.item.DragonTotemItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> DRAGON_TOTEM_RING_HARMFUL_EFFECTS;
+    public static final ModConfigSpec.ConfigValue<Integer> DRAGON_TOTEM_RING_HARMFUL_EFFECTS;
 
     /**
      * Percentage by which the Bracelet of Defense reduces all incoming damage while it has Dragon Magic.
      * @see de.joh.dmnr.common.item.DefenseBraceletItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> DEFENSE_BRACELET_DM_DAMAGE_REDUCTION;
+    public static final ModConfigSpec.ConfigValue<Integer> DEFENSE_BRACELET_DM_DAMAGE_REDUCTION;
 
     /**
      * Percentage by which the Warding Amulet of Mana and Artifice reduces magic damage while it has Dragon Magic, in
      * addition to its own reduction.
      * @see de.joh.dmnr.common.dragonmagic.WardingAmuletDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> WARDING_AMULET_DM_DAMAGE_REDUCTION;
+    public static final ModConfigSpec.ConfigValue<Integer> WARDING_AMULET_DM_DAMAGE_REDUCTION;
 
     /**
      * Seconds the Fortifying Amulet of Mana and Artifice is on cooldown after it saved its wearer, while it has Dragon
      * Magic.
      * @see de.joh.dmnr.common.dragonmagic.FortifyingAmuletDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FORTIFYING_AMULET_DM_COOLDOWN;
+    public static final ModConfigSpec.ConfigValue<Integer> FORTIFYING_AMULET_DM_COOLDOWN;
 
     /**
      * Level of the Mana Boost the Arcane Crown of Mana and Artifice keeps on its wearer while it has Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.ArcaneCrownDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> ARCANE_CROWN_DM_MANA_BOOST_LEVEL;
+    public static final ModConfigSpec.ConfigValue<Integer> ARCANE_CROWN_DM_MANA_BOOST_LEVEL;
 
     /**
      * Percentage of the souls gained while the Ring of Brittle Bone of Mana and Artifice is active that its wearer gains
      * once more while it has Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.RingOfBrittleBoneDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BRITTLE_BONE_RING_DM_SOUL_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> BRITTLE_BONE_RING_DM_SOUL_BONUS;
 
     /**
      * Percentage of the spell and melee damage bonus of the Amulet of the Battlemage of Mana and Artifice that it grants
      * once more while it has Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.BattlemageAmuletDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BATTLEMAGE_AMULET_DM_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> BATTLEMAGE_AMULET_DM_BONUS;
 
     /**
      * Factor by which the bolts of the Eldritch Orb of Mana and Artifice deal more damage while it has Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.EldritchOrbDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> ELDRITCH_ORB_DM_DAMAGE_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Integer> ELDRITCH_ORB_DM_DAMAGE_MULTIPLIER;
 
     /**
      * Number of additional projectiles on each side of the fan of the Prismatic Amulet of Mana and Artifice while it has
      * Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.PrismaticAmuletDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> PRISMATIC_AMULET_DM_EXTRA_PAIRS;
+    public static final ModConfigSpec.ConfigValue<Integer> PRISMATIC_AMULET_DM_EXTRA_PAIRS;
 
     /**
      * Percentage of the remaining duration of Poison that the Antidote Bracelet of Mana and Artifice turns into
      * Regeneration while it has Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.AntidoteBraceletDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> ANTIDOTE_BRACELET_DM_REGENERATION_DURATION;
+    public static final ModConfigSpec.ConfigValue<Integer> ANTIDOTE_BRACELET_DM_REGENERATION_DURATION;
 
     /**
      * Level of the Wither the Witherguard Amulet of Mana and Artifice inflicts on creatures that hurt its wearer while it
      * has Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.WitherguardAmuletDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> WITHERGUARD_AMULET_DM_WITHER_LEVEL;
+    public static final ModConfigSpec.ConfigValue<Integer> WITHERGUARD_AMULET_DM_WITHER_LEVEL;
 
     /**
      * Seconds of Wither the Witherguard Amulet of Mana and Artifice inflicts on creatures that hurt its wearer while it
      * has Dragon Magic.
      * @see de.joh.dmnr.common.dragonmagic.WitherguardAmuletDragonMagic
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> WITHERGUARD_AMULET_DM_WITHER_DURATION;
+    public static final ModConfigSpec.ConfigValue<Integer> WITHERGUARD_AMULET_DM_WITHER_DURATION;
 
     /**
      * Percentage by which every attack damage point above 1 increases the magic damage of the wearer of the Battle Mage
      * Ring.
      * @see de.joh.dmnr.common.item.BattleMageRingItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Double> BATTLE_MAGE_RING_BONUS;
+    public static final ModConfigSpec.ConfigValue<Double> BATTLE_MAGE_RING_BONUS;
 
     /**
      * Magnitude every level of Sorcerers Pride adds to spells. The sum of all levels is rounded.
      * @see de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect
      */
-    public static final ForgeConfigSpec.ConfigValue<Double> SORCERERS_PRIDE_MAGNITUDE;
+    public static final ModConfigSpec.ConfigValue<Double> SORCERERS_PRIDE_MAGNITUDE;
 
     /**
      * Damage every level of Sorcerers Pride adds to spells.
      * @see de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect
      */
-    public static final ForgeConfigSpec.ConfigValue<Double> SORCERERS_PRIDE_DAMAGE;
+    public static final ModConfigSpec.ConfigValue<Double> SORCERERS_PRIDE_DAMAGE;
 
     /**
      * Percentage by which every level of Sorcerers Pride increases the duration of spells.
      * @see de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SORCERERS_PRIDE_DURATION;
+    public static final ModConfigSpec.ConfigValue<Integer> SORCERERS_PRIDE_DURATION;
 
     /**
      * Percentage of the damage taken that the Revenge Charm: Reflect deals to the attacker.
      * @see de.joh.dmnr.common.item.ForceRevengeCharmItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_DAMAGE;
+    public static final ModConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_DAMAGE;
 
     /**
      * Percentage of the damage taken that the Revenge Charm: Reflect (Major) deals to the attacker.
      * @see de.joh.dmnr.common.item.ForceRevengeCharmItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_MAJOR_DAMAGE;
+    public static final ModConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_MAJOR_DAMAGE;
 
     /**
      * Percentage by which the damage of both Revenge Charms: Reflect increases while they have Dragon Magic.
      * @see de.joh.dmnr.common.item.ForceRevengeCharmItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_DM_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> REVENGE_CHARM_REFLECT_DM_BONUS;
 
     /**
      * Does a hit with the Staff of the Weather Fairy summon a lightning bolt?
      * @see de.joh.dmnr.common.item.WeatherFairyStaffItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> WEATHER_FAIRY_STAFF_LIGHTNING;
+    public static final ModConfigSpec.ConfigValue<Boolean> WEATHER_FAIRY_STAFF_LIGHTNING;
 
     /**
      * Seconds the Key of Homestead is on cooldown after a teleport.
      * @see de.joh.dmnr.common.item.KeyOfHomestead
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> KEY_OF_HOMESTEAD_COOLDOWN;
+    public static final ModConfigSpec.ConfigValue<Integer> KEY_OF_HOMESTEAD_COOLDOWN;
 
     /**
      * Can the Key of Homestead teleport into another dimension?
      * @see de.joh.dmnr.common.item.KeyOfHomestead
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> KEY_OF_HOMESTEAD_CROSS_DIMENSION;
+    public static final ModConfigSpec.ConfigValue<Boolean> KEY_OF_HOMESTEAD_CROSS_DIMENSION;
 
     /**
      * Rotation speed of the Arcane Engine in RPM (Create integration).
      * @see de.joh.dmnr.compat.create.block.EngineBlock
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> ARCANE_ENGINE_SPEED;
+    public static final ModConfigSpec.ConfigValue<Integer> ARCANE_ENGINE_SPEED;
 
     /**
      * Stress capacity of the Arcane Engine in SU (Create integration). Independent of the speed.
      * @see de.joh.dmnr.compat.create.block.EngineBlock
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> ARCANE_ENGINE_STRESS;
+    public static final ModConfigSpec.ConfigValue<Integer> ARCANE_ENGINE_STRESS;
 
     /**
      * Rotation speed of the Brimstone Engine in RPM (Create integration).
      * @see de.joh.dmnr.compat.create.block.EngineBlock
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BRIMSTONE_ENGINE_SPEED;
+    public static final ModConfigSpec.ConfigValue<Integer> BRIMSTONE_ENGINE_SPEED;
 
     /**
      * Stress capacity of the Brimstone Engine in SU (Create integration). Independent of the speed.
      * @see de.joh.dmnr.compat.create.block.EngineBlock
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BRIMSTONE_ENGINE_STRESS;
+    public static final ModConfigSpec.ConfigValue<Integer> BRIMSTONE_ENGINE_STRESS;
 
     /**
      * If false, Accelerate Time can't be inscribed, isn't part of the silver spell loot and inscribed spells fail.
      * @see AccelerateTimeComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ACCELERATE_TIME_ENABLED;
+    public static final ModConfigSpec.ConfigValue<Boolean> ACCELERATE_TIME_ENABLED;
 
     /**
      * Factor by which every Magnitude level of Accelerate Time multiplies the speed of the block's time.
      * @see AccelerateTimeComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Double> ACCELERATE_TIME_FACTOR;
+    public static final ModConfigSpec.ConfigValue<Double> ACCELERATE_TIME_FACTOR;
 
     /**
      * Can Accelerate Time accelerate random ticks (crops, saplings, ...) when Precision is used?
      * @see AccelerateTimeComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ACCELERATE_TIME_RANDOM_TICKS;
+    public static final ModConfigSpec.ConfigValue<Boolean> ACCELERATE_TIME_RANDOM_TICKS;
 
     /**
      * Seconds of Chrono Exhaustion the caster suffers after casting Accelerate Time.
      * @see AccelerateTimeComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> ACCELERATE_TIME_EXHAUSTION;
+    public static final ModConfigSpec.ConfigValue<Integer> ACCELERATE_TIME_EXHAUSTION;
 
     /**
      * Minimum M&A tier from which bending time grants rote progress for Accelerate Time.
      * @see ChronomancyProgress
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> CHRONOMANCY_REQUIRED_TIER;
+    public static final ModConfigSpec.ConfigValue<Integer> CHRONOMANCY_REQUIRED_TIER;
 
     /**
      * Rote progress for Accelerate Time granted by a source with the weight 1.0.
      * @see ChronomancyProgress
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> CHRONOMANCY_PROGRESS;
+    public static final ModConfigSpec.ConfigValue<Integer> CHRONOMANCY_PROGRESS;
 
     /**
      * Seconds that have to pass before bending time grants rote progress for Accelerate Time again.
      * @see ChronomancyProgress
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> CHRONOMANCY_COOLDOWN;
+    public static final ModConfigSpec.ConfigValue<Integer> CHRONOMANCY_COOLDOWN;
 
     /**
      * Additional or changed sources of rote progress for Accelerate Time ("id=weight").
      * @see ChronomancyProgress
      */
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> CHRONOMANCY_SOURCES;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> CHRONOMANCY_SOURCES;
 
     /**
      * Radius of the area a Transposer without a Mystic Focus swaps, -1 if it needs a focus.
      * @see de.joh.dmnr.common.block.entity.TransposerBlockEntity
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_NO_FOCUS;
+    public static final ModConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_NO_FOCUS;
 
     /**
      * Radius of the area a Transposer with a Minor Mystic Focus swaps.
      * @see de.joh.dmnr.common.block.entity.TransposerBlockEntity
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_MINOR;
+    public static final ModConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_MINOR;
 
     /**
      * Radius of the area a Transposer with a Lesser Mystic Focus swaps.
      * @see de.joh.dmnr.common.block.entity.TransposerBlockEntity
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_LESSER;
+    public static final ModConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_LESSER;
 
     /**
      * Radius of the area a Transposer with a Greater Mystic Focus swaps.
      * @see de.joh.dmnr.common.block.entity.TransposerBlockEntity
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_GREATER;
+    public static final ModConfigSpec.ConfigValue<Integer> TRANSPOSER_RADIUS_GREATER;
 
     /**
      * Ticks that have to pass after a transposition before the two Transposers involved can swap again.
      * @see de.joh.dmnr.common.block.entity.TransposerBlockEntity
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> TRANSPOSER_PAUSE;
+    public static final ModConfigSpec.ConfigValue<Integer> TRANSPOSER_PAUSE;
 
     /**
      * Does the Transposer also swap the entities in its area?
      * @see TranspositionHelper
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> TRANSPOSER_MOVE_ENTITIES;
+    public static final ModConfigSpec.ConfigValue<Boolean> TRANSPOSER_MOVE_ENTITIES;
 
     /**
      * Does a Transposer only swap with Transposers placed by the same player?
      * @see de.joh.dmnr.common.block.entity.TransposerBlockEntity
      */
-    public static final ForgeConfigSpec.ConfigValue<Boolean> TRANSPOSER_REQUIRE_SAME_OWNER;
+    public static final ModConfigSpec.ConfigValue<Boolean> TRANSPOSER_REQUIRE_SAME_OWNER;
 
     static {
         BUILDER.push("General Configs");

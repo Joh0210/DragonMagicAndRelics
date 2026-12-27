@@ -61,7 +61,7 @@ public class AccelerateTimeComponent extends SpellEffect {
             return ComponentApplicationResult.FAIL;
         }
 
-        if (caster.hasEffect(EffectInit.CHRONO_EXHAUSTION.get())) {
+        if (caster.hasEffect(EffectInit.CHRONO_EXHAUSTION)) {
             if (caster instanceof Player player) {
                 player.displayClientMessage(Component.translatable("dmnr.feedback.chrono_exhaustion"), true);
             }
@@ -80,7 +80,7 @@ public class AccelerateTimeComponent extends SpellEffect {
 
         int exhaustion = CommonConfig.ACCELERATE_TIME_EXHAUSTION.get();
         if (exhaustion > 0) {
-            caster.addEffect(new MobEffectInstance(EffectInit.CHRONO_EXHAUSTION.get(), exhaustion * 20));
+            caster.addEffect(new MobEffectInstance(EffectInit.CHRONO_EXHAUSTION, exhaustion * 20));
         }
         return ComponentApplicationResult.SUCCESS;
     }
@@ -111,7 +111,7 @@ public class AccelerateTimeComponent extends SpellEffect {
 
     @Override
     public SoundEvent SoundEffect() {
-        return SFX.Spell.Buff.ARCANE;
+        return SFX.Spell.Buff.ARCANE.get();
     }
 
     @Override

@@ -18,7 +18,7 @@ import de.joh.dmnr.common.util.RLoc;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,12 +59,12 @@ public class ChronomancyProgress {
         // spell parts: counted when applied to a target. Spell parts of mods that are not installed never match.
         register(RLoc.create("components/sunrise"), 1.0f);
         register(RLoc.create("components/moonrise"), 1.0f);
-        register(new ResourceLocation("mna", "components/chrono_anchor"), 1.0f);
-        register(new ResourceLocation("fnc", "components/postponement"), 1.0f);
+        register(ResourceLocation.fromNamespaceAndPath("mna", "components/chrono_anchor"), 1.0f);
+        register(ResourceLocation.fromNamespaceAndPath("fnc", "components/postponement"), 1.0f);
 
         // rituals: counted when completed
-        register(new ResourceLocation("mna", "rituals/aurora"), 0.5f);
-        register(new ResourceLocation("mna", "rituals/eventide"), 0.5f);
+        register(ResourceLocation.fromNamespaceAndPath("mna", "rituals/aurora"), 0.5f);
+        register(ResourceLocation.fromNamespaceAndPath("mna", "rituals/eventide"), 0.5f);
 
         // not a spell: the item reports itself
         registerManual(RLoc.create("weather_fairy_staff"), 1.0f);
@@ -113,10 +113,10 @@ public class ChronomancyProgress {
 
         float amount = getWeight(id) * CommonConfig.CHRONOMANCY_PROGRESS.get();
         SpellEffect part = SpellInit.ACCELERATE_TIME;
-        IPlayerProgression progression = player.getCapability(PlayerProgressionProvider.PROGRESSION).resolve().orElse(null);
-        IPlayerRoteSpells rote = player.getCapability(PlayerRoteSpellsProvider.ROTE).resolve().orElse(null);
-        PlayerDragonMagic dragonMagic = player.getCapability(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC).resolve().orElse(null);
-        if (amount <= 0 || progression == null || rote == null || dragonMagic == null
+        IPlayerProgression progression = player.getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
+        IPlayerRoteSpells rote = player.getExistingData(PlayerRoteSpellsProvider.ROTE).orElse(null);
+        PlayerDragonMagic dragonMagic = player.getData(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC);
+        if (amount <= 0 || progression == null || rote == null
                 || progression.getTier() < CommonConfig.CHRONOMANCY_REQUIRED_TIER.get() || rote.isRote(part)) {
             return false;
         }
@@ -171,7 +171,7 @@ public class ChronomancyProgress {
             for (String entry : config) {
                 try {
                     String[] parts = entry.split("=");
-                    weights.put(new ResourceLocation(parts[0].trim()), Float.parseFloat(parts[1].trim()));
+                    weights.put(ResourceLocation.parse(parts[0].trim()), Float.parseFloat(parts[1].trim()));
                 } catch (RuntimeException e) {
                     DragonMagicAndRelics.LOGGER.warn("Ignoring invalid Accelerate Time progress source: " + entry);
                 }

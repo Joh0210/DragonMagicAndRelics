@@ -5,8 +5,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.event.entity.living.EnderManAngerEvent;
-import net.minecraftforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.entity.living.EnderManAngerEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /**
@@ -23,7 +23,7 @@ public class EnderguardAmuletDragonMagic extends ExternalDragonMagic {
     private static final double CREEPER_RANGE = 5.0;
 
     public EnderguardAmuletDragonMagic() {
-        super(new ResourceLocation("mna", "enderguard_amulet"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "enderguard_amulet"));
     }
 
     /**

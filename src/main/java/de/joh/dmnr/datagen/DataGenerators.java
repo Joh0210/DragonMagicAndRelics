@@ -16,13 +16,13 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -34,7 +34,7 @@ import java.util.stream.Stream;
 /**
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID)
 public class DataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
@@ -56,12 +56,12 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ModDamageTypeTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModEntityTypeTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
-                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK))));
-        generator.addProvider(event.includeServer(), new ModRecipeProvider(output, existingFileHelper));
+                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookupProvider, existingFileHelper));
     }
 
     /**
-     * Ends the JVM as soon as the data generation, which runs on the current (main) thread, is done. M&A 4.0 never shuts
+     * Ends the JVM as soon as the data generation, which runs on the current (main) thread, is done. M&A never shuts
      * down the thread pool it loads its auras with, and that idle thread would keep the finished run alive forever.
      * A failed data generation still ends with a non-zero exit code. Can be removed once M&A shuts down its pool.
      */
@@ -94,23 +94,29 @@ public class DataGenerators {
         return List.of(BlockInit.BLOCKS, AE2Init.BLOCKS, CreateInit.BLOCKS);
     }
 
-    static Stream<RegistryObject<Item>> itemEntries() {
-        return itemRegisters().stream().flatMap(register -> register.getEntries().stream());
+    static Stream<DeferredHolder<Item, Item>> itemEntries() {
+        return itemRegisters().stream().flatMap(DataGenerators::entries);
     }
 
-    static Stream<RegistryObject<Block>> blockEntries() {
-        return blockRegisters().stream().flatMap(register -> register.getEntries().stream());
+    static Stream<DeferredHolder<Block, Block>> blockEntries() {
+        return blockRegisters().stream().flatMap(DataGenerators::entries);
+    }
+
+    // The holder is only read, so the exact type of the entry does not matter
+    @SuppressWarnings("unchecked")
+    private static <T> Stream<DeferredHolder<T, T>> entries(DeferredRegister<T> register) {
+        return register.getEntries().stream().map(entry -> (DeferredHolder<T, T>) entry);
     }
 
     /**
      * They only exist with their optional mod, so the generated data must reference them optionally.
      */
-    static List<RegistryObject<? extends Block>> placeableIntegrationBlocks() {
+    static List<DeferredHolder<Block, ? extends Block>> placeableIntegrationBlocks() {
         return List.of(AE2Init.ALTAR_INTERFACE, CreateInit.ARCANE_ENGINE, CreateInit.BRIMSTONE_ENGINE);
     }
 
     /**
-     * Forge fires the GatherDataEvent for every loaded mod, also when another mod's data is generated (e.g. an addon
+     * NeoForge fires the GatherDataEvent for every loaded mod, also when another mod's data is generated (e.g. an addon
      * with DM&R in its development runs), and the event does not tell whose data is generated. Only the providers of
      * the generated mods run, so the checks are a provider instead of being part of the event handler.
      */
@@ -123,9 +129,9 @@ public class DataGenerators {
                 }
             }
             DataGenValidation.validateRegisters(DragonMagicAndRelics.MOD_ID, "DataGenerators.itemRegisters()",
-                    ForgeRegistries.ITEMS.getKeys(), itemEntries());
+                    BuiltInRegistries.ITEM.keySet(), itemEntries());
             DataGenValidation.validateRegisters(DragonMagicAndRelics.MOD_ID, "DataGenerators.blockRegisters()",
-                    ForgeRegistries.BLOCKS.getKeys(), blockEntries());
+                    BuiltInRegistries.BLOCK.keySet(), blockEntries());
             return CompletableFuture.completedFuture(null);
         }
 

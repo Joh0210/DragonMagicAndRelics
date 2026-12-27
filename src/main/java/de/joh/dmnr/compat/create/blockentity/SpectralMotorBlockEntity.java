@@ -8,6 +8,7 @@ import de.joh.dmnr.compat.create.block.SpectralMotorBlock;
 import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
@@ -158,20 +159,20 @@ public class SpectralMotorBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag compound, boolean clientPacket) {
+    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.putInt("GeneratedSpeed", generatedSpeed);
         compound.putInt("StressUnits", stressUnits);
         compound.putBoolean("Reversed", reversed);
         compound.putInt("RemainingTicks", remainingTicks);
-        super.write(compound, clientPacket);
+        super.write(compound, registries, clientPacket);
     }
 
     @Override
-    protected void read(CompoundTag compound, boolean clientPacket) {
+    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         generatedSpeed = Math.max(1, compound.getInt("GeneratedSpeed"));
         stressUnits = compound.getInt("StressUnits");
         reversed = compound.getBoolean("Reversed");
         remainingTicks = compound.getInt("RemainingTicks");
-        super.read(compound, clientPacket);
+        super.read(compound, registries, clientPacket);
     }
 }

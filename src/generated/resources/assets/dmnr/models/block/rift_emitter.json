@@ -12,7 +12,7 @@
     "deco",
     "bottle"
   ],
-  "loader": "forge:composite",
+  "loader": "neoforge:composite",
   "textures": {
     "particle": "mna:block/artifice/wizard_lab/inscription_table"
   }

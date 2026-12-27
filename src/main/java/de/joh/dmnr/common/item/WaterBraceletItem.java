@@ -1,7 +1,7 @@
 package de.joh.dmnr.common.item;
 
 import com.mna.api.items.TieredItem;
-import de.joh.dmnr.DragonMagicAndRelics;
+import de.joh.dmnr.common.util.RLoc;
 import de.joh.dmnr.networking.ModMessages;
 import de.joh.dmnr.networking.packet.ToggleWaterBraceletS2CPacket;
 import net.minecraft.ChatFormatting;
@@ -14,9 +14,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -34,22 +34,22 @@ public class WaterBraceletItem extends TieredItem implements ICurioItem {
 
     public WaterBraceletItem(int level) {
         super(new Item.Properties().stacksTo(1));
-        swimmingMod = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "_water_bracelet", 1.5F * level, AttributeModifier.Operation.ADDITION);
+        swimmingMod = new AttributeModifier(RLoc.create("water_bracelet_" + level), 1.5F * level, AttributeModifier.Operation.ADD_VALUE);
     }
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level worldIn, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(Component.translatable("tooltip.dmnr.bracelet_of_water").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     @Override
     public void onEquip(SlotContext slotContext, ItemStack prevStack, ItemStack stack) {
         ICurioItem.super.onEquip(slotContext, prevStack, stack);
-        AttributeInstance swimmingAttribute = slotContext.entity().getAttribute(ForgeMod.SWIM_SPEED.get());
-        if(swimmingAttribute != null && !swimmingAttribute.hasModifier(swimmingMod)) {
+        AttributeInstance swimmingAttribute = slotContext.entity().getAttribute(NeoForgeMod.SWIM_SPEED);
+        if(swimmingAttribute != null && !swimmingAttribute.hasModifier(swimmingMod.id())) {
             swimmingAttribute.addTransientModifier(swimmingMod);
         }
         if(slotContext.entity() instanceof ServerPlayer) {
@@ -60,9 +60,9 @@ public class WaterBraceletItem extends TieredItem implements ICurioItem {
     @Override
     public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
         ICurioItem.super.onUnequip(slotContext, newStack, stack);
-        AttributeInstance swimmingAttribute = slotContext.entity().getAttribute(ForgeMod.SWIM_SPEED.get());
+        AttributeInstance swimmingAttribute = slotContext.entity().getAttribute(NeoForgeMod.SWIM_SPEED);
         if(swimmingAttribute != null) {
-            swimmingAttribute.removeModifier(swimmingMod);
+            swimmingAttribute.removeModifier(swimmingMod.id());
         }
         if(slotContext.entity() instanceof ServerPlayer) {
             ModMessages.sendToPlayer(new ToggleWaterBraceletS2CPacket(false), (ServerPlayer) slotContext.entity());

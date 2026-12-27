@@ -3,6 +3,7 @@ package de.joh.dmnr.common.item;
 import com.mna.api.items.TieredItem;
 import com.mna.api.sound.SFX;
 import de.joh.dmnr.DragonMagicAndRelics;
+import de.joh.dmnr.common.util.RLoc;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.DamageTypeTags;
@@ -16,14 +17,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
@@ -49,16 +47,13 @@ public class OcelotCurioItem extends TieredItem implements ICurioItem {
     public OcelotCurioItem(int level) {
         super(new Properties().stacksTo(1).rarity(level >= 3 ? Rarity.RARE : Rarity.COMMON));
 
-//        this.baseSpeed = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotBaseSpeed", 0.017f * level, AttributeModifier.Operation.ADDITION);
-//        this.upgradeSpeed1 = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotUpgradeSpeed1", 0.02f * level, AttributeModifier.Operation.ADDITION);
-//        this.upgradeSpeed2 = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotUpgradeSpeed2", 0.067f * level, AttributeModifier.Operation.ADDITION);
-        this.baseSpeed = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotBaseSpeed", 0.0218f * level, AttributeModifier.Operation.ADDITION);
-        this.upgradeSpeed1 = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotUpgradeSpeed1", 0.026f * level, AttributeModifier.Operation.ADDITION);
-        this.upgradeSpeed2 = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotUpgradeSpeed2", 0.08f * level, AttributeModifier.Operation.ADDITION);
+        this.baseSpeed = new AttributeModifier(RLoc.create("ocelot_base_speed_" + level), 0.0218f * level, AttributeModifier.Operation.ADD_VALUE);
+        this.upgradeSpeed1 = new AttributeModifier(RLoc.create("ocelot_upgrade_speed_1_" + level), 0.026f * level, AttributeModifier.Operation.ADD_VALUE);
+        this.upgradeSpeed2 = new AttributeModifier(RLoc.create("ocelot_upgrade_speed_2_" + level), 0.08f * level, AttributeModifier.Operation.ADD_VALUE);
 
-        this.baseStep = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotBaseStep", 0.5f * level, AttributeModifier.Operation.ADDITION);
-        this.upgradeStep1 = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotUpgradeStep1", 0.5f * level, AttributeModifier.Operation.ADDITION);
-        this.upgradeStep2 = new AttributeModifier(DragonMagicAndRelics.MOD_ID + "OcelotUpgradeStep2", 1f * level, AttributeModifier.Operation.ADDITION);
+        this.baseStep = new AttributeModifier(RLoc.create("ocelot_base_step_" + level), 0.5f * level, AttributeModifier.Operation.ADD_VALUE);
+        this.upgradeStep1 = new AttributeModifier(RLoc.create("ocelot_upgrade_step_1_" + level), 0.5f * level, AttributeModifier.Operation.ADD_VALUE);
+        this.upgradeStep2 = new AttributeModifier(RLoc.create("ocelot_upgrade_step_2_" + level), 1f * level, AttributeModifier.Operation.ADD_VALUE);
         this.level = level;
 
     }
@@ -93,28 +88,7 @@ public class OcelotCurioItem extends TieredItem implements ICurioItem {
         }
     }
 
-    public static boolean eventHandleKineticProtection(LivingAttackEvent event) {
-        DamageSource source = event.getSource();
-        if(event.getEntity() instanceof Player player &&(source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypes.FLY_INTO_WALL))){
-            CuriosApi.getCuriosInventory(player).ifPresent(curiosProvider -> curiosProvider.getCurios().forEach((identifier, stackHandler) -> {
-                for (int k = 0; k < stackHandler.getSlots(); k++) {
-                    ItemStack stack = stackHandler.getStacks().getStackInSlot(k);
-                    if (!stack.isEmpty() && stack.getItem() instanceof OcelotCurioItem ocelotCurioItem) {
-                        float amount = event.getAmount() - ocelotCurioItem.level * 5;
-                        amount /= 1 + ocelotCurioItem.level;
-
-                        if (amount < 1) {
-                            event.setCanceled(true);
-                        }
-                    }
-                }
-            }));
-        }
-
-        return event.isCanceled();
-    }
-
-    public static boolean eventHandleKineticProtection(LivingHurtEvent event) {
+    public static boolean eventHandleKineticProtection(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if(event.getEntity() instanceof Player player &&(source.is(DamageTypeTags.IS_FALL) || source.is(DamageTypes.FLY_INTO_WALL))){
             CuriosApi.getCuriosInventory(player).ifPresent(curiosProvider -> curiosProvider.getCurios().forEach((identifier, stackHandler) -> {
@@ -138,24 +112,24 @@ public class OcelotCurioItem extends TieredItem implements ICurioItem {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.dmnr.ocelot_ring.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 
     @Override
     public void onEquip(SlotContext slotContext, ItemStack prevStack, ItemStack stack) {
         ICurioItem.super.onEquip(slotContext, prevStack, stack);
         AttributeInstance speedAtt = slotContext.entity().getAttribute(Attributes.MOVEMENT_SPEED);
-        AttributeInstance stepAtt = slotContext.entity().getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
+        AttributeInstance stepAtt = slotContext.entity().getAttribute(Attributes.STEP_HEIGHT);
         if(speedAtt != null) {
-            if (!speedAtt.hasModifier(baseSpeed)){
+            if (!speedAtt.hasModifier(baseSpeed.id())){
                 speedAtt.addTransientModifier(baseSpeed);
             }
         }
         if(stepAtt != null) {
-            if (!stepAtt.hasModifier(baseStep)){
+            if (!stepAtt.hasModifier(baseStep.id())){
                 stepAtt.addTransientModifier(baseStep);
             }
         }
@@ -165,16 +139,16 @@ public class OcelotCurioItem extends TieredItem implements ICurioItem {
     public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
         ICurioItem.super.onUnequip(slotContext, newStack, stack);
         AttributeInstance speedAtt = slotContext.entity().getAttribute(Attributes.MOVEMENT_SPEED);
-        AttributeInstance stepAtt = slotContext.entity().getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
+        AttributeInstance stepAtt = slotContext.entity().getAttribute(Attributes.STEP_HEIGHT);
         if(speedAtt != null) {
-            speedAtt.removeModifier(baseSpeed);
-            speedAtt.removeModifier(upgradeSpeed1);
-            speedAtt.removeModifier(upgradeSpeed2);
+            speedAtt.removeModifier(baseSpeed.id());
+            speedAtt.removeModifier(upgradeSpeed1.id());
+            speedAtt.removeModifier(upgradeSpeed2.id());
         }
         if(stepAtt != null) {
-            stepAtt.removeModifier(baseStep);
-            stepAtt.removeModifier(upgradeStep1);
-            stepAtt.removeModifier(upgradeStep2);
+            stepAtt.removeModifier(baseStep.id());
+            stepAtt.removeModifier(upgradeStep1.id());
+            stepAtt.removeModifier(upgradeStep2.id());
         }
         slotContext.entity().getPersistentData().remove(SPRINT_TIME_ID);
     }
@@ -183,29 +157,29 @@ public class OcelotCurioItem extends TieredItem implements ICurioItem {
     public void curioTick(SlotContext slotContext, ItemStack stack) {
         LivingEntity entity = slotContext.entity();
         AttributeInstance speedAtt = entity.getAttribute(Attributes.MOVEMENT_SPEED);
-        AttributeInstance stepAtt = slotContext.entity().getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
+        AttributeInstance stepAtt = slotContext.entity().getAttribute(Attributes.STEP_HEIGHT);
 
         if(speedAtt != null && stepAtt != null) {
             int sprint_time = entity.getPersistentData().getInt(SPRINT_TIME_ID);
             if (entity.isSprinting()) {
-                if (!speedAtt.hasModifier(upgradeSpeed1)){
+                if (!speedAtt.hasModifier(upgradeSpeed1.id())){
                         speedAtt.addTransientModifier(upgradeSpeed1);
                         stepAtt.addTransientModifier(upgradeStep1);
                 }
 
-                if (!speedAtt.hasModifier(upgradeSpeed2) && sprint_time > 100){
+                if (!speedAtt.hasModifier(upgradeSpeed2.id()) && sprint_time > 100){
                     speedAtt.addTransientModifier(upgradeSpeed2);
                     stepAtt.addTransientModifier(upgradeStep2);
-                    entity.playSound(SFX.Event.Artifact.DEMON_ARMOR_SPRINT_START, 1.0F, 1.0F);
+                    entity.playSound(SFX.Event.Artifact.DEMON_ARMOR_SPRINT_START.get(), 1.0F, 1.0F);
                 }
 
                 ++sprint_time;
                 entity.getPersistentData().putInt(SPRINT_TIME_ID, sprint_time);
             } else {
-                speedAtt.removeModifier(upgradeSpeed1);
-                speedAtt.removeModifier(upgradeSpeed2);
-                stepAtt.removeModifier(upgradeStep1);
-                stepAtt.removeModifier(upgradeStep2);
+                speedAtt.removeModifier(upgradeSpeed1.id());
+                speedAtt.removeModifier(upgradeSpeed2.id());
+                stepAtt.removeModifier(upgradeStep1.id());
+                stepAtt.removeModifier(upgradeStep2.id());
                 entity.getPersistentData().remove(SPRINT_TIME_ID);
             }
 

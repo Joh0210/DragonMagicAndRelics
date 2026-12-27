@@ -7,6 +7,7 @@ import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import de.joh.dmnr.compat.create.CreateInit;
 import de.joh.dmnr.compat.create.block.EngineBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -141,19 +142,19 @@ public class EngineBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     @Override
-    protected void write(CompoundTag compound, boolean clientPacket) {
+    protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         compound.putInt("GeneratedSpeed", generatedSpeed);
         compound.putInt("StressUnits", stressUnits);
-        super.write(compound, clientPacket);
+        super.write(compound, registries, clientPacket);
     }
 
     @Override
-    protected void read(CompoundTag compound, boolean clientPacket) {
+    protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         // Without saved values, the ones of the block remain.
         if (compound.contains("GeneratedSpeed")) {
             generatedSpeed = Math.max(1, compound.getInt("GeneratedSpeed"));
             stressUnits = Math.max(0, compound.getInt("StressUnits"));
         }
-        super.read(compound, clientPacket);
+        super.read(compound, registries, clientPacket);
     }
 }

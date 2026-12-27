@@ -3,13 +3,14 @@ package de.joh.dmnr.common.dragonmagic;
 import com.mna.effects.EffectInit;
 import com.mna.items.ItemInit;
 import de.joh.dmnr.common.util.CommonConfig;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /**
@@ -24,17 +25,17 @@ public class ArcaneCrownDragonMagic extends ExternalDragonMagic {
     private static final int RENEW_BELOW = 40;
 
     public ArcaneCrownDragonMagic() {
-        super(new ResourceLocation("mna", "arcane_crown"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "arcane_crown"));
     }
 
-    public static void eventHandleManaBoost(TickEvent.PlayerTickEvent event) {
-        Player player = event.player;
-        if (event.phase != TickEvent.Phase.END || player.level().isClientSide() || player.tickCount % 10 != 0) {
+    public static void eventHandleManaBoost(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide() || player.tickCount % 10 != 0) {
             return;
         }
 
         int amplifier = CommonConfig.ARCANE_CROWN_DM_MANA_BOOST_LEVEL.get() - 1;
-        MobEffect manaBoost = EffectInit.MANA_BOOST.get();
+        Holder<MobEffect> manaBoost = EffectInit.MANA_BOOST;
         MobEffectInstance current = player.getEffect(manaBoost);
         if ((current == null || current.getAmplifier() < amplifier || (current.getAmplifier() == amplifier && current.getDuration() < RENEW_BELOW))
                 && isWorn(player)

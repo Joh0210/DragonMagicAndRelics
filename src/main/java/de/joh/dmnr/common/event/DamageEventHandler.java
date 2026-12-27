@@ -1,5 +1,6 @@
 package de.joh.dmnr.common.event;
 
+import com.mna.api.entities.DamageHelper;
 import de.joh.dmnr.common.dragonmagic.BattlemageAmuletDragonMagic;
 import de.joh.dmnr.common.dragonmagic.EldritchOrbDragonMagic;
 import de.joh.dmnr.common.dragonmagic.FortifyingAmuletDragonMagic;
@@ -9,43 +10,41 @@ import de.joh.dmnr.common.dragonmagic.WitherguardAmuletDragonMagic;
 import de.joh.dmnr.common.effects.harmful.HellfireMobEffect;
 import de.joh.dmnr.common.item.*;
 import de.joh.dmnr.DragonMagicAndRelics;
-import net.minecraftforge.event.entity.living.*;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 /**
  * These event handlers take care of processing damage events.
- * Functions marked with @SubscribeEvent are called by the forge event bus handler.
+ * Functions marked with @SubscribeEvent are called by the NeoForge event bus.
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID)
 public class DamageEventHandler {
     /**
-     * Runs before the other handlers (including those of Mana and Artifice) change the damage.
+     * Runs before the other handlers (including those of Mana and Artifice) change the damage. Damage that Minecraft
+     * ignores, because the entity was just hurt, is skipped.
      * <br> - Eldritch Orb (Dragon Magic)
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void onLivingHurtUnchanged(LivingHurtEvent event) {
-        EldritchOrbDragonMagic.eventHandleBoltDamage(event);
+    public static void onLivingHurtUnchanged(LivingIncomingDamageEvent event) {
+        if (!DamageHelper.isOnHurtCooldown(event)) {
+            EldritchOrbDragonMagic.eventHandleBoltDamage(event);
+        }
     }
 
     /**
-     * Processing of the damage boost and damage resistance upgrades.
-     * Casts a spell on the player or the source when the wearer of the Dragon Mage Armor takes damage.
-     * <br> - Amulet of the Battlemage (Dragon Magic)
-     * <br> - Witherguard Amulet (Dragon Magic)
+     * First processes everything that can prevent the damage, then everything that reacts to it or adjusts it. The latter
+     * is skipped for damage that Minecraft ignores, because the entity was just hurt.
      */
     @SubscribeEvent
-    public static void onLivingHurt(LivingHurtEvent event) {
-        RingOfPowerItem.eventHandleAttack(event);
-        RingOfRulingItem.eventHandleDefense(event);
-        RevengeCharmItem.handleRevengeCharm(event);
-        FactionAmuletItem.eventHandleDeclarationOfWar(event);
-        BattlemageAmuletDragonMagic.eventHandleMeleeDamage(event);
-        WitherguardAmuletDragonMagic.eventHandleWitherAttacker(event);
+    public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+        handleProtection(event);
 
-        OcelotCurioItem.eventHandleKineticProtection(event);
+        if (!event.isCanceled() && !DamageHelper.isOnHurtCooldown(event)) {
+            handleDamage(event);
+        }
     }
 
     @SubscribeEvent
@@ -57,8 +56,7 @@ public class DamageEventHandler {
      * Processing of the projectile reflection, fire resistance, explosion resistance and kinetic resistance upgrades resistance through jumpboost.
      * @see AngelRingItem
      */
-    @SubscribeEvent
-    public static void onLivingAttack(LivingAttackEvent event) {
+    private static void handleProtection(LivingIncomingDamageEvent event) {
         HellfireMobEffect.handleHellfire(event);
         if (VoidfeatherCharmItem.eventHandleVoidProtection(event)) {
             return;
@@ -84,32 +82,37 @@ public class DamageEventHandler {
     }
 
     /**
+     * Casts a spell on the player or the source when the wearer of a Ring of Power or Ring of Ruling takes damage.
+     * <br> - Amulet of the Battlemage (Dragon Magic)
+     * <br> - Witherguard Amulet (Dragon Magic)
+     */
+    private static void handleDamage(LivingIncomingDamageEvent event) {
+        RingOfPowerItem.eventHandleAttack(event);
+        RingOfRulingItem.eventHandleDefense(event);
+        RevengeCharmItem.handleRevengeCharm(event);
+        FactionAmuletItem.eventHandleDeclarationOfWar(event);
+        BattlemageAmuletDragonMagic.eventHandleMeleeDamage(event);
+        WitherguardAmuletDragonMagic.eventHandleWitherAttacker(event);
+    }
+
+    /**
      * Runs before Mana and Artifice, which consumes the charge of its items in the same event.
      * <br> - Warding Amulet (Dragon Magic)
      * <br> - Ring of Brittle Bone (Dragon Magic)
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void onLivingDamage(LivingDamageEvent event) {
+    public static void onLivingDamage(LivingDamageEvent.Pre event) {
         WardingAmuletDragonMagic.eventHandleMagicProtection(event);
         RingOfBrittleBoneDragonMagic.eventHandleSoulsBefore(event);
     }
 
     /**
-     * Runs after Mana and Artifice, also when the event was canceled, to adjust what its items did.
+     * Runs after Mana and Artifice, to adjust what its items did.
      * <br> - Ring of Brittle Bone (Dragon Magic)
      */
-    @SubscribeEvent(priority = EventPriority.LOW, receiveCanceled = true)
-    public static void onLivingDamageAfterMna(LivingDamageEvent event) {
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onLivingDamageAfterMna(LivingDamageEvent.Pre event) {
         RingOfBrittleBoneDragonMagic.eventHandleSoulsAfter(event);
-    }
-
-    /**
-     * Runs before Mana and Artifice, which consumes the charge of its items in the same event.
-     * <br> - Ring of Brittle Bone (Dragon Magic)
-     */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void onLivingDeathBeforeMna(LivingDeathEvent event){
-        RingOfBrittleBoneDragonMagic.eventHandleSoulsBefore(event);
     }
 
     @SubscribeEvent

@@ -5,10 +5,9 @@ import de.joh.dmnr.common.init.CreativeModeTabInit;
 import de.joh.dmnr.common.util.RLoc;
 import de.joh.dmnr.compat.CompatModule;
 import de.joh.dmnr.compat.ae2.client.AE2ClientCompat;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.DistExecutor;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -25,7 +24,9 @@ public class AE2Compat implements CompatModule {
         modBus.addListener(AE2Compat::onBuildCreativeModeTabContents);
         forgeBus.addListener(AE2Compat::onRegisterGuidebooks);
 
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> AE2ClientCompat.init(modBus));
+        if (FMLEnvironment.dist.isClient()) {
+            AE2ClientCompat.init(modBus);
+        }
     }
 
     /**
@@ -38,7 +39,7 @@ public class AE2Compat implements CompatModule {
 
     private static void onBuildCreativeModeTabContents(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(CreativeModeTabInit.DMNR_TAB.getKey())) {
-            event.accept(AE2Init.ALTAR_INTERFACE_ITEM);
+            event.accept(AE2Init.ALTAR_INTERFACE_ITEM.get());
         }
     }
 }

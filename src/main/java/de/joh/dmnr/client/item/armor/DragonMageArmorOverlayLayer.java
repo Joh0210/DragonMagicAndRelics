@@ -42,10 +42,7 @@ public class DragonMageArmorOverlayLayer extends GeoRenderLayer<DragonMageArmorI
                 partialTick,
                 packedLight,
                 packedOverlay,
-                FastColor.ARGB32.red(color) / 255.0f,
-                FastColor.ARGB32.green(color) / 255.0f,
-                FastColor.ARGB32.blue(color) / 255.0f,
-                1.0f  // Alpha
+                FastColor.ARGB32.opaque(color)
         );
     }
 }

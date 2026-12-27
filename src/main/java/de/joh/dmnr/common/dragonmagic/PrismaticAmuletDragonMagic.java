@@ -35,7 +35,7 @@ public class PrismaticAmuletDragonMagic extends ExternalDragonMagic {
     private static Method spawnProjectile;
 
     public PrismaticAmuletDragonMagic() {
-        super(new ResourceLocation("mna", "projectile_amulet"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "projectile_amulet"));
     }
 
     /**
@@ -49,7 +49,7 @@ public class PrismaticAmuletDragonMagic extends ExternalDragonMagic {
         int pairs = CommonConfig.PRISMATIC_AMULET_DM_EXTRA_PAIRS.get();
         if (pairs <= 0
                 || shape == null
-                || shape.getPart() != Shapes.PROJECTILE
+                || shape.getPart() != Shapes.PROJECTILE.get()
                 || player == null
                 || player.level().isClientSide()
                 // Same condition as Mana and Artifice, which consumes the charge right after this event

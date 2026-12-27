@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Dragon Magic of the Antidote Bracelet of Mana and Artifice, which removes Poison from its wearer for 1 charge.
@@ -17,16 +17,16 @@ import net.minecraftforge.event.TickEvent;
  */
 public class AntidoteBraceletDragonMagic extends ExternalDragonMagic {
     public AntidoteBraceletDragonMagic() {
-        super(new ResourceLocation("mna", "antidote_bracelet"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "antidote_bracelet"));
     }
 
     /**
      * Runs at the start of the player tick, before Curios ticks the bracelet (Mana and Artifice would remove the Poison
      * and consume charge) and before the Poison deals damage.
      */
-    public static void eventHandlePoisonConversion(TickEvent.PlayerTickEvent event) {
-        Player player = event.player;
-        if (event.phase != TickEvent.Phase.START || player.level().isClientSide()) {
+    public static void eventHandlePoisonConversion(PlayerTickEvent.Pre event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide()) {
             return;
         }
 

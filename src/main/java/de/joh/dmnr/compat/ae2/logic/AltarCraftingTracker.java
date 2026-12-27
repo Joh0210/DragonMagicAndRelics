@@ -10,6 +10,7 @@ import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEKey;
 import appeng.api.storage.StorageHelper;
 import com.google.common.collect.ImmutableSet;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -145,7 +146,7 @@ public class AltarCraftingTracker {
         }
     }
 
-    public void writeToNBT(@NotNull CompoundTag tag) {
+    public void writeToNBT(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         for (Map.Entry<AEKey, Job> entry : jobs.entrySet()) {
             ICraftingLink link = entry.getValue().link;
@@ -154,7 +155,7 @@ public class AltarCraftingTracker {
             }
 
             CompoundTag jobTag = new CompoundTag();
-            jobTag.put(TAG_KEY, entry.getKey().toTagGeneric());
+            jobTag.put(TAG_KEY, entry.getKey().toTagGeneric(registries));
             CompoundTag linkTag = new CompoundTag();
             link.writeToNBT(linkTag);
             jobTag.put(TAG_LINK, linkTag);
@@ -168,11 +169,11 @@ public class AltarCraftingTracker {
         }
     }
 
-    public void readFromNBT(@NotNull CompoundTag tag) {
+    public void readFromNBT(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registries) {
         jobs.clear();
         for (Tag element : tag.getList(TAG_JOBS, Tag.TAG_COMPOUND)) {
             CompoundTag jobTag = (CompoundTag) element;
-            AEKey key = AEKey.fromTagGeneric(jobTag.getCompound(TAG_KEY));
+            AEKey key = AEKey.fromTagGeneric(registries, jobTag.getCompound(TAG_KEY));
             ICraftingLink link = StorageHelper.loadCraftingLink(jobTag.getCompound(TAG_LINK), owner);
             if (key != null && link != null) {
                 Job job = new Job();

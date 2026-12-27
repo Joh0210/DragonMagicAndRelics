@@ -19,7 +19,6 @@ public abstract class GuiSpellRingBase<T extends AbstractContainerMenu> extends 
 
     @Override
     protected void renderBg(GuiGraphics pGuiGraphics, float partialTicks, int mouseX, int mouseY) {
-        this.renderBackground(pGuiGraphics);
         int i = this.leftPos + 24;
         int j = this.topPos;
         pGuiGraphics.blit(this.texture(), i, j, 0, 0, 128, 128);

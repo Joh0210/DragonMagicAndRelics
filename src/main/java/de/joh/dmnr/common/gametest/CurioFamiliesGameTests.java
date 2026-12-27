@@ -2,6 +2,7 @@ package de.joh.dmnr.common.gametest;
 
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.init.ItemInit;
+import de.joh.dmnr.common.util.RLoc;
 import de.joh.tnl.api.item.CurioFamilies;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -10,14 +11,14 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.level.GameType;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 
-import java.util.UUID;
 
 /**
  * GameTests of {@link CurioFamilies}. Run with {@code ./gradlew runGameTestServer}; the class is only loaded when
@@ -91,21 +92,21 @@ public class CurioFamiliesGameTests {
     }
 
     private static ICurioStacksHandler ringHandler(GameTestHelper helper) {
-        Player player = helper.makeMockPlayer();
-        ICurioStacksHandler handler = CuriosApi.getCuriosInventory(player).resolve()
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ICurioStacksHandler handler = CuriosApi.getCuriosInventory(player)
                 .flatMap(curios -> curios.getStacksHandler(RING))
                 .orElseThrow(() -> new GameTestAssertException("The mock player has no ring slots"));
 
         if (handler.getSlots() < RING_SLOTS) {
-            handler.addTransientModifier(new AttributeModifier(UUID.randomUUID(), "dmnr_gametest_ring_slots",
-                    RING_SLOTS - handler.getSlots(), AttributeModifier.Operation.ADDITION));
+            handler.addTransientModifier(new AttributeModifier(RLoc.create("gametest_ring_slots"),
+                    RING_SLOTS - handler.getSlots(), AttributeModifier.Operation.ADD_VALUE));
             handler.update();
         }
         helper.assertTrue(handler.getSlots() >= RING_SLOTS, "The mock player has only " + handler.getSlots() + " ring slots");
         return handler;
     }
 
-    private static void assertAccepts(GameTestHelper helper, IDynamicStackHandler slots, int slot, RegistryObject<Item> item, boolean expected) {
+    private static void assertAccepts(GameTestHelper helper, IDynamicStackHandler slots, int slot, DeferredHolder<Item, Item> item, boolean expected) {
         boolean accepts = slots.isItemValid(slot, new ItemStack(item.get()));
         helper.assertTrue(accepts == expected, "Ring slot " + slot + (accepts ? " accepts " : " does not accept ") + item.getId());
     }

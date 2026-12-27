@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraftforge.common.util.ForgeSoundType;
+import net.neoforged.neoforge.common.util.DeferredSoundType;
 
 /**
  * Temporary Create motor, conjured by the {@link de.joh.dmnr.compat.create.spell.SpectralMotorComponent}
@@ -16,8 +16,8 @@ import net.minecraftforge.common.util.ForgeSoundType;
  * @author Joh0210
  */
 public class SpectralMotorBlock extends AbstractMotorBlock<SpectralMotorBlockEntity> {
-    private static final SoundType SOUND_TYPE = new ForgeSoundType(1.0F, 1.0F,
-            () -> SFX.Event.Ritual.FAERIE_LEAVE,
+    private static final SoundType SOUND_TYPE = new DeferredSoundType(1.0F, 1.0F,
+            () -> SFX.Event.Ritual.FAERIE_LEAVE.get(),
             () -> SoundEvents.AMETHYST_BLOCK_STEP,
             () -> SoundEvents.AMETHYST_BLOCK_PLACE,
             () -> SoundEvents.AMETHYST_BLOCK_HIT,

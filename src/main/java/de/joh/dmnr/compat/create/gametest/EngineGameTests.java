@@ -16,9 +16,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.List;
 
@@ -120,14 +121,14 @@ public class EngineGameTests {
     }
 
     private static void assertRecipe(GameTestHelper helper, String path, Item expected) {
-        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(DragonMagicAndRelics.MOD_ID, path)).orElse(null);
+        RecipeHolder<?> recipe = helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(DragonMagicAndRelics.MOD_ID, path)).orElse(null);
         helper.assertTrue(recipe != null, "Recipe " + path + " is not loaded");
-        ItemStack result = recipe.getResultItem(helper.getLevel().registryAccess());
+        ItemStack result = recipe.value().getResultItem(helper.getLevel().registryAccess());
         helper.assertTrue(result.is(expected), "Recipe " + path + " crafts " + result + " instead of " + expected);
     }
 
     private static Block createBlock(String name) {
-        return ForgeRegistries.BLOCKS.getValue(new ResourceLocation("create", name));
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", name));
     }
 
     private static KineticBlockEntity kinetic(GameTestHelper helper, BlockPos pos) {

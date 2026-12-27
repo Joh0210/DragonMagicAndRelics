@@ -11,16 +11,16 @@ import de.joh.dmnr.common.dragonmagic.PrismaticAmuletDragonMagic;
 import de.joh.dmnr.common.dragonmagic.RingOfSilkDragonMagic;
 import de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect;
 import de.joh.dmnr.common.item.*;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 /**
  * Handels Events with a Magic Theme
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID)
 public class MagicEventHandler {
     @SubscribeEvent
     public static void onPotionAdded(MobEffectEvent.Added event) {

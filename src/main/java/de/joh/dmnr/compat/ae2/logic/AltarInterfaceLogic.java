@@ -34,6 +34,7 @@ import appeng.util.inv.InternalInventoryHost;
 import com.google.common.collect.ImmutableSet;
 import de.joh.dmnr.compat.ae2.AE2Init;
 import de.joh.dmnr.compat.ae2.blockentity.AltarInterfaceBlockEntity;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -121,20 +122,20 @@ public class AltarInterfaceLogic implements ICraftingRequester, IUpgradeableObje
 
     // region persistence
 
-    public void writeToNBT(@NotNull CompoundTag tag) {
-        storage.writeToNBT(tag, TAG_STORAGE);
-        rune.writeToNBT(tag, TAG_RUNE);
-        upgrades.writeToNBT(tag, TAG_UPGRADES);
-        configManager.writeToNBT(tag);
-        craftingTracker.writeToNBT(tag);
+    public void writeToNBT(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registries) {
+        storage.writeToNBT(tag, TAG_STORAGE, registries);
+        rune.writeToNBT(tag, TAG_RUNE, registries);
+        upgrades.writeToNBT(tag, TAG_UPGRADES, registries);
+        configManager.writeToNBT(tag, registries);
+        craftingTracker.writeToNBT(tag, registries);
     }
 
-    public void readFromNBT(@NotNull CompoundTag tag) {
-        storage.readFromNBT(tag, TAG_STORAGE);
-        rune.readFromNBT(tag, TAG_RUNE);
-        upgrades.readFromNBT(tag, TAG_UPGRADES);
-        configManager.readFromNBT(tag);
-        craftingTracker.readFromNBT(tag);
+    public void readFromNBT(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider registries) {
+        storage.readFromNBT(tag, TAG_STORAGE, registries);
+        rune.readFromNBT(tag, TAG_RUNE, registries);
+        upgrades.readFromNBT(tag, TAG_UPGRADES, registries);
+        configManager.readFromNBT(tag, registries);
+        craftingTracker.readFromNBT(tag, registries);
     }
 
     public void addDrops(@NotNull List<ItemStack> drops) {
@@ -157,12 +158,12 @@ public class AltarInterfaceLogic implements ICraftingRequester, IUpgradeableObje
     // region InternalInventoryHost
 
     @Override
-    public void saveChanges() {
+    public void saveChangedInventory(AppEngInternalInventory inv) {
         host.saveChanges();
     }
 
     @Override
-    public void onChangeInventory(InternalInventory inv, int slot) {
+    public void onChangeInventory(AppEngInternalInventory inv, int slot) {
         host.saveChanges();
     }
 
@@ -245,7 +246,7 @@ public class AltarInterfaceLogic implements ICraftingRequester, IUpgradeableObje
     private class Ticker implements IGridTickable {
         @Override
         public TickingRequest getTickingRequest(IGridNode node) {
-            return new TickingRequest(MIN_TICK_RATE, MAX_TICK_RATE, false, true);
+            return new TickingRequest(MIN_TICK_RATE, MAX_TICK_RATE, false);
         }
 
         @Override
@@ -405,7 +406,7 @@ public class AltarInterfaceLogic implements ICraftingRequester, IUpgradeableObje
 
     /**
      * Requests the crafting of an item that satisfies the need. Items the altar accepts can be crafted by patterns whose
-     * result has NBT or is damaged, so not only the plain item is looked for.
+     * result has data components or is damaged, so not only the plain item is looked for.
      * @return true if a crafting job was submitted
      */
     private boolean requestCrafting(@NotNull AltarNeed need, int amount, @NotNull IGrid grid, @NotNull Level level) {
@@ -429,7 +430,7 @@ public class AltarInterfaceLogic implements ICraftingRequester, IUpgradeableObje
             }
         }
 
-        if (!need.ignoreNbt()) {
+        if (!need.ignoreComponents()) {
             return null;
         }
 

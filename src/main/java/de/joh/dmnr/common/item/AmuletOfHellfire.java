@@ -16,17 +16,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.extensions.IForgeItem;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public class AmuletOfHellfire extends BaseDragonMagicItem implements IForgeItem, ICurioItem, IFactionSpecific {
+public class AmuletOfHellfire extends BaseDragonMagicItem implements ICurioItem, IFactionSpecific {
     public AmuletOfHellfire() {
         super(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     }
@@ -41,10 +39,10 @@ public class AmuletOfHellfire extends BaseDragonMagicItem implements IForgeItem,
      */
     public static void eventHandleHellfire(ComponentApplyingEvent event){
         LivingEntity caster = event.getSource().getCaster();
-        if(caster != null && event.getContext().getSpell().getHighestAffinity() == Affinity.HELLFIRE && CuriosApi.getCuriosHelper().findFirstCurio(caster, ItemInit.AMULET_OF_HELLFIRE.get()).isPresent()){
+        if(caster != null && event.getContext().getSpell().getHighestAffinity() == Affinity.HELLFIRE && CuriosApi.getCuriosInventory(caster).flatMap(curios -> curios.findFirstCurio(ItemInit.AMULET_OF_HELLFIRE.get())).isPresent()){
             LivingEntity entity= event.getTarget().getLivingEntity();
             if(entity != null){
-                entity.addEffect(new MobEffectInstance((EffectInit.HELLFIRE_EFFECT.get()), 400 * (((AmuletOfHellfire) ItemInit.AMULET_OF_HELLFIRE.get()).hasDragonMagic(caster) ? 2 : 1), 0, false, true, true));
+                entity.addEffect(new MobEffectInstance((EffectInit.HELLFIRE_EFFECT), 400 * (((AmuletOfHellfire) ItemInit.AMULET_OF_HELLFIRE.get()).hasDragonMagic(caster) ? 2 : 1), 0, false, true, true));
             }
         }
     }
@@ -58,9 +56,9 @@ public class AmuletOfHellfire extends BaseDragonMagicItem implements IForgeItem,
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.dmnr.amulet_of_hellfire.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 }

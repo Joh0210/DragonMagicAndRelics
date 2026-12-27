@@ -1,5 +1,5 @@
 {
-  "loader": "forge:obj",
+  "loader": "neoforge:obj",
   "model": "dmnr:models/block/rift_emitter/bottle.obj",
   "flip_v": true,
   "shade_quads": false,

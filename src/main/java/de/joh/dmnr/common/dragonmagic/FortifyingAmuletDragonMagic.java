@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 
 /**
  * Dragon Magic of the Fortifying Amulet of Mana and Artifice, which saves its wearer from death once per full charge
@@ -20,7 +20,7 @@ public class FortifyingAmuletDragonMagic extends ExternalDragonMagic {
     private static final float COOLDOWN_JUST_STARTED = 0.99f;
 
     public FortifyingAmuletDragonMagic() {
-        super(new ResourceLocation("mna", "crit_immune"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "crit_immune"));
     }
 
     @Override

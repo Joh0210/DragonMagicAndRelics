@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -83,11 +84,7 @@ public class WingRenderLayer<T extends LivingEntity, M extends EntityModel<T>> e
             }
 
             VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.armorCutoutNoCull(texture));
-            this.wingModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY,
-                    FastColor.ARGB32.red(color) / 255.0F,
-                    FastColor.ARGB32.green(color) / 255.0F,
-                    FastColor.ARGB32.blue(color) / 255.0F,
-                    1.0F);
+            this.wingModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.opaque(color));
         }
         poseStack.popPose();
     }
@@ -101,11 +98,12 @@ public class WingRenderLayer<T extends LivingEntity, M extends EntityModel<T>> e
     @Nullable
     public static ResourceLocation getCapeTexture(LivingEntity entity) {
         if (entity instanceof AbstractClientPlayer player) {
-            if (player.isElytraLoaded() && player.getElytraTextureLocation() != null) {
-                return player.getElytraTextureLocation();
+            PlayerSkin skin = player.getSkin();
+            if (skin.elytraTexture() != null) {
+                return skin.elytraTexture();
             }
-            if (player.isCapeLoaded() && player.getCloakTextureLocation() != null && player.isModelPartShown(PlayerModelPart.CAPE)) {
-                return player.getCloakTextureLocation();
+            if (skin.capeTexture() != null && player.isModelPartShown(PlayerModelPart.CAPE)) {
+                return skin.capeTexture();
             }
         }
         return null;

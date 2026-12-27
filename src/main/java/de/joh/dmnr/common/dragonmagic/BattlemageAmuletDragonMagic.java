@@ -17,7 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SwordItem;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /**
@@ -34,7 +34,7 @@ public class BattlemageAmuletDragonMagic extends ExternalDragonMagic {
     private static final float MELEE_DAMAGE_BONUS = 5.0f;
 
     public BattlemageAmuletDragonMagic() {
-        super(new ResourceLocation("mna", "battlemage_amulet"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "battlemage_amulet"));
     }
 
     /**
@@ -56,7 +56,7 @@ public class BattlemageAmuletDragonMagic extends ExternalDragonMagic {
         }
     }
 
-    public static void eventHandleMeleeDamage(LivingHurtEvent event) {
+    public static void eventHandleMeleeDamage(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if (!(source.getEntity() instanceof Player player)
                 || source.is(DamageTypeTags.WITCH_RESISTANT_TO)
@@ -75,7 +75,7 @@ public class BattlemageAmuletDragonMagic extends ExternalDragonMagic {
         if ((swordInMainHand || swordInOffHand)
                 && isEquipped(player)
                 && ExternalDragonMagicInit.BATTLEMAGE_AMULET.hasDragonMagic(player)) {
-            player.getCapability(PlayerMagicProvider.MAGIC).map(IPlayerMagic::getCastingResource).ifPresent(resource -> {
+            player.getExistingData(PlayerMagicProvider.MAGIC).map(IPlayerMagic::getCastingResource).ifPresent(resource -> {
                 float missingMana = 1 - resource.getAmount() / resource.getMaxAmount();
                 event.setAmount(event.getAmount() + MELEE_DAMAGE_BONUS * missingMana * bonusFactor());
             });

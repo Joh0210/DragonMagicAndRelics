@@ -1,30 +1,26 @@
 package de.joh.dmnr.networking.packet;
 
 import de.joh.dmnr.capabilities.client.ClientPlayerDragonMagic;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import de.joh.dmnr.common.util.RLoc;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.NotNull;
 
-import java.util.function.Supplier;
+public record ToggleWaterBraceletS2CPacket(boolean hasWaterBracelet) implements CustomPacketPayload {
+    public static final Type<ToggleWaterBraceletS2CPacket> TYPE = new Type<>(RLoc.create("toggle_water_bracelet"));
+    public static final StreamCodec<ByteBuf, ToggleWaterBraceletS2CPacket> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.BOOL, ToggleWaterBraceletS2CPacket::hasWaterBracelet,
+            ToggleWaterBraceletS2CPacket::new);
 
-public class ToggleWaterBraceletS2CPacket {
-    private final boolean hasWaterBracelet;
-
-    public ToggleWaterBraceletS2CPacket(boolean hasWaterBracelet) {
-        this.hasWaterBracelet = hasWaterBracelet;
+    @Override
+    public @NotNull Type<ToggleWaterBraceletS2CPacket> type() {
+        return TYPE;
     }
 
-    public ToggleWaterBraceletS2CPacket(FriendlyByteBuf buf) {
-        this.hasWaterBracelet = buf.readBoolean();
-    }
-
-    public void toBytes(FriendlyByteBuf buf) {
-        buf.writeBoolean(hasWaterBracelet);
-    }
-
-    public boolean handle(Supplier<NetworkEvent.Context> supplier) {
-        NetworkEvent.Context context = supplier.get();
-        context.enqueueWork(() -> ClientPlayerDragonMagic.setWaterBracelet(hasWaterBracelet));
-        return true;
+    public void handle(IPayloadContext context) {
+        ClientPlayerDragonMagic.setWaterBracelet(hasWaterBracelet);
     }
 }
-

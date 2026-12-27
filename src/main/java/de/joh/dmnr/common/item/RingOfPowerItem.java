@@ -7,8 +7,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 
@@ -19,7 +18,7 @@ public class RingOfPowerItem extends SpellRingBaseItem<RingOfPowerItem> {
         super();
     }
 
-    public static void eventHandleAttack(LivingHurtEvent event){
+    public static void eventHandleAttack(LivingIncomingDamageEvent event){
         if(event.getEntity() instanceof Player defender){
             CuriosApi.getCuriosInventory(defender).ifPresent(curiosProvider -> curiosProvider.getCurios().forEach((identifier, stackHandler) -> {
                 for (int k = 0; k < stackHandler.getSlots(); k++) {
@@ -40,9 +39,9 @@ public class RingOfPowerItem extends SpellRingBaseItem<RingOfPowerItem> {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.dmnr.ring_of_power.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.dmnr.ring_of_power.description2").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
-        super.appendHoverText(stack, world, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 }

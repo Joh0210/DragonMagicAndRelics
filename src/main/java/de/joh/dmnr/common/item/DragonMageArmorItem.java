@@ -4,23 +4,27 @@ import com.mna.KeybindInit;
 import com.mna.api.capabilities.IPlayerMagic;
 import com.mna.capabilities.playerdata.magic.PlayerMagicProvider;
 import com.mna.items.armor.ISetItem;
-import de.joh.dmnr.DragonMagicAndRelics;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.joh.dmnr.client.gui.NamedDragonMageArmorDye;
 import de.joh.tnl.api.event.DragonMagicChangeEvent;
 import de.joh.tnl.capabilities.CurioBoostProvider;
 import de.joh.dmnr.client.item.armor.DragonMageArmorRenderer;
 import de.joh.dmnr.common.event.DamageEventHandler;
+import de.joh.dmnr.common.init.DataComponentInit;
 import de.joh.dmnr.common.item.material.ArmorMaterials;
 import de.joh.dmnr.common.util.FactionArmorColors;
 import de.joh.dmnr.common.util.RLoc;
 import de.joh.tnl.networking.ModMessages;
 import de.joh.tnl.networking.packet.ToggleCurioBoostEnabledS2CPacket;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -31,25 +35,24 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.extensions.IForgeItem;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.*;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.animation.*;
+import software.bernie.geckolib.animation.PlayState;
 import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
@@ -67,7 +70,11 @@ import java.util.function.Consumer;
  * @see de.joh.dmnr.client.gui.GuiDragonMageArmorDye
  * @author Joh0210
  */
-public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetItem, GeoItem, IWingItem {
+public class DragonMageArmorItem extends ArmorItem implements ISetItem, GeoItem, IWingItem {
+    /**
+     * The pieces of the armor, i.e. every {@link ArmorItem.Type} without the body armor of animals.
+     */
+    public static final List<ArmorItem.Type> PIECES = List.of(ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS);
     /**
      * Color of the ornaments if the armor has not been dyed.
      */
@@ -77,32 +84,20 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
      * the full brightness range, so this color reproduces it exactly and light colors can still be reached.
      */
     public static final int DEFAULT_SECONDARY_COLOR = 0x212121;
-    private static final String DISPLAY_TAG = "display";
-    /**
-     * Same key as vanilla dyeable armor, so armor that was dyed before the secondary color existed keeps its color.
-     */
-    private static final String PRIMARY_COLOR_TAG = "color";
-    private static final String SECONDARY_COLOR_TAG = "secondary_color";
-    private static final String WING_DESIGN_TAG = "wing_design";
-    private static final String WING_PRIMARY_COLOR_TAG = "wing_color";
-    private static final String WING_SECONDARY_COLOR_TAG = "wing_secondary_color";
-    private static final String WING_CAPE_TAG = "wing_cape";
 
     private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
 
     private final String curioType = "curio";
-    private final UUID curiosID;
     private final AttributeModifier curiosMod;
 
     private final ResourceLocation dragonMageArmorSetBonus;
 
     public DragonMageArmorItem(ArmorItem.Type type) {
-        super(ArmorMaterials.DRAGON_MAGE_ARMOR_MATERIAL, type, new Item.Properties().rarity(Rarity.EPIC).fireResistant());
+        super(ArmorMaterials.DRAGON_MAGE_ARMOR_MATERIAL, type, new Item.Properties().rarity(Rarity.EPIC).fireResistant()
+                .durability(type.getDurability(ArmorMaterials.DRAGON_MAGE_ARMOR_DURABILITY)));
         this.dragonMageArmorSetBonus = RLoc.create("dragon_armor_set_bonus");
 
-        String id = DragonMagicAndRelics.MOD_ID + "_dm_armor" + type.getName();
-        this.curiosID = UUID.nameUUIDFromBytes(id.getBytes());
-        this.curiosMod = new AttributeModifier(curiosID, id, 1, AttributeModifier.Operation.ADDITION);
+        this.curiosMod = new AttributeModifier(RLoc.create("dm_armor_" + type.getName()), 1, AttributeModifier.Operation.ADD_VALUE);
     }
 
     /**
@@ -110,47 +105,51 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
      * "dragon_mage_layer_N" texture, which does not exist. Point it to a texture that does.
      */
     @Override
-    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-        return RLoc.create("textures/models/armor/dragon_mage_armor_texture_base.png").toString();
+    public ResourceLocation getArmorTexture(@NotNull ItemStack stack, @NotNull Entity entity, @NotNull EquipmentSlot slot, ArmorMaterial.@NotNull Layer layer, boolean innerModel) {
+        return RLoc.create("textures/models/armor/dragon_mage_armor_texture_base.png");
     }
 
     /**
      * @return the RGB color of the ornaments of this piece of armor
      */
     public static int getPrimaryColor(ItemStack stack) {
-        return getColor(stack, PRIMARY_COLOR_TAG, DEFAULT_PRIMARY_COLOR);
+        DyedItemColor color = stack.get(DataComponents.DYED_COLOR);
+        return color != null ? color.rgb() & 0xFFFFFF : DEFAULT_PRIMARY_COLOR;
     }
 
     /**
      * @return the RGB color of the plates of this piece of armor
      */
     public static int getSecondaryColor(ItemStack stack) {
-        return getColor(stack, SECONDARY_COLOR_TAG, DEFAULT_SECONDARY_COLOR);
+        return stack.getOrDefault(DataComponentInit.SECONDARY_COLOR, DEFAULT_SECONDARY_COLOR);
     }
 
     /**
-     * Dyes this piece of armor. Default colors are not stored, so undyed armor carries no color tags.
+     * Dyes this piece of armor. Default colors are not stored, so undyed armor carries no color components.
      * @param primaryColor RGB color of the ornaments
      * @param secondaryColor RGB color of the plates
      */
     public static void setColors(ItemStack stack, int primaryColor, int secondaryColor) {
-        setColor(stack, PRIMARY_COLOR_TAG, primaryColor & 0xFFFFFF, DEFAULT_PRIMARY_COLOR);
-        setColor(stack, SECONDARY_COLOR_TAG, secondaryColor & 0xFFFFFF, DEFAULT_SECONDARY_COLOR);
+        primaryColor &= 0xFFFFFF;
+        secondaryColor &= 0xFFFFFF;
+        stack.set(DataComponents.DYED_COLOR, primaryColor != DEFAULT_PRIMARY_COLOR ? new DyedItemColor(primaryColor, false) : null);
+        stack.set(DataComponentInit.SECONDARY_COLOR, secondaryColor != DEFAULT_SECONDARY_COLOR ? secondaryColor : null);
     }
 
     /**
      * @return the wings of this piece of armor, only the chestplate can have wings
      */
     public static WingDesign getWingDesign(ItemStack stack) {
-        CompoundTag displayTag = stack.getTagElement(DISPLAY_TAG);
-        return displayTag != null ? WingDesign.byName(displayTag.getString(WING_DESIGN_TAG)) : WingDesign.NONE;
+        Wings wings = stack.get(DataComponentInit.WINGS);
+        return wings != null ? wings.design() : WingDesign.NONE;
     }
 
     /**
      * @return the primary RGB color of the wings (membrane, leaves or tips), the color of the ornaments if none is stored
      */
     public static int getWingPrimaryColor(ItemStack stack) {
-        return getColor(stack, WING_PRIMARY_COLOR_TAG, getPrimaryColor(stack));
+        Wings wings = stack.get(DataComponentInit.WINGS);
+        return wings != null ? wings.primaryColor() : getPrimaryColor(stack);
     }
 
     /**
@@ -158,7 +157,8 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
      * if none is stored
      */
     public static int getWingSecondaryColor(ItemStack stack) {
-        return getColor(stack, WING_SECONDARY_COLOR_TAG, getSecondaryColor(stack));
+        Wings wings = stack.get(DataComponentInit.WINGS);
+        return wings != null ? wings.secondaryColor() : getSecondaryColor(stack);
     }
 
     /**
@@ -166,13 +166,13 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
      * @see IWingItem#usesCape(ItemStack)
      */
     public static boolean isWingCapeEnabled(ItemStack stack) {
-        CompoundTag displayTag = stack.getTagElement(DISPLAY_TAG);
-        return displayTag != null && displayTag.getBoolean(WING_CAPE_TAG);
+        Wings wings = stack.get(DataComponentInit.WINGS);
+        return wings != null && wings.showsCape();
     }
 
     /**
-     * Gives a chestplate wings, other pieces of armor are not changed. Without wings (no design and no cape) no wing
-     * tags are stored.
+     * Gives a chestplate wings, other pieces of armor are not changed. Without wings (no design and no cape)
+     * nothing is stored.
      * @param primaryColor RGB color of the membrane, leaves or tips
      * @param secondaryColor RGB color of the bones, branches or the part near the back
      * @param useCape whether a wearer with a visible cape shows it on the wings instead of the design
@@ -182,29 +182,8 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
             return;
         }
 
-        if (design != WingDesign.NONE || useCape) {
-            CompoundTag displayTag = stack.getOrCreateTagElement(DISPLAY_TAG);
-            displayTag.putString(WING_DESIGN_TAG, design.getName());
-            displayTag.putInt(WING_PRIMARY_COLOR_TAG, primaryColor & 0xFFFFFF);
-            displayTag.putInt(WING_SECONDARY_COLOR_TAG, secondaryColor & 0xFFFFFF);
-            if (useCape) {
-                displayTag.putBoolean(WING_CAPE_TAG, true);
-            } else {
-                displayTag.remove(WING_CAPE_TAG);
-            }
-            return;
-        }
-
-        CompoundTag displayTag = stack.getTagElement(DISPLAY_TAG);
-        if (displayTag != null) {
-            displayTag.remove(WING_DESIGN_TAG);
-            displayTag.remove(WING_PRIMARY_COLOR_TAG);
-            displayTag.remove(WING_SECONDARY_COLOR_TAG);
-            displayTag.remove(WING_CAPE_TAG);
-            if (displayTag.isEmpty()) {
-                stack.removeTagKey(DISPLAY_TAG);
-            }
-        }
+        boolean hasWings = design != WingDesign.NONE || useCape;
+        stack.set(DataComponentInit.WINGS, hasWings ? new Wings(design, primaryColor & 0xFFFFFF, secondaryColor & 0xFFFFFF, useCape) : null);
     }
 
     @Override
@@ -224,26 +203,6 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
         return getWingDesign(stack).getLayers(getWingPrimaryColor(stack), getWingSecondaryColor(stack));
     }
 
-    private static int getColor(ItemStack stack, String key, int defaultColor) {
-        CompoundTag displayTag = stack.getTagElement(DISPLAY_TAG);
-        return displayTag != null && displayTag.contains(key, Tag.TAG_ANY_NUMERIC) ? displayTag.getInt(key) & 0xFFFFFF : defaultColor;
-    }
-
-    private static void setColor(ItemStack stack, String key, int color, int defaultColor) {
-        if (color != defaultColor) {
-            stack.getOrCreateTagElement(DISPLAY_TAG).putInt(key, color);
-            return;
-        }
-
-        CompoundTag displayTag = stack.getTagElement(DISPLAY_TAG);
-        if (displayTag != null) {
-            displayTag.remove(key);
-            if (displayTag.isEmpty()) {
-                stack.removeTagKey(DISPLAY_TAG);
-            }
-        }
-    }
-
     /**
      * Collects the pieces of Dragon Mage Armor the dyeing GUI works on: the piece in the given hand and every piece the
      * player wears. The held piece takes the place of a worn piece of the same type.
@@ -252,7 +211,7 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
      */
     public static Map<ArmorItem.Type, ItemStack> getDyeTargets(Player player, InteractionHand hand) {
         Map<ArmorItem.Type, ItemStack> targets = new EnumMap<>(ArmorItem.Type.class);
-        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+        for (ArmorItem.Type type : PIECES) {
             ItemStack worn = player.getItemBySlot(type.getSlot());
             if (worn.getItem() instanceof DragonMageArmorItem armor && armor.getType() == type) {
                 targets.put(type, worn);
@@ -272,11 +231,11 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        boolean modifierPressed = player.getCapability(PlayerMagicProvider.MAGIC).map(IPlayerMagic::isModifierPressed).orElse(false);
+        boolean modifierPressed = player.getExistingData(PlayerMagicProvider.MAGIC).map(IPlayerMagic::isModifierPressed).orElse(false);
         if (modifierPressed) {
             if (player instanceof ServerPlayer serverPlayer) {
                 NamedDragonMageArmorDye menuProvider = new NamedDragonMageArmorDye(hand, FactionArmorColors.getColors(serverPlayer));
-                NetworkHooks.openScreen(serverPlayer, menuProvider, menuProvider::writeOpenData);
+                serverPlayer.openMenu(menuProvider, menuProvider::writeOpenData);
             }
             return InteractionResultHolder.sidedSuccess(held, level.isClientSide());
         }
@@ -284,34 +243,34 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
     }
 
     public void onEquip(ItemStack itemStack, LivingEntity entity) {
-        var opt = CuriosApi.getCuriosInventory(entity).resolve()
+        var opt = CuriosApi.getCuriosInventory(entity)
                 .flatMap(x -> x.getStacksHandler(curioType));
         opt.ifPresent(
                 iCurioStacksHandler -> iCurioStacksHandler.addTransientModifier(curiosMod));
     }
 
     public void onDiscard(ItemStack itemStack, LivingEntity entity) {
-        var opt = CuriosApi.getCuriosInventory(entity).resolve()
+        var opt = CuriosApi.getCuriosInventory(entity)
                 .flatMap(x -> x.getStacksHandler(curioType));
-        opt.ifPresent(iCurioStacksHandler -> iCurioStacksHandler.removeModifier(curiosID));
+        opt.ifPresent(iCurioStacksHandler -> iCurioStacksHandler.removeModifier(curiosMod.id()));
     }
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(ItemStack stack, Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, @NotNull TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
         tooltip.add(Component.translatable("dmnr:dragon_armor_bonus").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         this.addSetTooltip(tooltip);
         Component modifierKey = ((KeyMapping) KeybindInit.InventoryItemOpen.get()).getTranslatedKeyMessage();
         tooltip.add(Component.translatable("item.dmnr.dragon_mage_armor.dye", modifierKey).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("  "));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 
     /**
      * Armor does not break
      */
     @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBroken) {
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
         return super.damageItem(stack, 0, entity, onBroken);
     }
 
@@ -347,11 +306,11 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
         if (entity instanceof Player player) {
             if(entity instanceof ServerPlayer) {
                 ModMessages.sendToPlayer(new ToggleCurioBoostEnabledS2CPacket(true), (ServerPlayer) entity);
-                player.getCapability(CurioBoostProvider.CURIO_BOOST).ifPresent(magic -> magic.setEnabled(true));
+                player.getData(CurioBoostProvider.CURIO_BOOST).setEnabled(true);
             }
 
             DragonMagicChangeEvent event = new DragonMagicChangeEvent(player, true);
-            MinecraftForge.EVENT_BUS.post(event);
+            NeoForge.EVENT_BUS.post(event);
         }
     }
 
@@ -360,11 +319,11 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
         if (entity instanceof Player player) {
             if(entity instanceof ServerPlayer) {
                 ModMessages.sendToPlayer(new ToggleCurioBoostEnabledS2CPacket(false), (ServerPlayer) entity);
-                player.getCapability(CurioBoostProvider.CURIO_BOOST).ifPresent(magic -> magic.setEnabled(false));
+                player.getData(CurioBoostProvider.CURIO_BOOST).setEnabled(false);
             }
 
             DragonMagicChangeEvent event = new DragonMagicChangeEvent(player, false);
-            MinecraftForge.EVENT_BUS.post(event);
+            NeoForge.EVENT_BUS.post(event);
         }
 
 
@@ -392,6 +351,24 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
     }
 
     /**
+     * Wings of a chestplate, stored in {@link DataComponentInit#WINGS}.
+     * @param design the design of the wings
+     * @param primaryColor RGB color of the membrane, leaves or tips
+     * @param secondaryColor RGB color of the bones, branches or the part near the back
+     * @param showsCape whether a wearer with a visible cape shows it on the wings instead of the design
+     */
+    public record Wings(WingDesign design, int primaryColor, int secondaryColor, boolean showsCape) {
+        public static final Codec<Wings> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.STRING.xmap(WingDesign::byName, WingDesign::getName).fieldOf("design").forGetter(Wings::design),
+                Codec.INT.fieldOf("primary_color").forGetter(Wings::primaryColor),
+                Codec.INT.fieldOf("secondary_color").forGetter(Wings::secondaryColor),
+                Codec.BOOL.optionalFieldOf("cape", false).forGetter(Wings::showsCape)
+        ).apply(instance, Wings::new));
+
+        public static final StreamCodec<ByteBuf, Wings> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    }
+
+    /**
      * Wings the chestplate can have.
      * <br> Dragon and wild wings have a base texture (membrane or leaves) tinted with the primary wing color and an
      * overlay texture (bones or branches) tinted with the secondary one, both gray.
@@ -406,7 +383,7 @@ public class DragonMageArmorItem extends ArmorItem implements IForgeItem, ISetIt
         WILD("wild"),
         ELYTRA("elytra");
 
-        private static final ResourceLocation VANILLA_ELYTRA = new ResourceLocation("textures/entity/elytra.png");
+        private static final ResourceLocation VANILLA_ELYTRA = ResourceLocation.withDefaultNamespace("textures/entity/elytra.png");
 
         private final String name;
         private final ResourceLocation baseTexture;

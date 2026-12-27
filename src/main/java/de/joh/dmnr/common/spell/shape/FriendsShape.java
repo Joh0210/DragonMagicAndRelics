@@ -37,7 +37,7 @@ public class FriendsShape extends Shape {
         LivingEntity caster = source.getCaster();
 
         if(caster != null ){
-            if(CuriosApi.getCuriosHelper().findFirstCurio(caster, ItemInit.BRACELET_OF_FRIENDSHIP.get()).isPresent()){
+            if(CuriosApi.getCuriosInventory(caster).flatMap(curios -> curios.findFirstCurio(ItemInit.BRACELET_OF_FRIENDSHIP.get())).isPresent()){
                 Stream<Player> friendsSteam = CuriosApi.getCuriosHelper().findCurios(caster, ItemInit.BRACELET_OF_FRIENDSHIP.get()).stream().map(SlotResult::stack).filter(item -> item.getItem() instanceof BraceletOfFriendshipItem).flatMap(stack -> Arrays.stream(((BraceletOfFriendshipItem) stack.getItem()).getPlayerTargets(stack, level)));
                 if(caster instanceof Player){
                     friendsSteam = Stream.concat(friendsSteam, Stream.of((Player) caster));

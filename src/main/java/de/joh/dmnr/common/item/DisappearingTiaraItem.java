@@ -9,6 +9,7 @@ import de.joh.dmnr.common.item.material.ArmorMaterials;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
@@ -16,9 +17,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
@@ -29,17 +31,17 @@ public class DisappearingTiaraItem extends ArmorItem implements ITieredItem<Disa
         private int tier = -1;
 
         public DisappearingTiaraItem() {
-            super(ArmorMaterials.DISAPPEARING_TIARA_MATERIAL, Type.HELMET, new Item.Properties().stacksTo(1));
+            super(ArmorMaterials.DISAPPEARING_TIARA_MATERIAL, Type.HELMET, new Item.Properties().durability(Type.HELMET.getDurability(ArmorMaterials.DISAPPEARING_TIARA_DURABILITY)));
         }
 
         public void tick(LivingEntity livingEntity) {
-            if(livingEntity.isShiftKeyDown() && !livingEntity.hasEffect(EffectInit.GREATER_INVISIBILITY.get())) {
+            if(livingEntity.isShiftKeyDown() && !livingEntity.hasEffect(EffectInit.GREATER_INVISIBILITY)) {
                 if(livingEntity instanceof Player) {
                     this.usedByPlayer((Player) livingEntity);
                 }
-                livingEntity.addEffect(new MobEffectInstance(EffectInit.GREATER_INVISIBILITY.get(), -1, 0, false, false));
-            } else if(!livingEntity.isShiftKeyDown() && livingEntity.hasEffect(EffectInit.GREATER_INVISIBILITY.get())) {
-                livingEntity.removeEffect(EffectInit.GREATER_INVISIBILITY.get());
+                livingEntity.addEffect(new MobEffectInstance(EffectInit.GREATER_INVISIBILITY, -1, 0, false, false));
+            } else if(!livingEntity.isShiftKeyDown() && livingEntity.hasEffect(EffectInit.GREATER_INVISIBILITY)) {
+                livingEntity.removeEffect(EffectInit.GREATER_INVISIBILITY);
             }
         }
 
@@ -52,7 +54,7 @@ public class DisappearingTiaraItem extends ArmorItem implements ITieredItem<Disa
     }
 
         public void unequip(LivingEntity livingEntity) {
-            livingEntity.removeEffect(EffectInit.GREATER_INVISIBILITY.get());
+            livingEntity.removeEffect(EffectInit.GREATER_INVISIBILITY);
         }
 
         @Override
@@ -66,9 +68,11 @@ public class DisappearingTiaraItem extends ArmorItem implements ITieredItem<Disa
         }
 
         @Override
-        public void onArmorTick(ItemStack stack, Level level, Player player) {
-            super.onArmorTick(stack, level, player);
-            this.tick(player);
+        public void inventoryTick(@NotNull ItemStack stack, @NotNull Level level, @NotNull Entity entity, int slotId, boolean isSelected) {
+            super.inventoryTick(stack, level, entity, slotId, isSelected);
+            if(entity instanceof Player player && player.getItemBySlot(this.getEquipmentSlot()) == stack) {
+                this.tick(player);
+            }
         }
 
         @Override
@@ -91,14 +95,14 @@ public class DisappearingTiaraItem extends ArmorItem implements ITieredItem<Disa
          * Crown does not break
          */
         @Override
-        public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBroken) {
+        public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
             return super.damageItem(stack, 0, entity, onBroken);
         }
 
         @OnlyIn(Dist.CLIENT)
         @Override
-        public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
             tooltip.add(Component.translatable("item.dmnr.disappearing_tiara.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
-            super.appendHoverText(stack, world, tooltip, flag);
+            super.appendHoverText(stack, context, tooltip, flag);
         }
     }

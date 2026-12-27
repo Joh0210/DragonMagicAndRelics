@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'idea'
     // Latest version: https://projects.neoforged.net/neoforged/ModDevGradle
-    id 'net.neoforged.moddev.legacyforge' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 // All versions and mod metadata live in gradle.properties.
@@ -13,14 +13,11 @@ base {
     archivesName = mod_id
 }
 
-// Mojang ships Java 17 to end users in 1.20.1, so the mod must target Java 17.
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+// Mojang ships Java 21 to end users since 1.20.5, so the mod must target Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-legacyForge {
-    enable {
-        // NeoForge for 1.20.1 is published as net.neoforged:forge:<minecraft version>-<neoforge version>
-        neoForgeVersion = "${project.minecraft_version}-${project.neo_version}"
-    }
+neoForge {
+    version = project.neo_version
 
     parchment {
         minecraftVersion = project.parchment_minecraft_version
@@ -31,20 +28,20 @@ legacyForge {
         client {
             client()
             // Comma-separated list of namespaces to load GameTests from. Empty = all namespaces.
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         // Starts a GameTest server, runs all registered GameTests and exits.
         // The server crashes if no GameTests are registered.
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         data {
@@ -80,13 +77,10 @@ sourceSets.main.resources {
 }
 
 // Dependencies in "localRuntime" are only added to the development runs and are never
-// declared as dependencies of the mod. "modLocalRuntime" is its remapping counterpart.
-// "localGameRuntime" (remapping counterpart "modLocalGameRuntime") is the same, except that the data run does not
-// load it. It is meant for mods whose own data generators break the data run.
+// declared as dependencies of the mod.
 configurations {
     localRuntime
-    localGameRuntime
-    runtimeClasspath.extendsFrom localRuntime, localGameRuntime
+    runtimeClasspath.extendsFrom localRuntime
     // The MagiChem jar as a plain file, never on a classpath: the data run reads the materia of MagiChem from it
     magichemData {
         canBeConsumed = false
@@ -94,21 +88,9 @@ configurations {
     }
 }
 
-obfuscation {
-    createRemappingConfiguration(configurations.localRuntime)
-    createRemappingConfiguration(configurations.localGameRuntime)
-}
-
-// Removes "localGameRuntime" from the classpath of the data run. ModDevGradle has no per-run mod dependencies:
-// its per-run "additionalRuntimeClasspathConfiguration" only adds libraries, FML does not load mods from it.
-tasks.named('runData') {
-    def classpath = files(classpathProvider.from.toArray())
-    classpathProvider.setFrom(classpath.minus(configurations.localGameRuntime))
-}
-
-// MagiChem is not loaded during the data run, so MagiChemRecipeBuilder (TnL) reads its essentia, admixtures and item IDs
-// from its jar (data/magichem/generator/*.json, assets/magichem/models/item/*.json).
-legacyForge.runs.data.systemProperties.put('tnl.magichem_jar',
+// MagiChem is not loaded (there is no version for 1.21.1 yet), so MagiChemRecipeBuilder (TnL) reads its essentia,
+// admixtures and item IDs from its jar (data/magichem/generator/*.json, assets/magichem/models/item/*.json).
+neoForge.runs.data.systemProperties.put('tnl.magichem_jar',
         configurations.magichemData.elements.map { it.first().asFile.absolutePath })
 
 repositories {
@@ -123,7 +105,7 @@ repositories {
         url = 'https://maven.theillusivec4.top/'
         content {
             includeGroup 'top.theillusivec4.curios'
-            includeGroup 'top.theillusivec4.caelus'
+            includeGroup 'com.illusivesoulworks.caelus'
         }
     }
     maven {
@@ -137,9 +119,12 @@ repositories {
         content { includeGroup 'curse.maven' }
     }
     maven {
-        name = 'ModMaven'
-        url = 'https://modmaven.dev/'
-        content { includeGroup 'appeng' }
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config'
+        }
     }
     maven {
         name = 'Create'
@@ -152,7 +137,7 @@ repositories {
     }
     maven {
         name = 'Registrate'
-        url = 'https://maven.ithundxr.dev/mirror/'
+        url = 'https://maven.ithundxr.dev/snapshots/'
         content { includeGroup 'com.tterrag.registrate' }
     }
     maven {
@@ -161,55 +146,50 @@ repositories {
         content { includeGroup 'com.github.glitchfiend' }
     }
     mavenCentral {
-        content {
-            includeGroup 'org.appliedenergistics'
-            includeGroup 'io.github.llamalad7'
-        }
+        content { includeGroup 'org.appliedenergistics' }
     }
 }
 
-// The mod* configurations remap the SRG-named mod jars to the names used in development.
-// They are not transitive: every required mod has to be declared explicitly.
+// The mod dependencies are not transitive: every required mod has to be declared explicitly.
 dependencies {
     // Required mods
-    modImplementation "curse.maven:mna-406360:${mna_version}"
-    modImplementation "de.joh:tnl:${tnl_version}"
-    modImplementation "software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}"
-    modImplementation "top.theillusivec4.caelus:caelus-forge:${caelus_version}"
-    modCompileOnly "top.theillusivec4.curios:curios-forge:${curios_version}:api"
-    modRuntimeOnly "top.theillusivec4.curios:curios-forge:${curios_version}"
+    implementation "curse.maven:mna-406360:${mna_version}"
+    implementation "de.joh:tnl:${tnl_version}"
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation "com.illusivesoulworks.caelus:caelus-neoforge:${caelus_version}"
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
     // Optional mods with code integration (see de.joh.dmnr.compat): compiled against them only,
     // so they are neither shipped nor required at runtime.
     // AE2: the full jar instead of the ":api" classifier, because the integration reuses AE2's block entity base
     // classes and its menu/screen framework (appeng.menu, appeng.client.gui), which are not part of the API.
-    modCompileOnly "appeng:appliedenergistics2-forge:${ae2_version}"
-    modLocalRuntime "appeng:appliedenergistics2-forge:${ae2_version}"
-    modLocalRuntime "org.appliedenergistics:guideme:${guideme_version}"
-    // Create: the ":slim" jar does not contain the libraries Create ships with (Ponder, Flywheel, Registrate,
-    // MixinExtras), so they are declared separately. The integration compiles against Catnip (part of Ponder) and the
+    compileOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
+    localRuntime("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
+    localRuntime("org.appliedenergistics:guideme:${guideme_version}") { transitive = false }
+    // Create: the ":slim" jar does not contain the libraries Create ships with (Ponder, Flywheel, Registrate),
+    // so they are declared separately. The integration compiles against Catnip (part of Ponder) and the
     // Flywheel API for its renderer and visual.
-    modCompileOnly "com.simibubi.create:create-${minecraft_version}:${create_version}:slim"
-    modCompileOnly "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"
-    modCompileOnly "dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"
-    modLocalRuntime "com.simibubi.create:create-${minecraft_version}:${create_version}:slim"
-    modLocalRuntime "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"
-    modLocalRuntime "dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"
-    modLocalRuntime "com.tterrag.registrate:Registrate:${registrate_version}"
-    localRuntime "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
+    compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}") { transitive = false }
+    compileOnly("com.tterrag.registrate:Registrate:${registrate_version}") { transitive = false }
+    localRuntime("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    localRuntime("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }
+    localRuntime("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}") { transitive = false }
+    localRuntime("com.tterrag.registrate:Registrate:${registrate_version}") { transitive = false }
 
-    // Optional mods, development runs only
-    // MagiChem registers its data generators on every data run, which fails ("Duplicate provider: Item Models: magichem").
-    // MagiChem 0.5.1 crashes with M&A 4.0 (com.mna.blocks.artifice.EldrinConduitBlock was moved); re-enable once MagiChem is updated
-    // modLocalGameRuntime "curse.maven:magichem-982204:${magichem_version}"
+    // MagiChem has no version for 1.21.1 yet. The jar of the last version is only read as a file by the data run;
+    // once there is a new version, it can be added to the development runs with "localRuntime".
     magichemData "curse.maven:magichem-982204:${magichem_version}"
-    modLocalRuntime "curse.maven:jei-238222:${jei_version}"
 
-    // Development runs only: TerraBlender is required by M&A 4.0+
-    modLocalRuntime "com.github.glitchfiend:TerraBlender-forge:${minecraft_version}-${terrablender_version}"
+    // Development runs only: JEI, and TerraBlender, which is required by M&A
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") { transitive = false }
+    localRuntime("net.mezzdev.config:mezz_config-${minecraft_version}-neoforge:${mezz_config_version}") { transitive = false }
+    localRuntime("com.github.glitchfiend:TerraBlender-neoforge:${minecraft_version}-${terrablender_version}") { transitive = false }
 }
 
-// Expands the properties below into the files in src/main/templates (mods.toml, pack.mcmeta).
+// Expands the properties below into the files in src/main/templates (neoforge.mods.toml, pack.mcmeta).
 // Referencing a property that is not listed here fails the build.
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def replaceProperties = [
@@ -217,6 +197,7 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             neo_version_range      : neo_version_range,
             loader_version_range   : loader_version_range,
             pack_format_number     : pack_format_number,
+            data_pack_format_number: data_pack_format_number,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_version            : mod_version,
@@ -243,7 +224,7 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 // Adds the generated files to the main resources, for Gradle builds and IDE runs alike.
 sourceSets.main.resources.srcDir generateModMetadata
 // Regenerates the files on every IDE project sync.
-legacyForge.ideSyncTask generateModMetadata
+neoForge.ideSyncTask generateModMetadata
 
 tasks.named('jar', Jar) {
     manifest.attributes([

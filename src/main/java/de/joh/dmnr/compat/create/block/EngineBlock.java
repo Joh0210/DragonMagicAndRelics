@@ -5,11 +5,10 @@ import de.joh.dmnr.compat.create.CreateInit;
 import de.joh.dmnr.compat.create.blockentity.EngineBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -53,8 +52,8 @@ public class EngineBlock extends AbstractMotorBlock<EngineBlockEntity> {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, level, tooltip, flag);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.translatable(descriptionKey).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("block.dmnr.engine.output", getSpeed(), getStressUnits()).withStyle(ChatFormatting.DARK_PURPLE));
     }

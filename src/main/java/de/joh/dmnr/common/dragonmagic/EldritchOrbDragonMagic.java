@@ -8,8 +8,8 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.Map;
@@ -32,7 +32,7 @@ public class EldritchOrbDragonMagic extends ExternalDragonMagic {
     private static final Map<Player, Long> LAST_ATTACK = new WeakHashMap<>();
 
     public EldritchOrbDragonMagic() {
-        super(new ResourceLocation("mna", "eldritch_orb"));
+        super(ResourceLocation.fromNamespaceAndPath("mna", "eldritch_orb"));
     }
 
     public static void eventHandleAttack(AttackEntityEvent event) {
@@ -45,7 +45,7 @@ public class EldritchOrbDragonMagic extends ExternalDragonMagic {
     /**
      * Must run before the other handlers change the damage.
      */
-    public static void eventHandleBoltDamage(LivingHurtEvent event) {
+    public static void eventHandleBoltDamage(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if (event.getAmount() == BOLT_DAMAGE
                 && source.is(DamageTypes.PLAYER_ATTACK)

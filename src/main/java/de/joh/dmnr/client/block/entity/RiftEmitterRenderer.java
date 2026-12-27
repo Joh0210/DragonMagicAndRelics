@@ -14,12 +14,13 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraftforge.client.model.data.ModelData;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -32,7 +33,7 @@ public class RiftEmitterRenderer implements BlockEntityRenderer<RiftEmitterBlock
     /**
      * Content of the bottle, registered as an additional model.
      */
-    public static final ResourceLocation BOTTLE_CONTENT = RLoc.create("block/rift_emitter/liquid");
+    public static final ModelResourceLocation BOTTLE_CONTENT = ModelResourceLocation.standalone(RLoc.create("block/rift_emitter/liquid"));
     private static final RenderType VORTEX = RenderType.entityTranslucent(RLoc.create("textures/entity/rift_vortex.png"));
     private static final RandomSource RANDOM = RandomSource.create();
 
@@ -59,6 +60,14 @@ public class RiftEmitterRenderer implements BlockEntityRenderer<RiftEmitterBlock
     }
 
     /**
+     * The bottle on the table reaches above the block.
+     */
+    @Override
+    public @NotNull AABB getRenderBoundingBox(@NotNull RiftEmitterBlockEntity blockEntity) {
+        return new AABB(blockEntity.getBlockPos()).expandTowards(0, 0.5, 0);
+    }
+
+    /**
      * Ticks for the animation. The game time is reduced to one animation cycle, so the partial tick is not lost to the
      * precision of a float in old worlds.
      */
@@ -78,7 +87,7 @@ public class RiftEmitterRenderer implements BlockEntityRenderer<RiftEmitterBlock
         // same rotation as in the blockstate: north 0°, east 90°, south 180°, west 270°
         poseStack.rotateAround(Axis.YP.rotationDegrees(180 - facing.toYRot()), 0.5F, 0, 0.5F);
         for (BakedQuad quad : model.getQuads(null, null, RANDOM, ModelData.EMPTY, null)) {
-            consumer.putBulkData(poseStack.last(), quad, 1, 1, 1, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            consumer.putBulkData(poseStack.last(), quad, 1, 1, 1, 1, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
         poseStack.popPose();
     }
@@ -106,12 +115,11 @@ public class RiftEmitterRenderer implements BlockEntityRenderer<RiftEmitterBlock
     }
 
     private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float z, float u, float v, int alpha, int packedOverlay) {
-        consumer.vertex(pose.pose(), x, 0, z)
-                .color(255, 255, 255, alpha)
-                .uv(u, v)
-                .overlayCoords(packedOverlay)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .normal(pose.normal(), 0, 1, 0)
-                .endVertex();
+        consumer.addVertex(pose, x, 0, z)
+                .setColor(255, 255, 255, alpha)
+                .setUv(u, v)
+                .setOverlay(packedOverlay)
+                .setLight(LightTexture.FULL_BRIGHT)
+                .setNormal(pose, 0, 1, 0);
     }
 }

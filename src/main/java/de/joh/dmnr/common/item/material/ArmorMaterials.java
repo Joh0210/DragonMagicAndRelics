@@ -1,113 +1,64 @@
 package de.joh.dmnr.common.item.material;
 
 import de.joh.dmnr.DragonMagicAndRelics;
+import de.joh.dmnr.common.util.RLoc;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import org.jetbrains.annotations.NotNull;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * Material of the Dragon Mage Armor
+ * Materials of the armor of this mod. The durability is not part of the material, the items set it themselves with the
+ * {@code ..._DURABILITY} multiplier of their material ({@link ArmorItem.Type#getDurability(int)}).
+ * @author Joh0210
  */
-public enum ArmorMaterials implements ArmorMaterial {
-    /*
-    LEATHER("leather", 5, new int[]{1, 2, 3, 1}, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> {
-        return Ingredient.of(Items.LEATHER);
-    }),
-    CHAIN("chainmail", 15, new int[]{1, 4, 5, 2}, 12, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0F, 0.0F, () -> {
-        return Ingredient.of(Items.IRON_INGOT);
-    }),
-    IRON("iron", 15, new int[]{2, 5, 6, 2}, 9, SoundEvents.ARMOR_EQUIP_IRON, 0.0F, 0.0F, () -> {
-        return Ingredient.of(Items.IRON_INGOT);
-    }),
-    GOLD("gold", 7, new int[]{1, 3, 5, 2}, 25, SoundEvents.ARMOR_EQUIP_GOLD, 0.0F, 0.0F, () -> {
-        return Ingredient.of(Items.GOLD_INGOT);
-    }),
-    DIAMOND("diamond", 33, new int[]{3, 6, 8, 3}, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, () -> {
-        return Ingredient.of(Items.DIAMOND);
-    }),
-    TURTLE("turtle", 25, new int[]{2, 5, 6, 2}, 9, SoundEvents.ARMOR_EQUIP_TURTLE, 0.0F, 0.0F, () -> {
-        return Ingredient.of(Items.SCUTE);
-    }),
-    NETHERITE("netherite", 37, new int[]{3, 6, 8, 3}, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.1F, () -> {
-      return Ingredient.of(Items.NETHERITE_INGOT);
-    }),
-    */
-    NIGHT_GOGGLES_MATERIAL("night", 9, new int[]{1, 2, 3, 1}, 17, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> Ingredient.of(Items.LEATHER)),
-    DISAPPEARING_TIARA_MATERIAL("tiara", 9, new int[]{2, 2, 3, 1}, 19, SoundEvents.ARMOR_EQUIP_GOLD, 1.0F, 0.0F, () -> Ingredient.of(Items.IRON_INGOT)),
-    HYDRA_CROWN_MATERIAL("hydra", 9, new int[]{1, 4, 5, 2}, 20, SoundEvents.ARMOR_EQUIP_GOLD, 1.0F, 0.0F, () -> Ingredient.of(Items.GOLD_INGOT)),
-    RUNE_MATERIAL("runemage", 13, new int[]{1, 3, 4, 1}, 25, SoundEvents.ARMOR_EQUIP_GOLD, 0.0F, 0.0F, () -> Ingredient.of(Items.GOLD_INGOT)),
+public class ArmorMaterials {
+    public static final int NIGHT_GOGGLES_DURABILITY = 9;
+    public static final int DISAPPEARING_TIARA_DURABILITY = 9;
+    public static final int HYDRA_CROWN_DURABILITY = 9;
+    public static final int RUNE_DURABILITY = 13;
+    public static final int DRAGON_MAGE_ARMOR_DURABILITY = 37;
 
-    DRAGON_MAGE_ARMOR_MATERIAL("dragon_mage", 37, new int[]{5, 7, 9, 5}, 20, SoundEvents.ARMOR_EQUIP_NETHERITE, 4.0F, 0.1F, () -> Ingredient.of(Items.NETHERITE_INGOT));
+    private static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, DragonMagicAndRelics.MOD_ID);
 
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> NIGHT_GOGGLES_MATERIAL =
+            register("night", defense(1, 2, 3, 1), 17, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> Ingredient.of(Items.LEATHER));
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> DISAPPEARING_TIARA_MATERIAL =
+            register("tiara", defense(2, 2, 3, 1), 19, SoundEvents.ARMOR_EQUIP_GOLD, 1.0F, 0.0F, () -> Ingredient.of(Items.IRON_INGOT));
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> HYDRA_CROWN_MATERIAL =
+            register("hydra", defense(1, 4, 5, 2), 20, SoundEvents.ARMOR_EQUIP_GOLD, 1.0F, 0.0F, () -> Ingredient.of(Items.GOLD_INGOT));
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> RUNE_MATERIAL =
+            register("runemage", defense(1, 3, 4, 1), 25, SoundEvents.ARMOR_EQUIP_GOLD, 0.0F, 0.0F, () -> Ingredient.of(Items.GOLD_INGOT));
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> DRAGON_MAGE_ARMOR_MATERIAL =
+            register("dragon_mage", defense(5, 7, 9, 5), 20, SoundEvents.ARMOR_EQUIP_NETHERITE, 4.0F, 0.1F, () -> Ingredient.of(Items.NETHERITE_INGOT));
 
-    private static final int[] HEALTH_PER_SLOT = new int[]{13, 15, 16, 11};
-    private final String name;
-    private final int durabilityMultiplier;
-    private final int[] slotProtections;
-    private final int enchantmentValue;
-    private final SoundEvent sound;
-    private final float toughness;
-    private final float knockbackResistance;
-    private final LazyLoadedValue<Ingredient> repairIngredient;
-
-    ArmorMaterials(String pName, int pDurabilityMultiplier, int[] pSlotProtections, int pEnchantmentValue, SoundEvent pSound, float pToughness, float pKnockbackResistance, Supplier<Ingredient> pRepairIngredient) {
-        this.name = pName;
-        this.durabilityMultiplier = pDurabilityMultiplier;
-        this.slotProtections = pSlotProtections;
-        this.enchantmentValue = pEnchantmentValue;
-        this.sound = pSound;
-        this.toughness = pToughness;
-        this.knockbackResistance = pKnockbackResistance;
-        this.repairIngredient = new LazyLoadedValue<>(pRepairIngredient);
+    private static Map<ArmorItem.Type, Integer> defense(int boots, int leggings, int chestplate, int helmet) {
+        return Map.of(
+                ArmorItem.Type.BOOTS, boots,
+                ArmorItem.Type.LEGGINGS, leggings,
+                ArmorItem.Type.CHESTPLATE, chestplate,
+                ArmorItem.Type.HELMET, helmet);
     }
 
-    @Override
-    public int getDurabilityForType(ArmorItem.Type pType) {
-        return HEALTH_PER_SLOT[pType.getSlot().getIndex()] * this.durabilityMultiplier;
+    private static DeferredHolder<ArmorMaterial, ArmorMaterial> register(String name, Map<ArmorItem.Type, Integer> defense, int enchantmentValue,
+                                                                         Holder<SoundEvent> equipSound, float toughness, float knockbackResistance,
+                                                                         Supplier<Ingredient> repairIngredient) {
+        return ARMOR_MATERIALS.register(name, () -> new ArmorMaterial(defense, enchantmentValue, equipSound, repairIngredient,
+                List.of(new ArmorMaterial.Layer(RLoc.create(name))), toughness, knockbackResistance));
     }
 
-    @Override
-    public int getDefenseForType(ArmorItem.Type pType) {
-        return this.slotProtections[pType.getSlot().getIndex()];
-    }
-
-    @Override
-    public int getEnchantmentValue() {
-        return this.enchantmentValue;
-    }
-
-    @Override
-    public @NotNull SoundEvent getEquipSound() {
-        return this.sound;
-    }
-
-    @Override
-    public @NotNull Ingredient getRepairIngredient() {
-        return this.repairIngredient.get();
-    }
-
-    @OnlyIn(Dist.CLIENT)
-    @Override
-    public String getName() {
-        return DragonMagicAndRelics.MOD_ID + ":" + this.name;
-    }
-
-    @Override
-    public float getToughness() {
-        return this.toughness;
-    }
-
-    @Override
-    public float getKnockbackResistance() {
-        return this.knockbackResistance;
+    public static void register(IEventBus eventBus) {
+        ARMOR_MATERIALS.register(eventBus);
     }
 }

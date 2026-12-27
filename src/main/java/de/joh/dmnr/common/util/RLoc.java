@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 public class RLoc
 {
     public static ResourceLocation create(final String path) {
-        return new ResourceLocation(DragonMagicAndRelics.MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(DragonMagicAndRelics.MOD_ID, path);
     }
 }
 

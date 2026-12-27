@@ -7,7 +7,7 @@ import de.joh.dmnr.common.dragonmagic.EldritchOrbDragonMagic;
 import de.joh.dmnr.common.dragonmagic.EnderguardAmuletDragonMagic;
 import de.joh.dmnr.common.item.*;
 import de.joh.dmnr.common.effects.beneficial.ElytraMobEffect;
-import de.joh.dmnr.common.init.ItemInit;
+import de.joh.dmnr.common.item.WaterBraceletItem;
 import de.joh.dmnr.common.util.FactionArmorColors;
 import de.joh.dmnr.common.util.TimeAccelerationData;
 import de.joh.dmnr.networking.ModMessages;
@@ -17,25 +17,26 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.EnderManAngerEvent;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.ExplosionEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.EnderManAngerEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /**
  * These event handlers take care of processing events which are on the server and client. (No damage events)
  * Functions marked with @SubscribeEvent are called by the forge event bus handler.
  */
-@Mod.EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID)
 public class CommonEventHandler {
     @SubscribeEvent
     public static void onLivingJump(LivingEvent.LivingJumpEvent event) {
@@ -47,8 +48,8 @@ public class CommonEventHandler {
      * @see TimeAccelerationData
      */
     @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level) {
+    public static void onLevelTick(LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof ServerLevel level) {
             TimeAccelerationData.tick(level);
         }
     }
@@ -59,7 +60,7 @@ public class CommonEventHandler {
     @SubscribeEvent
     public static void onLivingEquipmentChange(LivingEquipmentChangeEvent event){
         LivingEntity entity = event.getEntity();
-        if(entity != null && event.getSlot().getType() == EquipmentSlot.Type.ARMOR){
+        if(entity != null && event.getSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR){
             Item fromItem = event.getFrom().getItem();
             Item toItem = event.getTo().getItem();
 
@@ -92,7 +93,15 @@ public class CommonEventHandler {
      * @see ElytraMobEffect
      */
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onGlideTick(TickEvent.PlayerTickEvent event){
+    public static void onGlideTickStart(PlayerTickEvent.Pre event){
+        ElytraMobEffect.eventHandleElytraFly(event);
+    }
+
+    /**
+     * @see #onGlideTickStart(PlayerTickEvent.Pre)
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onGlideTickEnd(PlayerTickEvent.Post event){
         ElytraMobEffect.eventHandleElytraFly(event);
     }
 
@@ -101,9 +110,13 @@ public class CommonEventHandler {
      * <br> - Antidote Bracelet (Dragon Magic)
      */
     @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event){
-        ArcaneCrownDragonMagic.eventHandleManaBoost(event);
+    public static void onPlayerTickStart(PlayerTickEvent.Pre event){
         AntidoteBraceletDragonMagic.eventHandlePoisonConversion(event);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTickEnd(PlayerTickEvent.Post event){
+        ArcaneCrownDragonMagic.eventHandleManaBoost(event);
     }
 
     @SubscribeEvent
@@ -112,7 +125,7 @@ public class CommonEventHandler {
             if(event.getEntity() instanceof ServerPlayer player) {
                 // ModMessages.sendToPlayer(new ToggleMajorFireResS2CPacket((ArmorUpgradeHelper.getUpgradeLevel(player, ArmorUpgradeInit.MAJOR_FIRE_RESISTANCE)) >= 1), player);
 
-                ModMessages.sendToPlayer(new ToggleWaterBraceletS2CPacket(!CuriosApi.getCuriosHelper().findCurios(player, ItemInit.BRACELET_OF_WATER.get()).isEmpty() || !CuriosApi.getCuriosHelper().findCurios(player, ItemInit.BRACELET_OF_WATER_GREATER.get()).isEmpty()), player);
+                ModMessages.sendToPlayer(new ToggleWaterBraceletS2CPacket(CuriosApi.getCuriosInventory(player).map(curios -> curios.isEquipped(stack -> stack.getItem() instanceof WaterBraceletItem)).orElse(false)), player);
             }
         }
     }

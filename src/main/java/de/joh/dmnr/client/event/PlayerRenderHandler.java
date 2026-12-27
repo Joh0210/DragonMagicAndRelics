@@ -6,22 +6,20 @@ import de.joh.dmnr.capabilities.client.ClientPlayerDragonMagic;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.FogType;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.RenderBlockScreenEffectEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderBlockScreenEffectEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 /**
  * This class overhauls the player renderer
  */
-@Mod.EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = DragonMagicAndRelics.MOD_ID, value = Dist.CLIENT)
 public class PlayerRenderHandler {
     private static final float FOG_AMOUNT = 0.0F;
 
     @SubscribeEvent
-    @OnlyIn(Dist.CLIENT)
     public static void onRenderOverlay(RenderBlockScreenEffectEvent event) {
         if (event.getBlockState().getBlock() == Blocks.FIRE) {
             if (ClientPlayerDragonMagic.hasMajorFireResistance()) {
@@ -31,7 +29,6 @@ public class PlayerRenderHandler {
     }
 
     @SubscribeEvent
-    @OnlyIn(Dist.CLIENT)
     public static void onFogRenderEvent(ViewportEvent.RenderFog event) {
         if (event.getCamera().getFluidInCamera() == FogType.LAVA && ClientPlayerDragonMagic.hasMajorFireResistance()) {
             event.setNearPlaneDistance(-8.0F);

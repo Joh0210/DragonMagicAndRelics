@@ -20,7 +20,6 @@ public class GuiPotionOfInfinity extends GuiBagBase<ContainerPotionOfInfinity> {
     }
 
     protected void renderBg(GuiGraphics pGuiGraphics, float partialTicks, int mouseX, int mouseY) {
-        this.renderBackground(pGuiGraphics);
         // RenderSystem.setShaderTexture(0, this.texture());
         int i = this.leftPos + 24;
         int j = this.topPos;

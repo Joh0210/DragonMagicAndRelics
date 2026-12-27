@@ -1,29 +1,26 @@
 package de.joh.dmnr.networking.packet;
 
 import de.joh.dmnr.capabilities.client.ClientPlayerDragonMagic;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
-import java.util.function.Supplier;
+import de.joh.dmnr.common.util.RLoc;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.NotNull;
 
-public class ToggleMajorFireResS2CPacket {
-    private final boolean hasMajorFireResistance;
+public record ToggleMajorFireResS2CPacket(boolean hasMajorFireResistance) implements CustomPacketPayload {
+    public static final Type<ToggleMajorFireResS2CPacket> TYPE = new Type<>(RLoc.create("toggle_major_fire_res"));
+    public static final StreamCodec<ByteBuf, ToggleMajorFireResS2CPacket> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.BOOL, ToggleMajorFireResS2CPacket::hasMajorFireResistance,
+            ToggleMajorFireResS2CPacket::new);
 
-    public ToggleMajorFireResS2CPacket(boolean hasMajorFireResistance) {
-        this.hasMajorFireResistance = hasMajorFireResistance;
+    @Override
+    public @NotNull Type<ToggleMajorFireResS2CPacket> type() {
+        return TYPE;
     }
 
-    public ToggleMajorFireResS2CPacket(FriendlyByteBuf buf) {
-        this.hasMajorFireResistance = buf.readBoolean();
-    }
-
-    public void toBytes(FriendlyByteBuf buf) {
-        buf.writeBoolean(hasMajorFireResistance);
-    }
-
-    public boolean handle(Supplier<NetworkEvent.Context> supplier) {
-        NetworkEvent.Context context = supplier.get();
-        context.enqueueWork(() -> ClientPlayerDragonMagic.setMajorFireResistance(hasMajorFireResistance));
-        return true;
+    public void handle(IPayloadContext context) {
+        ClientPlayerDragonMagic.setMajorFireResistance(hasMajorFireResistance);
     }
 }
-

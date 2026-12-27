@@ -4,8 +4,7 @@ import com.mna.api.blocks.WizardLabBlock;
 import com.mna.gui.containers.providers.NamedRift;
 import de.joh.dmnr.common.init.BlockEntitieInit;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -34,7 +33,7 @@ public class RiftEmitterBlock extends WizardLabBlock implements EntityBlock {
      * Interaction with the block opens the Rift
      */
     @Override
-    protected MenuProvider getProvider(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected MenuProvider getProvider(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         return new NamedRift();
     }
 
@@ -42,7 +41,7 @@ public class RiftEmitterBlock extends WizardLabBlock implements EntityBlock {
      * The Rift menu does not need any data of the block.
      */
     @Override
-    protected Consumer<FriendlyByteBuf> getContainerBufferWriter(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected Consumer<RegistryFriendlyByteBuf> getContainerBufferWriter(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         return buffer -> {};
     }
 

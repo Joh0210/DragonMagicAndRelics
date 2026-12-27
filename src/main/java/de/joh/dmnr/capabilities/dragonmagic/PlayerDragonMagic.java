@@ -29,7 +29,7 @@ public class PlayerDragonMagic {
     /**
      * List of dimensions with corresponding mark, for ComponentMark, ComponentAlternativeRecall, ...
      */
-    private HashMap<ResourceKey<Level>, MarkSave> markMap = new HashMap<>();
+    private final HashMap<ResourceKey<Level>, MarkSave> markMap = new HashMap<>();
 
     /**
      * Game time at which bending time last granted rote progress for Accelerate Time, see ChronomancyProgress
@@ -63,11 +63,6 @@ public class PlayerDragonMagic {
     @Nullable
     public MarkSave getMark(ResourceKey<Level> world){
         return markMap.get(world);
-    }
-
-    public void copyFrom(PlayerDragonMagic source, Player player) {
-        this.markMap = source.getMarkMap();
-        this.lastChronomancyProgress = source.getLastChronomancyProgress();
     }
 
     public HashMap<ResourceKey<Level>, MarkSave> getMarkMap() {
@@ -105,7 +100,7 @@ public class PlayerDragonMagic {
             if(nbt.contains("mark_map_size")){
                 for(int i = 0; i< nbt.getInt("mark_map_size"); i++){
                     markMap.put(
-                            ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, new ResourceLocation(nbt.getString("mark_map_dimension_" + i))),
+                            ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, ResourceLocation.parse(nbt.getString("mark_map_dimension_" + i))),
                             new MarkSave(nbt.getCompound("mark_map_mark_save_" + i))
                     );
                 }

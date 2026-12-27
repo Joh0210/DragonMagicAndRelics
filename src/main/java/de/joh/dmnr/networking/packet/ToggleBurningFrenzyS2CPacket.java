@@ -1,29 +1,26 @@
 package de.joh.dmnr.networking.packet;
 
 import de.joh.dmnr.capabilities.client.ClientPlayerDragonMagic;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import de.joh.dmnr.common.util.RLoc;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.NotNull;
 
-import java.util.function.Supplier;
+public record ToggleBurningFrenzyS2CPacket(boolean hasBurningFrenzy) implements CustomPacketPayload {
+    public static final Type<ToggleBurningFrenzyS2CPacket> TYPE = new Type<>(RLoc.create("toggle_burning_frenzy"));
+    public static final StreamCodec<ByteBuf, ToggleBurningFrenzyS2CPacket> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.BOOL, ToggleBurningFrenzyS2CPacket::hasBurningFrenzy,
+            ToggleBurningFrenzyS2CPacket::new);
 
-public class ToggleBurningFrenzyS2CPacket {
-    private final boolean hasBurningFrenzy;
-
-    public ToggleBurningFrenzyS2CPacket(boolean hasBurningFrenzy) {
-        this.hasBurningFrenzy = hasBurningFrenzy;
+    @Override
+    public @NotNull Type<ToggleBurningFrenzyS2CPacket> type() {
+        return TYPE;
     }
 
-    public ToggleBurningFrenzyS2CPacket(FriendlyByteBuf buf) {
-        this.hasBurningFrenzy = buf.readBoolean();
-    }
-
-    public void toBytes(FriendlyByteBuf buf) {
-        buf.writeBoolean(hasBurningFrenzy);
-    }
-
-    public boolean handle(Supplier<NetworkEvent.Context> supplier) {
-        NetworkEvent.Context context = supplier.get();
-        context.enqueueWork(() -> ClientPlayerDragonMagic.setBurningFrenzy(hasBurningFrenzy));
-        return true;
+    public void handle(IPayloadContext context) {
+        ClientPlayerDragonMagic.setBurningFrenzy(hasBurningFrenzy);
     }
 }

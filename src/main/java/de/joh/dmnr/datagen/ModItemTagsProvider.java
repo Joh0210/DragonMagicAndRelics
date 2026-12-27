@@ -11,8 +11,8 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,18 +34,18 @@ public class ModItemTagsProvider extends MnaItemTagsProvider {
         super(output, lookupProvider, blockTags, DragonMagicAndRelics.MOD_ID, existingFileHelper);
     }
 
-    public static TagKey<Item> selfDropTag(RegistryObject<? extends Block> block) {
+    public static TagKey<Item> selfDropTag(DeferredHolder<Block, ? extends Block> block) {
         return ItemTags.create(block.getId());
     }
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
-        List<Item> modItems = DataGenerators.itemEntries().map(RegistryObject::get).toList();
+        List<Item> modItems = DataGenerators.itemEntries().map(DeferredHolder::get).toList();
         addCurioSlotTags(ItemInit.getCurioSlots(), modItems);
         addRelicTag(modItems);
         addSealableTags();
 
-        for (RegistryObject<? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
+        for (DeferredHolder<Block, ? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
             tag(selfDropTag(block)).addOptional(block.getId());
         }
     }
@@ -58,6 +58,6 @@ public class ModItemTagsProvider extends MnaItemTagsProvider {
     }
 
     private static TagKey<Item> sealableTag(String slot) {
-        return ItemTags.create(new ResourceLocation("mna", "sealable/" + slot));
+        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("mna", "sealable/" + slot));
     }
 }

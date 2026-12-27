@@ -10,9 +10,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.data.BlockTagsProvider;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,7 +29,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
         TagAppender<Block> pickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE).add(BlockInit.RIFT_EMITTER.get(), BlockInit.TRANSPOSER.get());
-        for (RegistryObject<? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
+        for (DeferredHolder<Block, ? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
             pickaxe.addOptional(block.getId());
         }
 
@@ -54,7 +54,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // blocks the Transposer never moves (in addition to unbreakable blocks), e.g. the Transposers themselves
         tag(BlockTags.create(ModTags.Blocks.TRANSPOSER_BLACKLIST)).add(BlockInit.TRANSPOSER.get());
 
-        tag(BlockTags.create(new ResourceLocation("create", "non_movable")))
+        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("create", "non_movable")))
                 .addOptional(CreateInit.SPECTRAL_MOTOR.getId())
                 .addOptional(CreateInit.ARCANE_ENGINE.getId())
                 .addOptional(CreateInit.BRIMSTONE_ENGINE.getId());

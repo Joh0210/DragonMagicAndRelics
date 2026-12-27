@@ -30,13 +30,13 @@ public class DragonRitual extends RitualEffectCreateEssence {
         Player player = context.getCaster();
         final boolean[] isLevel75 = {false};
 
-        player.getCapability(PlayerMagicProvider.MAGIC).ifPresent((m) -> isLevel75[0] = 75 <= m.getMagicLevel());
+        player.getExistingData(PlayerMagicProvider.MAGIC).ifPresent((m) -> isLevel75[0] = 75 <= m.getMagicLevel());
 
         return isLevel75[0] ? null : Component.translatable("dmnr.ritual.output.dragonmagearmorritual.to.low.level.error");
     }
 
     public SoundEvent getLoopSound(IRitualContext context) {
-        return SFX.Loops.FIRE;
+        return SFX.Loops.FIRE.get();
     }
 
     public boolean spawnRitualParticles(IRitualContext context) {

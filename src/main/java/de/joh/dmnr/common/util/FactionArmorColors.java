@@ -75,7 +75,7 @@ public class FactionArmorColors extends SimpleJsonResourceReloadListener {
      * @return the default colors for the faction of the player
      */
     public static Colors getColors(Player player) {
-        IFaction faction = player.getCapability(PlayerProgressionProvider.PROGRESSION).map(IPlayerProgression::getAlliedFaction).orElse(null);
+        IFaction faction = player.getExistingData(PlayerProgressionProvider.PROGRESSION).map(IPlayerProgression::getAlliedFaction).orElse(null);
         return getColors(faction);
     }
 
@@ -85,7 +85,7 @@ public class FactionArmorColors extends SimpleJsonResourceReloadListener {
      * @return the default colors for the faction
      */
     public static Colors getColors(@Nullable IFaction faction) {
-        ResourceLocation id = faction == null ? NO_FACTION : Registries.Factions.get().getKey(faction);
+        ResourceLocation id = faction == null ? NO_FACTION : Registries.Factions.getKey(faction);
         Colors fromData = id == null ? null : INSTANCE.colors.get(id);
         if (fromData != null) {
             return fromData;

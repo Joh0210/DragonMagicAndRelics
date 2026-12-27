@@ -17,6 +17,7 @@ import com.mna.factions.Factions;
 import com.mna.items.ritual.WorldCharm;
 import com.mna.tools.TeleportHelper;
 import de.joh.dmnr.api.util.MarkSave;
+import de.joh.dmnr.capabilities.dragonmagic.PlayerDragonMagic;
 import de.joh.dmnr.capabilities.dragonmagic.PlayerDragonMagicProvider;
 import de.joh.dmnr.common.util.CommonConfig;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -29,12 +30,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.EntityTeleportEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Revision of M&As recall
@@ -97,7 +97,7 @@ public class AlternativeRecallComponent extends SpellEffect {
 
             if (!context.getServerLevel().isClientSide()) {
                 EntityTeleportEvent tpEvent = new EntityTeleportEvent(source.getCaster(), targetPosition.x, targetPosition.y, targetPosition.z);
-                if (!MinecraftForge.EVENT_BUS.post(tpEvent)) {
+                if (!NeoForge.EVENT_BUS.post(tpEvent).isCanceled()) {
                     source.getCaster().teleportTo(targetPosition.x, targetPosition.y, targetPosition.z);
                 }
 
@@ -108,7 +108,7 @@ public class AlternativeRecallComponent extends SpellEffect {
         }
 
         // TP
-        else if (target.getLivingEntity() != null && source.getCaster() != null && target.getLivingEntity().canChangeDimensions()) {
+        else if (target.getLivingEntity() != null && source.getCaster() != null && target.getLivingEntity().canUsePortal(false)) {
             // Used WorldCharm
             ItemStack worldCharm = source.getCaster().getMainHandItem().getItem() instanceof WorldCharm ? source.getCaster().getMainHandItem() : source.getCaster().getOffhandItem();
 
@@ -117,14 +117,10 @@ public class AlternativeRecallComponent extends SpellEffect {
                     ResourceKey<Level> targetWorld =  wc.GetWorldTarget(worldCharm);
                     if (targetWorld != null) {
                         if (source.getCaster() instanceof Player) {
-                            AtomicReference<MarkSave> playerMark = new AtomicReference<>(null);
-                            source.getCaster().getCapability(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC).ifPresent(magic -> {
-                                if(magic.hasValidMark(targetWorld)){
-                                    playerMark.set(magic.getMark(targetWorld));
-                                }
-                            });
-                            if(playerMark.get() != null) {
-                                targetPosition = playerMark.get().getPosition().getCenter();
+                            PlayerDragonMagic magic = source.getCaster().getData(PlayerDragonMagicProvider.PLAYER_DRAGON_MAGIC);
+                            MarkSave playerMark = magic.hasValidMark(targetWorld) ? magic.getMark(targetWorld) : null;
+                            if(playerMark != null) {
+                                targetPosition = playerMark.getPosition().getCenter();
                                 TeleportHelper.teleportEntity(target.getLivingEntity(), targetWorld, new Vec3(targetPosition.x, targetPosition.y + 1, targetPosition.z));
                                 return ComponentApplicationResult.SUCCESS;
                             }

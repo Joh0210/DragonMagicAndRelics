@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "magichem"
+    }
+  ],
+  "type": "magichem:distillation_fabrication",
+  "batch_size": 1,
+  "categories": 1,
+  "components": [
+    {
+      "count": 20,
+      "item": "magichem:essentia_precious"
+    },
+    {
+      "count": 16,
+      "item": "magichem:admixture_sorcery"
+    },
+    {
+      "count": 12,
+      "item": "magichem:admixture_protection"
+    },
+    {
+      "count": 4,
+      "item": "magichem:admixture_adornment"
+    },
+    {
+      "count": 4,
+      "item": "magichem:essentia_nigredo"
+    }
+  ],
+  "object": {
+    "item": "dmnr:rune_helmet"
+  },
+  "output_rate": 1.0,
+  "wisdom": 6
+}

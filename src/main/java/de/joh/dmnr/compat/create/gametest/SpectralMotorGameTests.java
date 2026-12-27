@@ -23,9 +23,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.GameType;
 
 /**
  * GameTests of the Spectral Motor component and the Spectral Motor. Run with {@code ./gradlew runGameTestServer}; the
@@ -102,8 +103,8 @@ public class SpectralMotorGameTests {
         SoundEvent appear = CreateInit.SPECTRAL_MOTOR_COMPONENT.SoundEffect();
         SoundEvent vanish = CreateInit.SPECTRAL_MOTOR.get().defaultBlockState().getSoundType().getBreakSound();
 
-        helper.assertTrue(appear != null && appear.getLocation().equals(new ResourceLocation("mna", "entity_spectral_horse_summon")), "Wrong sound for appearing: " + appear);
-        helper.assertTrue(vanish != null && vanish.getLocation().equals(new ResourceLocation("mna", "event_faerie_leave")), "Wrong sound for vanishing: " + vanish);
+        helper.assertTrue(appear != null && appear.getLocation().equals(ResourceLocation.fromNamespaceAndPath("mna", "entity_spectral_horse_summon")), "Wrong sound for appearing: " + appear);
+        helper.assertTrue(vanish != null && vanish.getLocation().equals(ResourceLocation.fromNamespaceAndPath("mna", "event_faerie_leave")), "Wrong sound for vanishing: " + vanish);
         helper.succeed();
     }
 
@@ -153,7 +154,7 @@ public class SpectralMotorGameTests {
         part.setValue(Attribute.PRECISION, precision);
 
         return CreateInit.SPECTRAL_MOTOR_COMPONENT.ApplyEffect(
-                new SpellSource(helper.makeMockPlayer(), InteractionHand.MAIN_HAND),
+                new SpellSource(helper.makeMockPlayer(GameType.SURVIVAL), InteractionHand.MAIN_HAND),
                 new SpellTarget(helper.absolutePos(target), face),
                 part,
                 new SpellContext(helper.getLevel(), null));
@@ -165,7 +166,7 @@ public class SpectralMotorGameTests {
     }
 
     private static Block createBlock(String name) {
-        return ForgeRegistries.BLOCKS.getValue(new ResourceLocation("create", name));
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", name));
     }
 
     private static SpectralMotorBlockEntity motor(GameTestHelper helper, BlockPos pos) {

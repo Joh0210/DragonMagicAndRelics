@@ -25,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.CombatRules;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,8 +33,8 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import top.theillusivec4.curios.api.SlotTypePreset;
 
 
@@ -64,24 +65,26 @@ public class ForceDamageComponent extends SpellEffect implements IDamageComponen
 //                reduction = 1 - CombatRules.getDamageAfterAbsorb(damage, (float)entity.getArmorValue(), (float)entity.getAttributeValue(Attributes.ARMOR_TOUGHNESS))/damage;
 //            }
 
+            DamageSource damageSource = DamageHelper.createSourcedType(getForceDamage(), context.getLevel().registryAccess(), source.getCaster());
+
             //Uses Armor
-            float reduction = 1 - CombatRules.getDamageAfterAbsorb(damage, (float)entity.getArmorValue(), (float)entity.getAttributeValue(Attributes.ARMOR_TOUGHNESS))/damage;
+            float reduction = 1 - CombatRules.getDamageAfterAbsorb(entity, damage, damageSource, (float)entity.getArmorValue(), (float)entity.getAttributeValue(Attributes.ARMOR_TOUGHNESS))/damage;
             damage = damage * (1 - reduction + reduction * modificationData.getValue(Attribute.MAGNITUDE)/3); //+15% to Iron; +45% to Dia
             //injure
-            target.getEntity().hurt(DamageHelper.createSourcedType(getForceDamage(), context.getLevel().registryAccess(), source.getCaster()), damage);
+            target.getEntity().hurt(damageSource, damage);
 
             //recoil
             if(entity != source.getCaster()){
                 float speed = modificationData.getValue(Attribute.LESSER_MAGNITUDE)/2.0f;
                 float max_velocity;
                 max_velocity = 2.0F;
-                MobEffectInstance effect = entity.getEffect(EffectInit.ENLARGE.get());
+                MobEffectInstance effect = entity.getEffect(EffectInit.ENLARGE);
                 if (effect != null) {
                     speed = (float)((double)speed * (1.0 - 0.1 * (double)(effect.getAmplifier() + 1)));
                     max_velocity *= 0.5F;
                 }
 
-                effect = entity.getEffect(EffectInit.REDUCE.get());
+                effect = entity.getEffect(EffectInit.REDUCE);
                 if (effect != null) {
                     speed = (float)((double)speed * (1.0 + 0.2 * (double)(effect.getAmplifier() + 1)));
                     max_velocity = (float)((double)max_velocity * (1.0 + 0.2 * (double)(effect.getAmplifier() + 1)));
@@ -109,7 +112,7 @@ public class ForceDamageComponent extends SpellEffect implements IDamageComponen
 
     @Override
     public SoundEvent SoundEffect() {
-        return SFX.Spell.Impact.Single.EARTH;
+        return SFX.Spell.Impact.Single.EARTH.get();
     }
 
     @Override
@@ -136,13 +139,13 @@ public class ForceDamageComponent extends SpellEffect implements IDamageComponen
         float max_velocity = 2.0F;
 
         if (target != null) {
-            MobEffectInstance effect = target.getEffect(EffectInit.ENLARGE.get());
+            MobEffectInstance effect = target.getEffect(EffectInit.ENLARGE);
             if (effect != null) {
                 strength = (float)((double)strength * (1.0 - 0.1 * (double)(effect.getAmplifier() + 1)));
                 max_velocity *= 0.5F;
             }
 
-            effect = target.getEffect(EffectInit.REDUCE.get());
+            effect = target.getEffect(EffectInit.REDUCE);
             if (effect != null) {
                 strength = (float)((double)strength * (1.0 + 0.2 * (double)(effect.getAmplifier() + 1)));
                 max_velocity = (float)((double)max_velocity * (1.0 + 0.2 * (double)(effect.getAmplifier() + 1)));
@@ -163,7 +166,7 @@ public class ForceDamageComponent extends SpellEffect implements IDamageComponen
                     setFlags(targetPlayer, strength);
                 }
             } else {
-                LivingKnockBackEvent event = ForgeHooks.onLivingKnockBack(target, strength, direction.x, direction.z);
+                LivingKnockBackEvent event = CommonHooks.onLivingKnockBack(target, strength, direction.x, direction.z);
                 if (!event.isCanceled()) {
                     double kbRes = target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
                     strength = event.getStrength();

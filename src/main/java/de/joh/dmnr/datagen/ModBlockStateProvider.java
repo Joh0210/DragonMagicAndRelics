@@ -11,14 +11,14 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraftforge.client.model.generators.BlockModelBuilder;
-import net.minecraftforge.client.model.generators.BlockStateProvider;
-import net.minecraftforge.client.model.generators.ModelBuilder;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder;
-import net.minecraftforge.client.model.generators.loaders.CompositeModelBuilder;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
+import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
+import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -39,10 +39,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         riftEmitter();
         transposer();
         cubeAll(AE2Init.ALTAR_INTERFACE.get());
-        engineModel(CreateInit.ARCANE_ENGINE, new ResourceLocation("mna", "block/artifice/decoration/transmuted_silver_block"));
+        engineModel(CreateInit.ARCANE_ENGINE, ResourceLocation.fromNamespaceAndPath("mna", "block/artifice/decoration/transmuted_silver_block"));
         engineModel(CreateInit.BRIMSTONE_ENGINE, mcLoc("block/gilded_blackstone"));
         models().getBuilder(CreateInit.SPECTRAL_MOTOR.getId().getPath())
-                .texture("particle", new ResourceLocation("mna", "block/material/spectral/conjures"));
+                .texture("particle", ResourceLocation.fromNamespaceAndPath("mna", "block/material/spectral/conjures"));
 
         DataGenerators.blockEntries()
                 .filter(block -> !registeredBlocks.containsKey(block.get()))
@@ -58,7 +58,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         String folder = "block/" + BlockInit.RIFT_EMITTER.getId().getPath();
         ModelFile decoration = models().getBuilder(BlockInit.RIFT_EMITTER.getId().getPath())
                 .parent(models().getExistingFile(mcLoc("block/block")))
-                .texture("particle", new ResourceLocation("mna", "block/artifice/wizard_lab/inscription_table"))
+                .texture("particle", ResourceLocation.fromNamespaceAndPath("mna", "block/artifice/wizard_lab/inscription_table"))
                 .customLoader(CompositeModelBuilder::begin)
                 .child("deco", models().nested().parent(models().getExistingFile(modLoc(folder + "/deco"))))
                 .child("bottle", models().nested().parent(models().getExistingFile(modLoc(folder + "/bottle"))))
@@ -129,7 +129,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     // EngineModel (Create integration) renders the hand-made children separately
-    private void engineModel(RegistryObject<? extends Block> engine, ResourceLocation particle) {
+    private void engineModel(DeferredHolder<Block, ? extends Block> engine, ResourceLocation particle) {
         String folder = "block/" + engine.getId().getPath();
         models().getBuilder(engine.getId().getPath())
                 .parent(models().getExistingFile(mcLoc("block/block")))
