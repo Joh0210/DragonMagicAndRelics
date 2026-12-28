@@ -95,11 +95,6 @@ neoForge.runs.data.systemProperties.put('tnl.magichem_jar',
 
 repositories {
     // Every repository is restricted to the groups it provides, so Gradle never queries it for anything else.
-    flatDir {
-        name = 'Local libraries'
-        dirs 'lib'
-        content { includeGroup 'de.joh' }
-    }
     maven {
         name = 'Illusive Soulworks'
         url = 'https://maven.theillusivec4.top/'
@@ -154,7 +149,8 @@ repositories {
 dependencies {
     // Required mods
     implementation "curse.maven:mna-406360:${mna_version}"
-    implementation "de.joh:tnl:${tnl_version}"
+    // Replaced by a local checkout if the property "tnl_path" is set (see settings.gradle)
+    implementation("curse.maven:tnl-1902005:${tnl_version}") { transitive = false }
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     implementation "com.illusivesoulworks.caelus:caelus-neoforge:${caelus_version}"
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"

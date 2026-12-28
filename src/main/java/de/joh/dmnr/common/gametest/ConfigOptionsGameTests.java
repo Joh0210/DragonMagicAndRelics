@@ -5,19 +5,24 @@ import com.mna.api.spells.attributes.Attribute;
 import com.mna.api.spells.base.IModifiedSpellPart;
 import com.mna.api.spells.parts.SpellEffect;
 import com.mna.api.spells.targeting.SpellSource;
+import com.mna.capabilities.playerdata.rote.PlayerRoteSpellsProvider;
 import com.mna.spells.crafting.SpellRecipe;
 import com.mojang.authlib.GameProfile;
 import de.joh.dmnr.DragonMagicAndRelics;
+import de.joh.dmnr.common.dragonmagic.ExternalDragonMagicInit;
 import de.joh.dmnr.common.effects.beneficial.SorcerersPrideMobEffect;
 import de.joh.dmnr.common.init.DataComponentInit;
 import de.joh.dmnr.common.init.EffectInit;
 import de.joh.dmnr.common.init.ItemInit;
 import de.joh.dmnr.common.init.SpellInit;
 import de.joh.dmnr.common.item.BattleMageRingItem;
+import de.joh.dmnr.common.item.DragonMageArmorItem;
 import de.joh.dmnr.common.item.ForceRevengeCharmItem;
 import de.joh.dmnr.common.item.KeyOfHomestead;
 import de.joh.dmnr.common.spell.component.AccelerateTimeComponent;
 import de.joh.dmnr.common.util.CommonConfig;
+import de.joh.tnl.api.item.DragonMagicSources;
+import de.joh.tnl.api.item.IDragonMagicItem;
 import de.joh.tnl.capabilities.CurioBoostProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -141,6 +146,52 @@ public class ConfigOptionsGameTests {
     }
 
     /**
+     * While Dragon Magic is switched off, the Dragon Mage Armor does not activate it, and Dragon Magic that is still active
+     * from an earlier session (it is saved with the player) has no effect.
+     */
+    @GameTest(template = TEMPLATE)
+    public static void dragonMagicEnabled(GameTestHelper helper) {
+        for (boolean enabled : List.of(true, false)) {
+            withConfig(CommonConfig.DRAGON_MAGIC_ENABLED, enabled, () -> {
+                String state = enabled ? " while it is switched on" : " while it is switched off";
+                FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "dmnr-config-test"));
+
+                ((DragonMageArmorItem) ItemInit.DRAGON_MAGE_CHESTPLATE.get()).applySetBonus(player);
+                helper.assertTrue(player.getData(CurioBoostProvider.CURIO_BOOST).isEnabled() == enabled, "The armor handles Dragon Magic wrong" + state);
+
+                player.getData(CurioBoostProvider.CURIO_BOOST).setEnabled(true);
+                helper.assertTrue(((IDragonMagicItem) ItemInit.BELT_OF_LIFE.get()).hasDragonMagic(player) == enabled, "The Belt of Life has the wrong Dragon Magic" + state);
+                helper.assertTrue(ExternalDragonMagicInit.WARDING_AMULET.hasDragonMagic(player) == enabled, "The Warding Amulet has the wrong Dragon Magic" + state);
+                helper.assertTrue(DragonMagicSources.getEnabled().contains(DragonMagicAndRelics.MOD_ID) == enabled, "Clients are told the wrong state of Dragon Magic" + state);
+            });
+        }
+        helper.succeed();
+    }
+
+    /**
+     * The Journal of Mysteries teaches Sorcerers Pride with Dragon Magic, or to everyone while Dragon Magic is switched off.
+     */
+    @GameTest(template = TEMPLATE)
+    public static void journalTeachesSorcerersPride(GameTestHelper helper) {
+        withConfig(CommonConfig.DRAGON_MAGIC_ENABLED, true, () -> {
+            assertJournalTeaches(helper, false, false);
+            assertJournalTeaches(helper, true, true);
+        });
+        withConfig(CommonConfig.DRAGON_MAGIC_ENABLED, false, () -> assertJournalTeaches(helper, false, true));
+        helper.succeed();
+    }
+
+    private static void assertJournalTeaches(GameTestHelper helper, boolean dragonMagic, boolean expected) {
+        FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "dmnr-config-test"));
+        player.getData(CurioBoostProvider.CURIO_BOOST).setEnabled(dragonMagic);
+        boolean before = player.getData(PlayerRoteSpellsProvider.ROTE).isRote(SpellInit.SORCERERS_PRIDE);
+        ItemInit.JOURNAL_OF_MYSTERIES.get().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        boolean after = player.getData(PlayerRoteSpellsProvider.ROTE).isRote(SpellInit.SORCERERS_PRIDE);
+        helper.assertTrue(!before && after == expected, "The journal " + (after ? "teaches" : "does not teach") + " Sorcerers Pride while Dragon Magic is "
+                + (CommonConfig.DRAGON_MAGIC_ENABLED.get() ? "switched on" : "switched off") + (dragonMagic ? " and active" : " and not active"));
+    }
+
+    /**
      * Checks the damage an attacker takes from the charm after dealing 20 damage.
      */
     private static void assertReflects(GameTestHelper helper, DeferredHolder<Item, Item> charm, boolean dragonMagic, float expected) {
@@ -149,7 +200,7 @@ public class ConfigOptionsGameTests {
         IronGolem attacker = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, CENTER);
         float health = attacker.getHealth();
 
-        ((ForceRevengeCharmItem) charm.get()).revenge(player, attacker, 20.0F);
+        withConfig(CommonConfig.DRAGON_MAGIC_ENABLED, true, () -> ((ForceRevengeCharmItem) charm.get()).revenge(player, attacker, 20.0F));
         assertClose(helper, expected, health - attacker.getHealth(), "damage of " + charm.getId() + (dragonMagic ? " with" : " without") + " Dragon Magic");
         attacker.discard();
     }
@@ -257,15 +308,18 @@ public class ConfigOptionsGameTests {
     }
 
     /**
-     * Runs the code with another value of the option.
+     * Runs the code with another value of the option. The cache is cleared, because options that need a restart keep their
+     * cached value otherwise.
      */
     private static <T> void withConfig(ModConfigSpec.ConfigValue<T> option, T value, Runnable test) {
         T previous = option.get();
         option.set(value);
+        option.clearCache();
         try {
             test.run();
         } finally {
             option.set(previous);
+            option.clearCache();
         }
     }
 

@@ -37,9 +37,8 @@ bin/
 *.zip
 *.tar.gz
 *.rar
-# Keep the Gradle wrapper and the local libraries (Tomes And Libs) that are needed to build.
+# Keep the Gradle wrapper that is needed to build.
 !gradle/wrapper/gradle-wrapper.jar
-!lib/*.jar
 
 # Compiled classes, logs and JVM crash logs
 *.class

@@ -106,7 +106,7 @@ public class AccelerateTimeComponent extends SpellEffect {
 
     @Override
     public int requiredXPForRote() {
-        return 150;
+        return 200;
     }
 
     @Override

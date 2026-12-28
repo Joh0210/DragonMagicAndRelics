@@ -45,6 +45,7 @@
   "item.dmnr.dragon_mage_boots": "Dragon Mage Boots",
   "dmnr:dragon_armor_bonus": "Gain an Additional Curio Slot for Each Armor Piece",
   "dmnr:dragon_armor_set_bonus": "Unlock Dragon Magic!",
+  "dmnr:dragon_armor_set_bonus.disabled": " (Disabled via config)",
   "item.dmnr.dragon_mage_armor.dye": "Hold %s and right click to dye the armor",
   "gui.dmnr.dragon_mage_armor_dye": "Dragon Mage Armor",
   "gui.dmnr.dragon_mage_armor_dye.primary": "Accents",

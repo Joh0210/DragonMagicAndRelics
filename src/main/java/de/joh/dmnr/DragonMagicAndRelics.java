@@ -11,6 +11,7 @@ import de.joh.dmnr.common.item.material.ArmorMaterials;
 import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.dmnr.common.util.RLoc;
 import de.joh.dmnr.compat.ModCompat;
+import de.joh.tnl.api.item.DragonMagicSources;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -42,6 +43,7 @@ public class DragonMagicAndRelics {
         DataComponentInit.register(eventBus);
         PlayerDragonMagicProvider.register(eventBus);
         ExternalDragonMagicInit.register(eventBus);
+        DragonMagicSources.register(MOD_ID, CommonConfig.DRAGON_MAGIC_ENABLED::get);
 
         // Only on Client?
         ContainerInit.register(eventBus);

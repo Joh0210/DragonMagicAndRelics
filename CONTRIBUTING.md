@@ -51,4 +51,4 @@ Blockstates, block models (`models/block/<block_id>.json`), item models, tags (i
 - **`gradle.properties`**: All versions (Minecraft, NeoForge, dependencies) and mod metadata. Change versions only here.
 - **`build.gradle`**: Build logic based on [ModDevGradle](https://github.com/neoforged/ModDevGradle).
 - **`src/main/templates`**: `META-INF/neoforge.mods.toml` and `pack.mcmeta`. Their placeholders are filled from `gradle.properties` during the build.
-- **`lib`**: Local mod libraries that are not available from a Maven repository (Tomes And Libs).
+- **Tomes And Libs**: Downloaded from CurseForge like the other dependencies. To test changes to the library itself, clone it and add its path to the Gradle command: `./gradlew runClient -Ptnl_path=../TomesAndLibs`.

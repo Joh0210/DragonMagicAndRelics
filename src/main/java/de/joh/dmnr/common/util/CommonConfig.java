@@ -22,6 +22,14 @@ public class CommonConfig {
     public static final ModConfigSpec SPEC;
 
     /**
+     * If false, no item has Dragon Magic and the Dragon Mage Armor only grants its curio slots. Tomes And Libs asks for
+     * it through {@link de.joh.tnl.api.item.DragonMagicSources}. A change needs a restart, so it stays the same while
+     * the game is running.
+     * @see de.joh.dmnr.common.item.DragonMageArmorItem
+     */
+    public static final ModConfigSpec.ConfigValue<Boolean> DRAGON_MAGIC_ENABLED;
+
+    /**
      * @see ConjureFluidComponent
      */
     public static final ModConfigSpec.ConfigValue<Boolean> CAN_CONJURE_FLUID_IGNORE_VAPORIZE;
@@ -229,7 +237,7 @@ public class CommonConfig {
     public static final ModConfigSpec.ConfigValue<Integer> BRIMSTONE_ENGINE_STRESS;
 
     /**
-     * If false, Accelerate Time can't be inscribed, isn't part of the silver spell loot and inscribed spells fail.
+     * If false, Accelerate Time can't be inscribed and inscribed spells fail.
      * @see AccelerateTimeComponent
      */
     public static final ModConfigSpec.ConfigValue<Boolean> ACCELERATE_TIME_ENABLED;
@@ -321,6 +329,9 @@ public class CommonConfig {
     static {
         BUILDER.push("General Configs");
 
+        DRAGON_MAGIC_ENABLED = BUILDER.comment("If false: Dragon Magic is switched off. No item has Dragon Magic anymore (including those of other mods, e.g. Mana and Artifice), the tooltips no longer mention it, and wearing the full Dragon Mage Armor no longer activates it. The additional curio slots of the armor stay, and the Journal of Mysteries teaches Sorcerers Pride without Dragon Magic, because the spell can't be learned otherwise. The Codex still describes Dragon Magic. In multiplayer, the config of the server counts. A change needs a restart of the game or the server.")
+                .gameRestart()
+                .define("Is Dragon Magic enabled?", true);
         CAN_CONJURE_FLUID_IGNORE_VAPORIZE = BUILDER.comment("If true: Allow Conjure Water (etc.) to place water in the Nether (etc.) when magnitude has been increased.")
                 .define("Can conjure fluid ignore vaporize?", true);
         MARK_SUPPORT_PLAYERCHARM = BUILDER.define("If true: The Mark Component supports PlayerCharms", true);
@@ -387,7 +398,7 @@ public class CommonConfig {
         BUILDER.pop();
 
         BUILDER.push("Accelerate Time Configs");
-        ACCELERATE_TIME_ENABLED = BUILDER.comment("If false: Accelerate Time can no longer be inscribed, is no longer part of the silver spells dropped as Arcane Thesis, and spells that already contain it fail. The attribute ranges and costs can be changed in the spell part configs of Mana and Artifice, e.g. the maximum Magnitude.")
+        ACCELERATE_TIME_ENABLED = BUILDER.comment("If false: Accelerate Time can no longer be inscribed, and spells that already contain it fail. The attribute ranges and costs can be changed in the spell part configs of Mana and Artifice, e.g. the maximum Magnitude.")
                 .define("Is Accelerate Time enabled?", true);
         ACCELERATE_TIME_FACTOR = BUILDER.comment("Factor by which every Magnitude level of Accelerate Time multiplies the speed of the block's time. 2.0 doubles it with every level (1 = 2x, 2 = 4x, 3 = 8x, 4 = 16x), 1.5 results in 2x, 2x, 3x and 5x: the speed is rounded to whole ticks and is never below 2x. Effects like Sorcerers Pride can raise the Magnitude above the maximum of the spell part config. Every additional tick costs server performance, so be careful with high values. Blocks that are already accelerated keep their speed. The spell description and the Codex show the default value.")
                 .defineInRange("Accelerate Time speed factor per Magnitude:", 2.0, 1.0, 10.0);

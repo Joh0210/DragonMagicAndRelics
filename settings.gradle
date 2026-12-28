@@ -14,3 +14,14 @@ plugins {
 }
 
 rootProject.name = 'DragonMagicAndRelics'
+
+// To test unreleased changes of Tomes And Libs, the Gradle property "tnl_path" can point to a local checkout of it
+// (e.g. -Ptnl_path=../TomesAndLibs). It is then built from its sources and used instead of the file from CurseForge.
+def tnlPath = providers.gradleProperty('tnl_path').getOrNull()
+if (tnlPath) {
+    includeBuild(tnlPath) {
+        dependencySubstitution {
+            substitute module('curse.maven:tnl-1902005') using project(':')
+        }
+    }
+}

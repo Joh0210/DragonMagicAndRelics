@@ -6,13 +6,16 @@ import com.mna.capabilities.playerdata.magic.PlayerMagicProvider;
 import com.mna.items.armor.ISetItem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.client.gui.NamedDragonMageArmorDye;
 import de.joh.tnl.api.event.DragonMagicChangeEvent;
+import de.joh.tnl.capabilities.ClientCurioBoost;
 import de.joh.tnl.capabilities.CurioBoostProvider;
 import de.joh.dmnr.client.item.armor.DragonMageArmorRenderer;
 import de.joh.dmnr.common.event.DamageEventHandler;
 import de.joh.dmnr.common.init.DataComponentInit;
 import de.joh.dmnr.common.item.material.ArmorMaterials;
+import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.dmnr.common.util.FactionArmorColors;
 import de.joh.dmnr.common.util.RLoc;
 import de.joh.tnl.networking.ModMessages;
@@ -267,6 +270,21 @@ public class DragonMageArmorItem extends ArmorItem implements ISetItem, GeoItem,
     }
 
     /**
+     * Crosses out the set bonus if the server has switched off Dragon Magic.
+     * @see CommonConfig#DRAGON_MAGIC_ENABLED
+     */
+    @Override
+    public void addSetTooltip(List<Component> tooltip) {
+        if (ClientCurioBoost.isSourceEnabled(DragonMagicAndRelics.MOD_ID)) {
+            ISetItem.super.addSetTooltip(tooltip);
+        } else {
+            tooltip.add(Component.empty()
+                    .append(Component.translatable(getSetIdentifier().toString()).withStyle(ChatFormatting.STRIKETHROUGH, ChatFormatting.GRAY))
+                    .append(Component.translatable("dmnr:dragon_armor_set_bonus.disabled").withStyle(ChatFormatting.DARK_RED)));
+        }
+    }
+
+    /**
      * Armor does not break
      */
     @Override
@@ -301,9 +319,13 @@ public class DragonMageArmorItem extends ArmorItem implements ISetItem, GeoItem,
         });
     }
 
+    /**
+     * Activates the Dragon Magic of the wearer, unless it is switched off.
+     * @see CommonConfig#DRAGON_MAGIC_ENABLED
+     */
     @Override
     public void applySetBonus(LivingEntity entity, EquipmentSlot... setSlots) {
-        if (entity instanceof Player player) {
+        if (entity instanceof Player player && CommonConfig.DRAGON_MAGIC_ENABLED.get()) {
             if(entity instanceof ServerPlayer) {
                 ModMessages.sendToPlayer(new ToggleCurioBoostEnabledS2CPacket(true), (ServerPlayer) entity);
                 player.getData(CurioBoostProvider.CURIO_BOOST).setEnabled(true);

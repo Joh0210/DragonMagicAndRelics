@@ -4,9 +4,12 @@ import com.mna.api.events.MasteryGainedEvent;
 import com.mna.api.events.RoteProgressGainedEvent;
 import com.mna.api.items.IRelic;
 import com.mna.capabilities.playerdata.rote.PlayerRoteSpellsProvider;
+import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.tnl.api.item.IDragonMagicItem;
+import de.joh.tnl.capabilities.ClientCurioBoost;
 import de.joh.dmnr.common.init.ItemInit;
 import de.joh.dmnr.common.init.SpellInit;
+import de.joh.dmnr.common.util.CommonConfig;
 import de.joh.dmnr.common.util.RLoc;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -56,9 +59,20 @@ public class JournalOfMysteriesItem extends Item implements IRelic, ICurioItem, 
         return (this.isEnabled() && this.hasDragonMagic());
     }
 
+    /**
+     * The journal reveals Sorcerers Pride with Dragon Magic. There is no other way to learn this spell, so everyone can read
+     * it while Dragon Magic is switched off.
+     * @see CommonConfig#DRAGON_MAGIC_ENABLED
+     */
+    private boolean canRead(Player player) {
+        boolean dragonMagicEnabled = player.level().isClientSide() ? ClientCurioBoost.isSourceEnabled(DragonMagicAndRelics.MOD_ID) : CommonConfig.DRAGON_MAGIC_ENABLED.get();
+        return !dragonMagicEnabled || this.hasDragonMagic(player);
+    }
+
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, @NotNull Player player, @NotNull InteractionHand hand) {
-        if (this.hasDragonMagic(player)) {
+        boolean canRead = this.canRead(player);
+        if (canRead) {
             player.getExistingData(PlayerRoteSpellsProvider.ROTE).ifPresent((p) -> {
                 if(!p.isRote(SpellInit.SORCERERS_PRIDE)) {
                     p.setRoteXP(RLoc.create("components/sorcerers_pride"), SpellInit.SORCERERS_PRIDE.requiredXPForRote()+1);
@@ -69,7 +83,7 @@ public class JournalOfMysteriesItem extends Item implements IRelic, ICurioItem, 
 
         if (!level.isClientSide()) {
             MutableComponent text = Component.translatable("item.dmnr.journal_of_mysteries.chat");
-            if (!this.hasDragonMagic(player)) {
+            if (!canRead) {
                 text.withStyle(style -> style.withFont(ResourceLocation.withDefaultNamespace("alt")));
             }
             player.sendSystemMessage(text);
