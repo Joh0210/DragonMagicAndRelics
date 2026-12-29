@@ -107,7 +107,6 @@
         "json": [
           {
             "text": "After one too many accidents...",
-            "color": "",
             "italic": true
           }
         ]
@@ -117,8 +116,7 @@
         "value": "",
         "json": [
           {
-            "text": "The Voidfeather Charm prevents death from falling into the void. When the wearer falls into the void, they are safely returned to their spawn point.",
-            "color": ""
+            "text": "The Voidfeather Charm prevents death from falling into the void. When the wearer falls into the void, they are safely returned to their spawn point."
           }
         ]
       }
@@ -144,7 +142,6 @@
         "json": [
           {
             "text": "Ordinary chalk was simply too fragile for my scribbling. After snapping one too many sticks mid-incantation, I mixed some brimstone into this one. Now it survives both my temper and your clumsy hands.",
-            "color": "",
             "italic": true
           }
         ]
@@ -154,8 +151,7 @@
         "value": "",
         "json": [
           {
-            "text": "The Brimstone Chalk is an indestructible variant of regular Wizard Chalk.",
-            "color": ""
+            "text": "The Brimstone Chalk is an indestructible variant of regular Wizard Chalk."
           }
         ]
       }
@@ -181,7 +177,6 @@
         "json": [
           {
             "text": "Regular coal? Pfft. Why waste time with mundane rocks when I can wrestle a spark straight from the fires of hell?",
-            "color": "",
             "italic": true
           }
         ]
@@ -191,8 +186,7 @@
         "value": "",
         "json": [
           {
-            "text": "Brimstone Coal is an infinite fuel source. Unlike regular coal, it never gets consumed when used in furnaces or similar fuel-based devices.\n\nIMPORTANT: Not guaranteed to be compatible with every mod.",
-            "color": ""
+            "text": "Brimstone Coal is an infinite fuel source. Unlike regular coal, it never gets consumed when used in furnaces or similar fuel-based devices.\n\nIMPORTANT: Not guaranteed to be compatible with every mod."
           }
         ]
       }
@@ -218,7 +212,6 @@
         "json": [
           {
             "text": "I made this crown after studying a certain many-headed beast. Mine doesn't bite, but it shares the hydra's talent for thriving on the brink of death. Wear it, and being half-dead suddenly feels oddly empowering.",
-            "color": "",
             "italic": true
           }
         ]
@@ -228,8 +221,7 @@
         "value": "",
         "json": [
           {
-            "text": "The Hydra Crown grants increasing beneficial effects the lower your health becomes. The closer you are to death, the stronger its effects.",
-            "color": ""
+            "text": "The Hydra Crown grants increasing beneficial effects the lower your health becomes. The closer you are to death, the stronger its effects."
           }
         ]
       }
@@ -255,7 +247,6 @@
         "json": [
           {
             "text": "I grew tired of brewing the same potion over and over... do you have any idea how dull grinding nether wart is?. So I created a bottled loop of time.",
-            "color": "",
             "italic": true
           }
         ]
@@ -265,8 +256,7 @@
         "value": "",
         "json": [
           {
-            "text": "The Potion of Infinity allows you to drink from it endlessly without being consumed. To access its container or settings, hold the GUI key (default: Left Ctrl) and right-click the pouch.",
-            "color": ""
+            "text": "The Potion of Infinity allows you to drink from it endlessly without being consumed. To access its container or settings, hold the GUI key (default: Left Ctrl) and right-click the pouch."
           }
         ]
       }
@@ -291,8 +281,7 @@
         "value": "",
         "json": [
           {
-            "text": "This contraption allows me to anchor the Rift in place, keeping it open and stable.",
-            "color": ""
+            "text": "This contraption allows me to anchor the Rift in place, keeping it open and stable."
           }
         ]
       }
@@ -311,6 +300,16 @@
       {
         "type": "title",
         "value": "Transposer"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The first design I found ran on blood. I politely declined.",
+            "italic": true
+          }
+        ]
       },
       {
         "type": "text",
@@ -377,36 +376,31 @@
         "value": "",
         "json": [
           {
-            "text": "I can fuse this bracelet with a spell to use it using a keyboard shortcut",
-            "color": ""
+            "text": "I can fuse this bracelet with a spell to use it using a keyboard shortcut"
           },
           {
             "text": "(default R - \"DM&R: Use Bracelet of Spell Storing\")",
             "italic": true
           },
           {
-            "text": ".\n\nTo open the bracelets inventar, press the gui key (default control), and right click with it.\n\nThere are 2 types of this bracelet:\n- ",
-            "color": ""
+            "text": ".\n\nTo open the bracelets inventar, press the gui key (default control), and right click with it.\n\nThere are 2 types of this bracelet:\n- "
           },
           {
             "text": "Normal: ",
             "bold": true
           },
           {
-            "text": "This bracelet requires mana like any other spell and provides a short cooldown.\n- ",
-            "color": ""
+            "text": "This bracelet requires mana like any other spell and provides a short cooldown.\n- "
           },
           {
             "text": "Cooldown: ",
             "bold": true
           },
           {
-            "text": "This version requires no mana, but has a significantly higher cooldown. The cooldown does not affect the normal spells.",
-            "color": ""
+            "text": "This version requires no mana, but has a significantly higher cooldown. The cooldown does not affect the normal spells."
           },
           {
-            "text": "\n\nThis item does not support channeled spells!",
-            "color": ""
+            "text": "\n\nThis item does not support channeled spells!"
           }
         ]
       }
@@ -435,17 +429,17 @@
         "value": "",
         "json": [
           {
+            "text": ""
+          },
+          {
             "text": "The gods have looked down on me long enough. It is time for me to rise up and challenge them.",
-            "color": "",
             "italic": true
           },
           {
-            "text": "With this ring, I can fly through the air like one of their angels, without having to remove my armor.",
-            "color": ""
+            "text": "With this ring, I can fly through the air like one of their angels, without having to remove my armor."
           },
           {
-            "text": "The flight speed is affected by the Speed and Slowness effects.",
-            "color": ""
+            "text": "The flight speed is affected by the Speed and Slowness effects."
           },
           {
             "text": "It can only be crafted by those that have aligned themselves with the "
@@ -480,13 +474,14 @@
         "value": "",
         "json": [
           {
+            "text": ""
+          },
+          {
             "text": "*Burglar Music starts playing\n\n",
-            "color": "",
             "italic": true
           },
           {
-            "text": "As easy to say, as to do: Shift -> Invisibility\n\n",
-            "color": ""
+            "text": "As easy to say, as to do: Shift -> Invisibility\n\n"
           },
           {
             "text": "It can only be crafted by those that have aligned themselves with the "
@@ -521,13 +516,14 @@
         "value": "",
         "json": [
           {
+            "text": ""
+          },
+          {
             "text": "No cats were harmed in the making of this ring. Only faux fur was used.\n\n",
-            "color": "",
             "italic": true
           },
           {
-            "text": "Your movement will be greatly accelerated.If you run for longer than 5 seconds, an even more extreme boost will be added. Since you always land on your feet, you take less fall damage. You also get a step assist and a small jump boost.\n\n Each bonus is increased with higher item tiers.",
-            "color": ""
+            "text": "Your movement will be greatly accelerated.If you run for longer than 5 seconds, an even more extreme boost will be added. Since you always land on your feet, you take less fall damage. You also get a step assist and a small jump boost.\n\n Each bonus is increased with higher item tiers."
           }
         ]
       }
@@ -560,13 +556,14 @@
         "value": "",
         "json": [
           {
+            "text": ""
+          },
+          {
             "text": "Why are you hitting yourself with the arrow? Why are you hitting yourself with the arrow? Why are you hitting yourself with the arrow?\n\n",
-            "color": "",
             "italic": true
           },
           {
-            "text": "With this ward ring, you can reflect up to three projectiles. The charges regenerate over time.",
-            "color": ""
+            "text": "With this ward ring, you can reflect up to three projectiles. The charges regenerate over time."
           },
           {
             "text": "\n\nThis can only be crafted by those allied with the "
@@ -600,8 +597,7 @@
         "value": "",
         "json": [
           {
-            "text": "This royal jewelry grants me a permanent regeneration effect.",
-            "color": ""
+            "text": "This royal jewelry grants me a permanent regeneration effect."
           }
         ]
       }
@@ -626,12 +622,10 @@
         "value": "",
         "json": [
           {
-            "text": "This belt, once worn by a long-forgotten queen, allows me to carry more hearts than a mere mortal should.",
-            "color": ""
+            "text": "This belt, once worn by a long-forgotten queen, allows me to carry more hearts than a mere mortal should."
           },
           {
-            "text": "Each level increases the amount exponentially.",
-            "color": ""
+            "text": "Each level increases the amount exponentially."
           }
         ]
       }
@@ -664,32 +658,28 @@
         "value": "",
         "json": [
           {
-            "text": "Revenge Charms act as a safeguard against attacks, each triggering a unique effect on the attacker.\n- ",
-            "color": ""
+            "text": "Revenge Charms act as a safeguard against attacks, each triggering a unique effect on the attacker.\n- "
           },
           {
             "text": "Fire: ",
             "bold": true
           },
           {
-            "text": "They are cheap to use and set the attacker on fire (Hellfire if Upgraded, which significantly increases fire damage and ignores resistance).\n- ",
-            "color": ""
+            "text": "They are cheap to use and set the attacker on fire (Hellfire if Upgraded, which significantly increases fire damage and ignores resistance).\n- "
           },
           {
             "text": "Damage: ",
             "bold": true
           },
           {
-            "text": "Deals 3 magic-damage to the attacker. (9 if upgraded)\n- ",
-            "color": ""
+            "text": "Deals 3 magic-damage to the attacker. (9 if upgraded)\n- "
           },
           {
             "text": "Reflect: ",
             "bold": true
           },
           {
-            "text": "Reflects 20% of received damage. (60% if upgraded)",
-            "color": ""
+            "text": "Reflects 20% of received damage. (60% if upgraded)"
           }
         ]
       }
@@ -734,8 +724,7 @@
         "value": "",
         "json": [
           {
-            "text": "This direct upgrade of the Emberglow Bracelet protects you from both flames and explosions, and grants you the ability to see clearly within lava.\n\n",
-            "color": ""
+            "text": "This direct upgrade of the Emberglow Bracelet protects you from both flames and explosions, and grants you the ability to see clearly within lava.\n\n"
           },
           {
             "text": "This bracelet can only be crafted by those who have allied themselves to the "
@@ -770,8 +759,7 @@
         "value": "",
         "json": [
           {
-            "text": "This amulet strengthens every Hellfire spell I cast. Each Hellfire spell envelops the target in the Hellfire effect for 20 seconds. This amplifies all fire damage and ignores resistances!",
-            "color": ""
+            "text": "This amulet strengthens every Hellfire spell I cast. Each Hellfire spell envelops the target in the Hellfire effect for 20 seconds. This amplifies all fire damage and ignores resistances!"
           },
           {
             "text": "This amulet can only be crafted by those who have allied themselves to the "
@@ -806,8 +794,7 @@
         "value": "",
         "json": [
           {
-            "text": "With this amulet I can hang 3 additional rings around my neck.",
-            "color": ""
+            "text": "With this amulet I can hang 3 additional rings around my neck."
           }
         ]
       }
@@ -832,8 +819,7 @@
         "value": "",
         "json": [
           {
-            "text": "Like my regular glasses, I can see better with those glasses. Even at night. (The glasses also prevent nausea and Blindness.)\n\nI might get a little dizzy when take them off.",
-            "color": ""
+            "text": "Like my regular glasses, I can see better with those glasses. Even at night. (The glasses also prevent nausea and Blindness.)\n\nI might get a little dizzy when take them off."
           }
         ]
       }
@@ -858,8 +844,7 @@
         "value": "",
         "json": [
           {
-            "text": "Some armors give me a lot of useful effects but hardly any protection. This bracelet compensates for that. This bracelet gives me more armor and toughness.\n\nThe minor version gives +5 (armor)/1 (toughness), normal +8/4, and greater +14/8",
-            "color": ""
+            "text": "Some armors give me a lot of useful effects but hardly any protection. This bracelet compensates for that. This bracelet gives me more armor and toughness.\n\nThe minor version gives +5 (armor)/1 (toughness), normal +8/4, and greater +14/8"
           }
         ]
       }
@@ -892,8 +877,7 @@
         "value": "",
         "json": [
           {
-            "text": "This ring increases my integration range. Each level increases the range by 1.",
-            "color": ""
+            "text": "This ring increases my integration range. Each level increases the range by 1."
           }
         ]
       }
@@ -926,8 +910,7 @@
         "value": "",
         "json": [
           {
-            "text": "This bracelet allows me to breathe underwater and move a little faster. Stronger versions of the bracelet could make me even more agile.\n\nThe underwater vision is also increased.",
-            "color": ""
+            "text": "This bracelet allows me to breathe underwater and move a little faster. Stronger versions of the bracelet could make me even more agile.\n\nThe underwater vision is also increased."
           }
         ]
       }
@@ -1027,15 +1010,13 @@
         "value": "",
         "json": [
           {
-            "text": "I baked a very sweet cake. I replaced some of the sugar with Vinteum Dust and now the cake seems to be infused with magical threads.",
-            "color": ""
+            "text": "I baked a very sweet cake. I replaced some of the sugar with Vinteum Dust and now the cake seems to be infused with magical threads."
           },
           {
             "text": "\n\n"
           },
           {
-            "text": "If I eat the cake, it uses a portion of my mana and regenerates. But I have to be careful! If I don't have enough mana, I'll probably eat the whole cake!",
-            "color": ""
+            "text": "If I eat the cake, it uses a portion of my mana and regenerates. But I have to be careful! If I don't have enough mana, I'll probably eat the whole cake!"
           }
         ]
       }
@@ -1105,8 +1086,7 @@
         "value": "",
         "json": [
           {
-            "text": "A mysterious powder that causes the cells of the plants to mutate. This allows plants to transform into one another.\n\nThe Wither Rose is a dead plant and cannot be created or mutated by the powder.",
-            "color": ""
+            "text": "A mysterious powder that causes the cells of the plants to mutate. This allows plants to transform into one another.\n\nThe Wither Rose is a dead plant and cannot be created or mutated by the powder."
           }
         ]
       },
@@ -1115,8 +1095,7 @@
         "value": "",
         "json": [
           {
-            "text": "The Fey can also refine the powder even further, so it only produces Magical Flowers.",
-            "color": ""
+            "text": "The Fey can also refine the powder even further, so it only produces Magical Flowers."
           }
         ]
       }
@@ -1145,8 +1124,7 @@
         "value": "",
         "json": [
           {
-            "text": "With this amulet I make peace with the other factions. I don't have to worry about enemies running around or even raids.\n\nBut the peace is fragile. An attack from my side declares war!",
-            "color": ""
+            "text": "With this amulet I make peace with the other factions. I don't have to worry about enemies running around or even raids.\n\nBut the peace is fragile. An attack from my side declares war!"
           }
         ]
       }
@@ -1938,8 +1916,7 @@
         "value": "",
         "json": [
           {
-            "text": "This shape allows me to curse other players from a distance, even if I can't see them.\n\nIf I hold a player charm in my hand and it is within range (Range Mod * 20), the charm will be destroyed, but the spell will hit the player.",
-            "color": ""
+            "text": "This shape allows me to curse other players from a distance, even if I can't see them.\n\nIf I hold a player charm in my hand and it is within range (Range Mod * 20), the charm will be destroyed, but the spell will hit the player."
           }
         ]
       },
@@ -1948,8 +1925,7 @@
         "value": "",
         "json": [
           {
-            "text": "However, to escape the curse, I can protect myself with an Amulet of Curse Protection.",
-            "color": ""
+            "text": "However, to escape the curse, I can protect myself with an Amulet of Curse Protection."
           }
         ]
       }
@@ -1978,8 +1954,7 @@
         "value": "",
         "json": [
           {
-            "text": "With this shape I can target all my allies within the defined radius with my magic.\n\nThe animal companions are not forgotten either!",
-            "color": ""
+            "text": "With this shape I can target all my allies within the defined radius with my magic.\n\nThe animal companions are not forgotten either!"
           }
         ]
       },
@@ -1988,8 +1963,7 @@
         "value": "",
         "json": [
           {
-            "text": "I need a Bracelet of Friendship to use this spell!",
-            "color": ""
+            "text": "I need a Bracelet of Friendship to use this spell!"
           }
         ]
       },
@@ -1999,7 +1973,6 @@
         "json": [
           {
             "text": "This is the magic I discovered after testing the strength of my ties with that person. For that reason now I call it \"friendzone magic\" I'm fine ... really good ... ",
-            "color": "",
             "italic": true
           }
         ]
@@ -2029,8 +2002,7 @@
         "value": "",
         "json": [
           {
-            "text": "This shape activates the spell where I placed my mark. To do this, I need a Rune of Marking in my offhand. The range is capped at 500 blocks, but I can increase that range with Magnitude.",
-            "color": ""
+            "text": "This shape activates the spell where I placed my mark. To do this, I need a Rune of Marking in my offhand. The range is capped at 500 blocks, but I can increase that range with Magnitude."
           }
         ]
       },
@@ -2039,8 +2011,7 @@
         "value": "",
         "json": [
           {
-            "text": "When I use a Spell with this Shape and don't have a Rune of Marking in my off-Hand, I cast the spell in the location, saved by the mark spell.",
-            "color": ""
+            "text": "When I use a Spell with this Shape and don't have a Rune of Marking in my off-Hand, I cast the spell in the location, saved by the mark spell."
           }
         ]
       }
@@ -2065,8 +2036,7 @@
         "value": "",
         "json": [
           {
-            "text": "Against some opponents it is better to stand in pairs.\n\nThis shape allows me to boost my allies and myself with my magic alike. When I'm sneaking, the spell targets me. Otherwise, it'll target the person (or block) I'm hitting.\n\nPrecision set to 1 reverses the polarity of touch/self.",
-            "color": ""
+            "text": "Against some opponents it is better to stand in pairs.\n\nThis shape allows me to boost my allies and myself with my magic alike. When I'm sneaking, the spell targets me. Otherwise, it'll target the person (or block) I'm hitting.\n\nPrecision set to 1 reverses the polarity of touch/self."
           }
         ]
       }
@@ -2092,8 +2062,7 @@
         "value": "",
         "json": [
           {
-            "text": "I've learned to bend time to my will. With this spell, I can turn day into night.",
-            "color": ""
+            "text": "I've learned to bend time to my will. With this spell, I can turn day into night."
           }
         ]
       }
@@ -2118,8 +2087,7 @@
         "value": "",
         "json": [
           {
-            "text": "This fey exclusive spell replenishes a small portion of my hunger.",
-            "color": ""
+            "text": "This fey exclusive spell replenishes a small portion of my hunger."
           }
         ]
       }
@@ -2144,8 +2112,7 @@
         "value": "",
         "json": [
           {
-            "text": "I've learned to bend time to my will. With this spell, I can turn night into day.",
-            "color": ""
+            "text": "I've learned to bend time to my will. With this spell, I can turn night into day."
           }
         ]
       }
@@ -2205,8 +2172,7 @@
         "value": "",
         "json": [
           {
-            "text": "I can focus my arcane magic on a Rune of Marking held in my hand to transport the spell's target to its marked location instantly. It can go about 1.000 blocks per range-mod. If I increase the range attribute to the maximum, my range is unlimited. \n\nIf I want to teleport creatures other than myself, my Magnitude must be high enough. I can transport 20 HP per Magnitude.\n\nIf I set the precision to 1, not the target hit by the spell is teleported, but I am teleported to the position/creature I teleported.\n\nI might get them into trouble if the marked location is in a different dimension. In those cases, a Ritual of Return would be the better choice.",
-            "color": ""
+            "text": "I can focus my arcane magic on a Rune of Marking held in my hand to transport the spell's target to its marked location instantly. It can go about 1.000 blocks per range-mod. If I increase the range attribute to the maximum, my range is unlimited. \n\nIf I want to teleport creatures other than myself, my Magnitude must be high enough. I can transport 20 HP per Magnitude.\n\nIf I set the precision to 1, not the target hit by the spell is teleported, but I am teleported to the position/creature I teleported.\n\nI might get them into trouble if the marked location is in a different dimension. In those cases, a Ritual of Return would be the better choice."
           }
         ]
       },
@@ -2228,8 +2194,7 @@
         "value": "",
         "json": [
           {
-            "text": "When I use the Mark Spell and don't have a Rune of Marking in my hand, I teleport to the location I marked by the ",
-            "color": ""
+            "text": "When I use the Mark Spell and don't have a Rune of Marking in my hand, I teleport to the location I marked by the "
           },
           {
             "text": "Mark Spell.",
@@ -2242,8 +2207,7 @@
         "value": "",
         "json": [
           {
-            "text": "Last but not least, If the Magnitude and Range of the spell is set to 5, I can use a ",
-            "color": ""
+            "text": "Last but not least, If the Magnitude and Range of the spell is set to 5, I can use a "
           },
           {
             "text": "World Charm",
@@ -2282,8 +2246,7 @@
         "value": "",
         "json": [
           {
-            "text": "Should my enemies wear armor, I'll just let their armor crush them!",
-            "color": ""
+            "text": "Should my enemies wear armor, I'll just let their armor crush them!"
           }
         ]
       },{
@@ -2291,8 +2254,7 @@
         "value": "",
         "json": [
           {
-            "text": "This spell deals physical damage to opponents, some of which can be absorbed by armor. In addition, the opponent is thrown back a bit, which can cause additional impact damage.",
-            "color": ""
+            "text": "This spell deals physical damage to opponents, some of which can be absorbed by armor. In addition, the opponent is thrown back a bit, which can cause additional impact damage."
           }
         ]
       },
@@ -2301,8 +2263,7 @@
         "value": "",
         "json": [
           {
-            "text": "By increasing the Magnitude, the factor that the armor absorbs decreases more and more. At maximum strength, they take even more damage than if they were not wearing armor.",
-            "color": ""
+            "text": "By increasing the Magnitude, the factor that the armor absorbs decreases more and more. At maximum strength, they take even more damage than if they were not wearing armor."
           },
           {
             "text": "\n"
@@ -2311,8 +2272,7 @@
             "text": "\n"
           },
           {
-            "text": "Lesser Magnitude increases the recoil the spell applies.",
-            "color": ""
+            "text": "Lesser Magnitude increases the recoil the spell applies."
           }
         ]
       }
@@ -2337,8 +2297,7 @@
         "value": "",
         "json": [
           {
-            "text": "Water, the source of all life, and I can summon it whenever I need it.",
-            "color": ""
+            "text": "Water, the source of all life, and I can summon it whenever I need it."
           }
         ]
       },
@@ -2347,15 +2306,13 @@
         "value": "",
         "json": [
           {
-            "text": "I believe that with enough effort, I can even produce water despite infernal heat.",
-            "color": ""
+            "text": "I believe that with enough effort, I can even produce water despite infernal heat."
           },
           {
             "text": "\n"
           },
           {
-            "text": "[This can be adjusted in the confings]",
-            "color": ""
+            "text": "[This can be adjusted in the confings]"
           }
         ]
       }
@@ -2380,8 +2337,7 @@
         "value": "",
         "json": [
           {
-            "text": "I can use my power to summon a small amount of the Infernal Lakes.",
-            "color": ""
+            "text": "I can use my power to summon a small amount of the Infernal Lakes."
           }
         ]
       }
@@ -2406,15 +2362,13 @@
         "value": "",
         "json": [
           {
-            "text": "This Effect Boosts the Spells of the user.\nBoosts per Level:\n- MAGNITUDE +0.5\n- DAMAGE +3\n- DURATION: +30%",
-            "color": ""
+            "text": "This Effect Boosts the Spells of the user.\nBoosts per Level:\n- MAGNITUDE +0.5\n- DAMAGE +3\n- DURATION: +30%"
           },
           {
             "text": "\n\n"
           },
           {
-            "text": "To use the spell, I need a Netherite Scrap.",
-            "color": ""
+            "text": "To use the spell, I need a Netherite Scrap."
           }
         ]
       }
@@ -2433,8 +2387,7 @@
         "value": "",
         "json": [
           {
-            "text": "This spell accelerates the time of the targeted block: furnaces, machines and other blocks that work over time run faster.\n- MAGNITUDE: each point doubles the speed (1 = 2x, 2 = 4x, 3 = 8x, 4 = 16x)\n- DURATION: how long the time is accelerated\n- PRECISION: crops, saplings and other growing blocks are accelerated as well, but this is very expensive",
-            "color": ""
+            "text": "This spell accelerates the time of the targeted block: furnaces, machines and other blocks that work over time run faster.\n- MAGNITUDE: each point doubles the speed (1 = 2x, 2 = 4x, 3 = 8x, 4 = 16x)\n- DURATION: how long the time is accelerated\n- PRECISION: crops, saplings and other growing blocks are accelerated as well, but this is very expensive"
           }
         ]
       },
@@ -2443,8 +2396,7 @@
         "value": "",
         "json": [
           {
-            "text": "Bending time is exhausting: after the cast I suffer from Chrono Exhaustion for a minute. As long as it lasts, I can neither cast this spell again nor use Chrono Anchor.",
-            "color": ""
+            "text": "Bending time is exhausting: after the cast I suffer from Chrono Exhaustion for a minute. As long as it lasts, I can neither cast this spell again nor use Chrono Anchor."
           }
         ]
       },
@@ -2491,8 +2443,7 @@
         "value": "",
         "json": [
           {
-            "text": "With this spell I can scribe the Rune of Marking. The place where the spell hits is marked in the rune.",
-            "color": ""
+            "text": "With this spell I can scribe the Rune of Marking. The place where the spell hits is marked in the rune."
           }
         ]
       },
@@ -2501,8 +2452,7 @@
         "value": "",
         "json": [
           {
-            "text": "When I hit a Player with the spell and have an Player Charm in my Offhand, the charm will be bound to the player. (Can be deactivated via Config)",
-            "color": ""
+            "text": "When I hit a Player with the spell and have an Player Charm in my Offhand, the charm will be bound to the player. (Can be deactivated via Config)"
           }
         ]
       },
@@ -2511,8 +2461,7 @@
         "value": "",
         "json": [
           {
-            "text": "If I don't have a Rune of Marking in my hand, I memorize its location and can reuse it for other spells. In each dimension I can remember exactly one position.\n\nCompatible Spells: Alternative Recall or At Mark.",
-            "color": ""
+            "text": "If I don't have a Rune of Marking in my hand, I memorize its location and can reuse it for other spells. In each dimension I can remember exactly one position.\n\nCompatible Spells: Alternative Recall or At Mark."
           }
         ]
       }
@@ -2538,16 +2487,14 @@
         "value": "",
         "json": [
           {
-            "text": "With this ritual I can unite one of the world's relics with the ancient magic of dragons. The relic is consumed and forged into an ",
-            "color": ""
+            "text": "With this ritual I can unite one of the world's relics with the ancient magic of dragons. The relic is consumed and forged into an "
           },
           {
             "text": "Empty Totem of the Dragon",
             "color": "dark_purple"
           },
           {
-            "text": ".",
-            "color": ""
+            "text": "."
           }
         ]
       },
@@ -2556,8 +2503,7 @@
         "value": "",
         "json": [
           {
-            "text": "The empty Totem is only a vessel. I still have to infuse it with raw magic at the Eldrin Altar before it can undergo the trials of the dragon.",
-            "color": ""
+            "text": "The empty Totem is only a vessel. I still have to infuse it with raw magic at the Eldrin Altar before it can undergo the trials of the dragon."
           }
         ]
       },
@@ -2566,8 +2512,7 @@
         "value": "",
         "json": [
           {
-            "text": "It seems to me that I can only start the ritual if I have maxed out my magic skills. In other words, I have to be level 75 to use this ritual.",
-            "color": ""
+            "text": "It seems to me that I can only start the ritual if I have maxed out my magic skills. In other words, I have to be level 75 to use this ritual."
           }
         ]
       }
@@ -2596,8 +2541,7 @@
         "value": "",
         "json": [
           {
-            "text": "Even if I'm lucky enough to find one of the untold relicts, it might not be the one I want.",
-            "color": ""
+            "text": "Even if I'm lucky enough to find one of the untold relicts, it might not be the one I want."
           }
         ]
       },
@@ -2606,8 +2550,7 @@
         "value": "",
         "json": [
           {
-            "text": "With this ritual I can trade it with another relict.",
-            "color": ""
+            "text": "With this ritual I can trade it with another relict."
           }
         ]
       }
@@ -2632,8 +2575,7 @@
         "value": "",
         "json": [
           {
-            "text": "My faction brought me to where I am today. But isn't my potential higher? Couldn't I reach more? Is my faction holding me back? Maybe I should free myself from this burden.",
-            "color": ""
+            "text": "My faction brought me to where I am today. But isn't my potential higher? Couldn't I reach more? Is my faction holding me back? Maybe I should free myself from this burden."
           }
         ]
       },
@@ -2642,8 +2584,7 @@
         "value": "",
         "json": [
           {
-            "text": "WARNING: With this ritual I free myself from my faction. But I'm also losing every step I've made since then!",
-            "color": ""
+            "text": "WARNING: With this ritual I free myself from my faction. But I'm also losing every step I've made since then!"
           }
         ]
       }

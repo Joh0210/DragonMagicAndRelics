@@ -7,6 +7,9 @@ Thanks to Mithion for helping creating some code elements of this mod. Also than
 The amazing [armor model](/src/main/resources/assets/dmnr/geo/dragon_mage_armor.geo.json) and texture ([base](/src/main/resources/assets/dmnr/textures/models/armor/dragon_mage_armor_texture_base.png), [overlay](/src/main/resources/assets/dmnr/textures/models/armor/dragon_mage_armor_texture_overlay.png)) of the Dragon Mage Armor were created by [jsementj](https://www.reddit.com/user/jsementj/).
 <br>__Important:__ If you want to use this or any other of jsementj's models for your own mod or other projects, you must get in touch with jsementj and ask about permission!
 
+## Transposer
+The Transposer block is inspired by the Teleposer from the amazing [Blood Magic](https://www.curseforge.com/minecraft/mc-mods/blood-magic) mod by WayofTime.
+
 ## Translations
 - Chinese translation from [Kasualix](https://github.com/Joh0210/DragonMagicAndRelics/commits?author=Kasualix)
 
