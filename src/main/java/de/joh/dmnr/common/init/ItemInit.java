@@ -99,6 +99,7 @@ public class ItemInit {
     public static final DeferredHolder<Item, Item> MANA_CAKE = ITEMS.register("mana_cake", ManaCakeItem::new);
     public static final DeferredHolder<Item, Item> RIFT_EMITTER_ITEM = ITEMS.register("rift_emitter", () -> new RiftEmitterItem(BlockInit.RIFT_EMITTER.get(), new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> TRANSPOSER_ITEM = ITEMS.register("transposer", () -> new BlockItem(BlockInit.TRANSPOSER.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SOUL_SPAWNER_ITEM = ITEMS.register("soul_spawner", () -> new BlockItem(BlockInit.SOUL_SPAWNER.get(), new Item.Properties()));
     public static final DeferredHolder<Item, Item> BRIMSTONE_CHALK = ITEMS.register("brimstone_chalk", BrimstoneChalkItem::new);
     public static final DeferredHolder<Item, Item> BRIMSTONE_COAL = ITEMS.register("brimstone_coal", BrimstoneCoalItem::new);
     public static final DeferredHolder<Item, Item> BATTLE_MAGE_RING = registerCurio("battle_mage_ring", CurioSlot.RING, BattleMageRingItem::new);

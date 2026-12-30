@@ -38,6 +38,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         riftEmitter();
         transposer();
+        soulSpawner();
         cubeAll(AE2Init.ALTAR_INTERFACE.get());
         engineModel(CreateInit.ARCANE_ENGINE, ResourceLocation.fromNamespaceAndPath("mna", "block/artifice/decoration/transmuted_silver_block"));
         engineModel(CreateInit.BRIMSTONE_ENGINE, mcLoc("block/gilded_blackstone"));
@@ -102,6 +103,57 @@ public class ModBlockStateProvider extends BlockStateProvider {
             ModelFile points = glowOverlay(name + "_focus_" + focus, modLoc(folder + "side_focus_" + focus), null);
             builder.part().modelFile(points).addModel().condition(TransposerBlock.FOCUS, focus).end();
         }
+    }
+
+    /**
+     * A stone frame around the cage of the vanilla spawner, which is visible through the holes in the textures of the
+     * sides and the top. The bottom is closed.
+     */
+    private void soulSpawner() {
+        String name = BlockInit.SOUL_SPAWNER.getId().getPath();
+        String folder = "block/" + name + "/";
+        BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block"))
+                .renderType("cutout")
+                .texture("particle", modLoc(folder + "side"))
+                .texture("side", modLoc(folder + "side"))
+                .texture("top", modLoc(folder + "top"))
+                .texture("bottom", modLoc(folder + "bottom"))
+                .texture("cage", mcLoc("block/spawner"));
+
+        // The surface of the frame
+        ModelBuilder<BlockModelBuilder>.ElementBuilder surface = model.element().from(0, 0, 0).to(16, 16, 16);
+        surface.face(Direction.UP).texture("#top").cullface(Direction.UP).end();
+        surface.face(Direction.DOWN).texture("#bottom").cullface(Direction.DOWN).end();
+        Direction.Plane.HORIZONTAL.forEach(side -> surface.face(side).texture("#side").cullface(side).end());
+
+        // The faces of its beams that point inwards, they give the frame its depth
+        model.element().from(0, 0, 0).to(16, 3, 16).face(Direction.UP).texture("#bottom").end();
+        for (int x : new int[]{0, 14}) {
+            for (int z : new int[]{0, 14}) {
+                ModelBuilder<BlockModelBuilder>.ElementBuilder post = model.element().from(x, 3, z).to(x + 2, 14, z + 2);
+                post.face(x == 0 ? Direction.EAST : Direction.WEST).texture("#side").end();
+                post.face(z == 0 ? Direction.SOUTH : Direction.NORTH).texture("#side").end();
+            }
+        }
+        frameBeam(model, 0, 0, 16, 2, Direction.SOUTH);
+        frameBeam(model, 0, 14, 16, 16, Direction.NORTH);
+        frameBeam(model, 0, 2, 2, 14, Direction.EAST);
+        frameBeam(model, 14, 2, 16, 14, Direction.WEST);
+
+        // The cage with its back sides, like cube_all_inner_faces but one pixel smaller
+        ModelBuilder<BlockModelBuilder>.ElementBuilder cage = model.element().from(1, 1, 1).to(15, 15, 15);
+        ModelBuilder<BlockModelBuilder>.ElementBuilder cageInside = model.element().from(14.998F, 1.002F, 1.002F).to(1.002F, 14.998F, 14.998F);
+        for (Direction direction : Direction.values()) {
+            cage.face(direction).uvs(1, 1, 15, 15).texture("#cage").cullface(direction).end();
+            cageInside.face(direction).uvs(15, 1, 1, 15).texture("#cage").end();
+        }
+    }
+
+    // Upper beam of the frame, only the faces that are visible through the holes
+    private static void frameBeam(BlockModelBuilder model, int fromX, int fromZ, int toX, int toZ, Direction inside) {
+        ModelBuilder<BlockModelBuilder>.ElementBuilder beam = model.element().from(fromX, 14, fromZ).to(toX, 16, toZ);
+        beam.face(Direction.DOWN).texture("#bottom").end();
+        beam.face(inside).texture("#side").end();
     }
 
     /**

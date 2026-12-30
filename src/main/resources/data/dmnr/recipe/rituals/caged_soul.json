@@ -1,0 +1,63 @@
+{
+  "type": "mna:ritual",
+  "tier": 3,
+  "pattern":
+  [
+    [ 5, 6, 7, 8, 9],
+    [ 4, 0, 0, 0,10],
+    [ 3, 0,17, 0,11],
+    [ 2, 0, 0, 0,12],
+    [ 1,16,15,14,13]
+  ],
+  "displayPattern":
+  [
+    [ 5, 6, 7, 8, 9],
+    [ 4, 0, 0, 0,10],
+    [ 3, 0,-1, 0,11],
+    [ 2, 0, 0, 0,12],
+    [ 1,16,15,14,13]
+  ],
+  "reagents":
+  [
+    "I S I",
+    "     ",
+    "S P S",
+    "     ",
+    "I S I"
+  ],
+  "keys":
+  {
+    "I":
+    {
+      "item": "minecraft:iron_bars",
+      "optional": false,
+      "consume": true
+    },
+    "S":
+    {
+      "item": "minecraft:soul_torch",
+      "optional": false,
+      "consume": true
+    },
+    "P":
+    {
+      "item": "mna:crystal_phylactery",
+      "optional": false,
+      "consume": true
+    }
+  },
+  "manaweave":
+  [
+    "mna:manaweave_patterns/square",
+    "mna:manaweave_patterns/triangle",
+    "mna:manaweave_patterns/inverted_triangle"
+  ],
+  "parameters":
+  {
+    "innerColor": "0x6be0e9",
+    "outerColor": "0x7a3fc4",
+    "displayIndexes": false,
+    "connectBeam": true,
+    "beamColor": "0x7a3fc4"
+  }
+}

@@ -28,7 +28,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
-        TagAppender<Block> pickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE).add(BlockInit.RIFT_EMITTER.get(), BlockInit.TRANSPOSER.get());
+        TagAppender<Block> pickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE).add(BlockInit.RIFT_EMITTER.get(), BlockInit.TRANSPOSER.get(), BlockInit.SOUL_SPAWNER.get());
         for (DeferredHolder<Block, ? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
             pickaxe.addOptional(block.getId());
         }

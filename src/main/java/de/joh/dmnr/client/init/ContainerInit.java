@@ -39,6 +39,7 @@ public class ContainerInit {
     public static final DeferredHolder<MenuType<?>, MenuType<ContainerDragonMageArmorDye>> DRAGON_MAGE_ARMOR_DYE;
 
     public static final DeferredHolder<MenuType<?>, MenuType<ContainerTransposer>> TRANSPOSER;
+    public static final DeferredHolder<MenuType<?>, MenuType<ContainerSoulSpawner>> SOUL_SPAWNER;
 
     public ContainerInit() {
     }
@@ -70,6 +71,8 @@ public class ContainerInit {
 
         TRANSPOSER = CONTAINERS.register(of(BlockInit.TRANSPOSER),
                 () -> IMenuTypeExtension.create(ContainerTransposer::new));
+        SOUL_SPAWNER = CONTAINERS.register(of(BlockInit.SOUL_SPAWNER),
+                () -> IMenuTypeExtension.create(ContainerSoulSpawner::new));
     }
 
     public static void register(IEventBus eventBus){

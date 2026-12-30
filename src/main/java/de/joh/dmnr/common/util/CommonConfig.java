@@ -326,6 +326,30 @@ public class CommonConfig {
      */
     public static final ModConfigSpec.ConfigValue<Boolean> TRANSPOSER_REQUIRE_SAME_OWNER;
 
+    /**
+     * Seconds a Soul Spawner needs per kill of a monster with 20 health, with a weapon that deals 1 damage.
+     * @see de.joh.dmnr.common.block.entity.SoulSpawnerBlockEntity#calculateInterval
+     */
+    public static final ModConfigSpec.ConfigValue<Double> SOUL_SPAWNER_BASE_INTERVAL;
+
+    /**
+     * Seconds a Soul Spawner needs at least per kill.
+     * @see de.joh.dmnr.common.block.entity.SoulSpawnerBlockEntity#calculateInterval
+     */
+    public static final ModConfigSpec.ConfigValue<Double> SOUL_SPAWNER_MIN_INTERVAL;
+
+    /**
+     * Percentage by which a Runic Malus shortens the interval of a Soul Spawner.
+     * @see de.joh.dmnr.common.block.entity.SoulSpawnerBlockEntity
+     */
+    public static final ModConfigSpec.ConfigValue<Integer> SOUL_SPAWNER_MALUS_TIME_REDUCTION;
+
+    /**
+     * Levels of Looting an Astro Blade adds in a Soul Spawner.
+     * @see de.joh.dmnr.common.block.entity.SoulSpawnerBlockEntity
+     */
+    public static final ModConfigSpec.ConfigValue<Integer> SOUL_SPAWNER_ASTRO_BLADE_LOOTING;
+
     static {
         BUILDER.push("General Configs");
 
@@ -431,6 +455,17 @@ public class CommonConfig {
                 .define("Does the Transposer swap entities?", true);
         TRANSPOSER_REQUIRE_SAME_OWNER = BUILDER.comment("If true: A Transposer only swaps with Transposers that were placed by the same player. Transposers that were not placed by a player (e.g. by a command) can't swap then. Independent of this option, nothing is swapped if the owner of either Transposer may not break blocks in either area (claims of protection mods, wards of Mana and Artifice, ...).")
                 .define("Does the Transposer need the same owner?", false);
+        BUILDER.pop();
+
+        BUILDER.push("Soul Spawner Configs");
+        SOUL_SPAWNER_BASE_INTERVAL = BUILDER.comment("Seconds a Soul Spawner needs per kill of a monster with 20 health, with a sword that deals 1 damage. The time is proportional to the health of the monster and is divided by the square root of the damage: with the default, a zombie takes about 7 seconds with a netherite sword (8 damage).")
+                .defineInRange("Soul Spawner base interval (seconds):", 20.0, 0.05, 3600.0);
+        SOUL_SPAWNER_MIN_INTERVAL = BUILDER.comment("Seconds a Soul Spawner needs at least per kill, no matter how much damage the sword deals.")
+                .defineInRange("Soul Spawner minimum interval (seconds):", 1.0, 0.05, 3600.0);
+        SOUL_SPAWNER_MALUS_TIME_REDUCTION = BUILDER.comment("Percentage by which the Runic Malus of Mana and Artifice shortens the time a Soul Spawner needs per kill. The minimum interval still applies. The Codex shows the default value.")
+                .defineInRange("Soul Spawner Runic Malus time reduction (%):", 25, 0, 90);
+        SOUL_SPAWNER_ASTRO_BLADE_LOOTING = BUILDER.comment("Levels of Looting Astro's Anachronous Anelace of Mana and Artifice adds in a Soul Spawner, on top of its own Looting. The Codex shows the default value.")
+                .defineInRange("Soul Spawner Astro Blade additional Looting levels:", 1, 0, 10);
         BUILDER.pop();
 
         SPEC = BUILDER.build();

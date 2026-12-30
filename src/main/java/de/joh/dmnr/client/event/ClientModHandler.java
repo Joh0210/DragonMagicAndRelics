@@ -2,6 +2,7 @@ package de.joh.dmnr.client.event;
 
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.client.block.entity.RiftEmitterRenderer;
+import de.joh.dmnr.client.block.entity.SoulSpawnerRenderer;
 import de.joh.dmnr.client.item.BakedWingTextures;
 import de.joh.dmnr.client.item.WingRenderLayer;
 import de.joh.dmnr.common.init.BlockEntitieInit;
@@ -27,6 +28,7 @@ public class ClientModHandler {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event){
         BlockEntityRenderers.register(BlockEntitieInit.RIFT_EMITTER_ENTITY.get(), RiftEmitterRenderer::new);
+        BlockEntityRenderers.register(BlockEntitieInit.SOUL_SPAWNER_ENTITY.get(), SoulSpawnerRenderer::new);
     }
 
     /**

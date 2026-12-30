@@ -23,6 +23,7 @@ public class GuiInit {
         event.register(ContainerInit.RING_OF_SPELL_STORING_COOLDOWN.get(), GuiRingOfSpellStoringItem<ContainerRingOfCooldownSpellStoring>::new);
         event.register(ContainerInit.DRAGON_MAGE_ARMOR_DYE.get(), GuiDragonMageArmorDye::new);
         event.register(ContainerInit.TRANSPOSER.get(), GuiTransposer::new);
+        event.register(ContainerInit.SOUL_SPAWNER.get(), GuiSoulSpawner::new);
         //HUDOverlayRenderer.instance = new HUDOverlayRenderer();
     }
 }

@@ -1,6 +1,7 @@
 package de.joh.dmnr.datagen;
 
 import de.joh.dmnr.DragonMagicAndRelics;
+import de.joh.dmnr.common.block.entity.SoulSpawnerBlockEntity;
 import de.joh.dmnr.common.init.ItemInit;
 import de.joh.dmnr.common.ritual.LostFriendRitual;
 import de.joh.tnl.api.datagen.MnaItemTagsProvider;
@@ -47,6 +48,9 @@ public class ModItemTagsProvider extends MnaItemTagsProvider {
         addRelicTag(modItems);
         addSealableTags();
         tag(LostFriendRitual.REVIVES_ALL).add(Items.NETHERITE_INGOT);
+        // the melee weapons of M&A that are no swords for Minecraft
+        tag(SoulSpawnerBlockEntity.WEAPONS).addTag(ItemTags.SWORDS)
+                .add(com.mna.items.ItemInit.ASTRO_BLADE.get(), com.mna.items.ItemInit.RUNIC_MALUS.get(), com.mna.items.ItemInit.BONE_SCYTHE.get());
 
         for (DeferredHolder<Block, ? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
             tag(selfDropTag(block)).addOptional(block.getId());

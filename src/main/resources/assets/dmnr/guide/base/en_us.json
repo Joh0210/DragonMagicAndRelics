@@ -2621,6 +2621,178 @@
       }
     ]
   },
+  "Ritual of the Caged Soul": {
+    "index": 0,
+    "category": "rituals",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ritual of the Caged Soul"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Spawners are loud, crowded and wasteful. Why call a whole monster into this world if all I want is what it leaves behind?"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This ritual transforms the nearest spawner within "
+          },
+          {
+            "text": "15 blocks",
+            "color": "dark_purple"
+          },
+          {
+            "text": " in every direction into a "
+          },
+          {
+            "text": "Soul Spawner",
+            "color": "blue"
+          },
+          {
+            "text": ". It keeps its monster, but never spawns it again. Instead, it collects the loot the monster would have dropped. If I want to move it, I have to mine it with Silk Touch; otherwise it is lost."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "It only works with a "
+          },
+          {
+            "text": "sword",
+            "color": "blue"
+          },
+          {
+            "text": ". The more damage the sword deals and the less health the monster has, the faster the kills, but doubling the damage does not double the speed. Every kill costs durability, and enchantments such as Looting, Smite or Beheading work as if I fought myself."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The cage resonates with two unbreakable relics. The "
+          },
+          {
+            "text": "Runic Malus",
+            "color": "blue"
+          },
+          {
+            "text": " shortens the time per kill by "
+          },
+          {
+            "text": "25%",
+            "color": "dark_purple"
+          },
+          {
+            "text": ", and "
+          },
+          {
+            "text": "Astro's Anachronous Anelace",
+            "color": "blue"
+          },
+          {
+            "text": " grants "
+          },
+          {
+            "text": "one more level of Looting",
+            "color": "dark_purple"
+          },
+          {
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "As long as a full "
+          },
+          {
+            "text": "Crystal Phylactery",
+            "color": "blue"
+          },
+          {
+            "text": " is inserted, the Soul Spawner takes the monster of the phylactery instead of its own. A redstone signal pauses it."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The cage can be supplied by hoppers and by my constructs. What they reach depends on the face they work at. The "
+          },
+          {
+            "text": "top",
+            "color": "dark_purple"
+          },
+          {
+            "text": " only holds the sword and the phylactery, which can be put in and taken out. The "
+          },
+          {
+            "text": "sides",
+            "color": "dark_purple"
+          },
+          {
+            "text": " accept a new sword or phylactery and give out the loot. The "
+          },
+          {
+            "text": "bottom",
+            "color": "dark_purple"
+          },
+          {
+            "text": " only gives out the loot."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A hopper above replaces a broken sword, one below collects the loot. For my constructs, I use a "
+          },
+          {
+            "text": "Rune of Marking",
+            "color": "blue"
+          },
+          {
+            "text": ": on the top face to swap the sword or the phylactery, on a side to fetch the loot."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The souls of bosses are too strong for the cage."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location": "dmnr:rituals/caged_soul"
+      }
+    ]
+  },
   "Ritual of Betrayal": {
     "index": 0,
     "category": "rituals",

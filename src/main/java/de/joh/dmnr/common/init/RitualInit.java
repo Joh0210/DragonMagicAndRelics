@@ -21,6 +21,7 @@ public class RitualInit {
             helper.register(RLoc.create("ritual-betrayal-ritual"), new BetrayalRitual(RLoc.create("rituals/betrayal_ritual")));
             helper.register(RLoc.create("ritual-artefact-trade"), new RelictTradeRitual(RLoc.create("rituals/artefact_trade")));
             helper.register(RLoc.create("ritual-lost-friend"), new LostFriendRitual(RLoc.create("rituals/lost_friend")));
+            helper.register(RLoc.create("ritual-caged-soul"), new CagedSoulRitual(RLoc.create("rituals/caged_soul")));
         });
     }
 }

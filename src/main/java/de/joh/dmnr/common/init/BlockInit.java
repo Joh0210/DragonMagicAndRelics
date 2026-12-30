@@ -2,6 +2,7 @@ package de.joh.dmnr.common.init;
 
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.block.RiftEmitterBlock;
+import de.joh.dmnr.common.block.SoulSpawnerBlock;
 import de.joh.dmnr.common.block.TransposerBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -30,6 +31,9 @@ public class BlockInit {
     public static final DeferredHolder<Block, Block> TRANSPOSER = registerBlockWithoutBlockItem("transposer",
             () -> new TransposerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(12.5F, 600.0F).requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(TransposerBlock.LINKED) ? 7 : 0)));
+    public static final DeferredHolder<Block, Block> SOUL_SPAWNER = registerBlockWithoutBlockItem("soul_spawner",
+            () -> new SoulSpawnerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPAWNER)
+                    .lightLevel(state -> state.getValue(SoulSpawnerBlock.ACTIVE) ? 5 : 0)));
 
 
     /**

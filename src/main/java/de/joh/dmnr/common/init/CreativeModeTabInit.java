@@ -93,6 +93,7 @@ public class CreativeModeTabInit {
                         pOutput.accept(ItemInit.MANA_CAKE.get());
                         pOutput.accept(ItemInit.RIFT_EMITTER_ITEM.get());
                         pOutput.accept(ItemInit.TRANSPOSER_ITEM.get());
+                        pOutput.accept(ItemInit.SOUL_SPAWNER_ITEM.get());
                         pOutput.accept(ItemInit.BRIMSTONE_CHALK.get());
                         pOutput.accept(ItemInit.BRIMSTONE_COAL.get());
                     })

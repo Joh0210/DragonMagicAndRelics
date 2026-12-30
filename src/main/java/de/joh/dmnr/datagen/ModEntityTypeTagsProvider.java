@@ -1,6 +1,7 @@
 package de.joh.dmnr.datagen;
 
 import de.joh.dmnr.DragonMagicAndRelics;
+import de.joh.dmnr.common.block.entity.SoulSpawnerBlockEntity;
 import de.joh.dmnr.common.ritual.LostFriendRitual;
 import de.joh.dmnr.common.util.TranspositionHelper;
 import net.minecraft.core.HolderLookup;
@@ -29,6 +30,9 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
     protected void addTags(@NotNull HolderLookup.Provider provider) {
         // entities the Transposer never moves
         tag(TranspositionHelper.ENTITY_BLACKLIST).addTag(Tags.EntityTypes.BOSSES);
+
+        // monsters a Soul Spawner never holds
+        tag(SoulSpawnerBlockEntity.BLACKLIST).addTag(Tags.EntityTypes.BOSSES);
 
         // ownable animals that are summoned by other mods; summons of M&A are recognized in the code
         addOptional(LostFriendRitual.BLACKLIST, "ars_nouveau", "summon_wolf", "summon_horse");

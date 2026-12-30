@@ -2,9 +2,12 @@ package de.joh.dmnr.common.init;
 
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.block.entity.RiftEmitterBlockEntity;
+import de.joh.dmnr.common.block.entity.SoulSpawnerBlockEntity;
 import de.joh.dmnr.common.block.entity.TransposerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -29,7 +32,17 @@ public class BlockEntitieInit {
                     BlockEntityType.Builder.of(TransposerBlockEntity::new,
                             BlockInit.TRANSPOSER.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoulSpawnerBlockEntity>> SOUL_SPAWNER_ENTITY =
+            BLOCK_ENTITIES.register("soul_spawner_entity", () ->
+                    BlockEntityType.Builder.of(SoulSpawnerBlockEntity::new,
+                            BlockInit.SOUL_SPAWNER.get()).build(null));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
+        eventBus.addListener(BlockEntitieInit::registerCapabilities);
+    }
+
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SOUL_SPAWNER_ENTITY.get(), (spawner, side) -> spawner.getAutomationHandler(side));
     }
 }

@@ -85,7 +85,7 @@ src/main/java/de/joh/dmnr/
 ├── api/                           API usable by other mods (e.g. ConjureFluidComponent, ModTags, MarkSave, filters)
 ├── capabilities/                  Player data attachment PlayerDragonMagic (marks per dimension) + client mirror
 ├── client/
-│   ├── block/entity, item/        Renderers: Rift Emitter (block entity + item renderer), Dragon Mage Armor (GeckoLib),
+│   ├── block/entity, item/        Renderers: Rift Emitter (block entity + item renderer), Soul Spawner, Dragon Mage Armor (GeckoLib),
 │   │                              WingRenderLayer (wings of every IWingItem: angel rings, Dragon Mage chestplate)
 │   ├── event/                     Client events (game and mod bus), player rendering
 │   ├── gui/                       Containers/screens/MenuProviders (Ring of Spell Storing, Ring of Power, Bracelet of Friendship, …)
@@ -96,7 +96,7 @@ src/main/java/de/joh/dmnr/
 │   │                              DataComponentInit (data components of item stacks)
 │   ├── item/                      All items, mainly curios (ICurioItem); spellstoring/ and material/ (ArmorMaterials)
 │   ├── dragonmagic/               Dragon Magic of items of other mods (M&A): adapters, ExternalDragonMagicInit
-│   ├── block/                     Blocks + block entities (Rift Emitter, Transposer)
+│   ├── block/                     Blocks + block entities (Rift Emitter, Transposer, Soul Spawner)
 │   ├── effects/                   MobEffects, grouped into beneficial/harmful/neutral
 │   ├── spell/component, shape/    Custom M&A spell components and shapes
 │   ├── ritual/                    Custom M&A ritual effects

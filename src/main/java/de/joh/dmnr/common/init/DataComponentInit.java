@@ -9,6 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -53,6 +54,14 @@ public class DataComponentInit {
             DATA_COMPONENTS.registerComponentType("reset_requested", builder -> builder
                     .persistent(Unit.CODEC)
                     .networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+
+    /**
+     * Entity data of the monster in a Soul Spawner that was mined with Silk Touch.
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<CustomData>> SOUL_SPAWNER_MOB =
+            DATA_COMPONENTS.registerComponentType("soul_spawner_mob", builder -> builder
+                    .persistent(CustomData.CODEC)
+                    .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(CustomData.CODEC)));
 
     public static void register(IEventBus eventBus) {
         DATA_COMPONENTS.register(eventBus);
