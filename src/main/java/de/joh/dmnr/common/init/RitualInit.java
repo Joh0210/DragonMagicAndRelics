@@ -20,6 +20,7 @@ public class RitualInit {
             helper.register(RLoc.create("ritual-dragon_mage_ritual"), new DragonRitual(RLoc.create("rituals/dragon_mage_ritual")));
             helper.register(RLoc.create("ritual-betrayal-ritual"), new BetrayalRitual(RLoc.create("rituals/betrayal_ritual")));
             helper.register(RLoc.create("ritual-artefact-trade"), new RelictTradeRitual(RLoc.create("rituals/artefact_trade")));
+            helper.register(RLoc.create("ritual-lost-friend"), new LostFriendRitual(RLoc.create("rituals/lost_friend")));
         });
     }
 }

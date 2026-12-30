@@ -2562,6 +2562,65 @@
       }
     ]
   },
+  "Ritual of the Lost Friend": {
+    "index": 0,
+    "category": "rituals",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Ritual of the Lost Friend"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "No companion stays by my side forever. But as long as I remember a friend, they are not truly lost: with this ritual I can call a deceased tamed animal back to life."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The heart answers to the animal I lost most recently. It returns just as I knew it, with its name, its looks and its loyalty to me. Only the items it carried stay where it died."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "If I add a "
+          },
+          {
+            "text": "Netherite Ingot",
+            "color": "dark_purple"
+          },
+          {
+            "text": " to the heart, all my lost friends return at once."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Summoned creatures do not answer. They were only borrowed and never my friends."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "ritual",
+        "location":"dmnr:rituals/lost_friend"
+      }
+    ]
+  },
   "Ritual of Betrayal": {
     "index": 0,
     "category": "rituals",

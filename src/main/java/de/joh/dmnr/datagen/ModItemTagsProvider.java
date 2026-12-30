@@ -2,6 +2,7 @@ package de.joh.dmnr.datagen;
 
 import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.dmnr.common.init.ItemInit;
+import de.joh.dmnr.common.ritual.LostFriendRitual;
 import de.joh.tnl.api.datagen.MnaItemTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -10,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -44,6 +46,7 @@ public class ModItemTagsProvider extends MnaItemTagsProvider {
         addCurioSlotTags(ItemInit.getCurioSlots(), modItems);
         addRelicTag(modItems);
         addSealableTags();
+        tag(LostFriendRitual.REVIVES_ALL).add(Items.NETHERITE_INGOT);
 
         for (DeferredHolder<Block, ? extends Block> block : DataGenerators.placeableIntegrationBlocks()) {
             tag(selfDropTag(block)).addOptional(block.getId());

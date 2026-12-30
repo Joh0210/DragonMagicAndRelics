@@ -1,0 +1,81 @@
+{
+  "type": "mna:ritual",
+  "tier": 2,
+  "pattern":
+  [
+    [ 0, 7, 0, 0, 0,11, 0],
+    [ 6, 0, 8, 0,10, 0,12],
+    [ 5, 0, 0, 9, 0, 0,13],
+    [ 4, 0, 0,17, 0, 0,14],
+    [ 0, 3, 0, 0, 0,15, 0],
+    [ 0, 0, 2, 0,16, 0, 0],
+    [ 0, 0, 0, 1, 0, 0, 0]
+  ],
+  "displayPattern":
+  [
+    [ 0, 7, 0, 0, 0,11, 0],
+    [ 6, 0, 8, 0,10, 0,12],
+    [ 5, 0, 0, 9, 0, 0,13],
+    [ 4, 0, 0,-1, 0, 0,14],
+    [ 0, 3, 0, 0, 0,15, 0],
+    [ 0, 0, 2, 0,16, 0, 0],
+    [ 0, 0, 0, 1, 0, 0, 0]
+  ],
+  "reagents":
+  [
+    " A   A ",
+    "B     B",
+    "   N   ",
+    "B  M  B",
+    "       ",
+    "       ",
+    "   T   "
+  ],
+  "keys":
+  {
+    "A":
+    {
+      "item": "minecraft:golden_apple",
+      "optional": false,
+      "consume": true
+    },
+    "B":
+    {
+      "item": "minecraft:bone",
+      "optional": false,
+      "consume": true
+    },
+    "M":
+    {
+      "item": "mna:crystal_of_memories",
+      "optional": false,
+      "consume": true
+    },
+    "N":
+    {
+      "item": "dmnr:lost_friend_revives_all",
+      "optional": true,
+      "consume": true
+    },
+    "T":
+    {
+      "item": "minecraft:ghast_tear",
+      "optional": false,
+      "consume": true
+    }
+  },
+  "manaweave":
+  [
+    "mna:manaweave_patterns/circle",
+    "mna:manaweave_patterns/diamond",
+    "mna:manaweave_patterns/inverted_triangle"
+  ],
+  "parameters":
+  {
+    "innerColor": "0xffc832",
+    "outerColor": "0xa30909",
+    "displayIndexes": false,
+    "connectBeam": true,
+    "beamColor": "0xa30909"
+  }
+}

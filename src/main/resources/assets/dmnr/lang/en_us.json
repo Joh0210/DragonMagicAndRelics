@@ -277,6 +277,7 @@
   "dmnr.shapes.friends.no_bracelet_of_friendship.error": "I need a Bracelet of Friendship to use this spell",
   "dmnr.ritual.output.dragonmagearmorritual.to.low.level.error": "You must be level 75 in order to perform this ritual.",
   "dmnr.ritual.output.secondchanceritual.missing.nbt.error":"There's no place I could go back to.",
+  "dmnr.ritual.output.lost_friend.no_friend.error": "There is no lost friend I could call back.",
 
   "dmnr.feedback.selected.weather": "Selected Weather: ",
   "dmnr.feedback.selected.time": "Selected Time: ",
@@ -360,6 +361,7 @@
   "dmnr:rituals/dragon_mage_ritual": "Ritual of the Dragon",
   "dmnr:rituals/betrayal_ritual": "Ritual of Betrayal",
   "dmnr:rituals/artefact_trade": "Ritual of Relict Trade",
+  "dmnr:rituals/lost_friend": "Ritual of the Lost Friend",
 
   "dmnr.key.togglenightvision": "DM&R: Toggle Night Vision",
   "dmnr.key.use_spell_storing_ring": "DM&R: Use Bracelet of Spell Storing",

@@ -9,6 +9,7 @@ import de.joh.dmnr.common.dragonmagic.WardingAmuletDragonMagic;
 import de.joh.dmnr.common.dragonmagic.WitherguardAmuletDragonMagic;
 import de.joh.dmnr.common.effects.harmful.HellfireMobEffect;
 import de.joh.dmnr.common.item.*;
+import de.joh.dmnr.common.ritual.LostFriendRitual;
 import de.joh.dmnr.DragonMagicAndRelics;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -90,11 +91,6 @@ public class DamageEventHandler {
         BraceletOfFriendshipItem.eventHandleProtectFriends(event);
     }
 
-    /**
-     * Casts a spell on the player or the source when the wearer of a Ring of Power or Ring of Ruling takes damage.
-     * <br> - Amulet of the Battlemage (Dragon Magic)
-     * <br> - Witherguard Amulet (Dragon Magic)
-     */
     private static void handleDamage(LivingIncomingDamageEvent event) {
         RingOfPowerItem.eventHandleAttack(event);
         RingOfRulingItem.eventHandleDefense(event);
@@ -104,21 +100,12 @@ public class DamageEventHandler {
         WitherguardAmuletDragonMagic.eventHandleWitherAttacker(event);
     }
 
-    /**
-     * Runs before Mana and Artifice, which consumes the charge of its items in the same event.
-     * <br> - Warding Amulet (Dragon Magic)
-     * <br> - Ring of Brittle Bone (Dragon Magic)
-     */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onLivingDamage(LivingDamageEvent.Pre event) {
         WardingAmuletDragonMagic.eventHandleMagicProtection(event);
         RingOfBrittleBoneDragonMagic.eventHandleSoulsBefore(event);
     }
 
-    /**
-     * Runs after Mana and Artifice, to adjust what its items did.
-     * <br> - Ring of Brittle Bone (Dragon Magic)
-     */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onLivingDamageAfterMna(LivingDamageEvent.Pre event) {
         RingOfBrittleBoneDragonMagic.eventHandleSoulsAfter(event);
@@ -131,14 +118,14 @@ public class DamageEventHandler {
         DragonTotemItem.eventHandlePlayerDeath(event);
     }
 
-    /**
-     * Runs after Mana and Artifice, also when it has already saved the player, to adjust what its items did.
-     * <br> - Fortifying Amulet (Dragon Magic)
-     * <br> - Ring of Brittle Bone (Dragon Magic)
-     */
     @SubscribeEvent(priority = EventPriority.LOW, receiveCanceled = true)
     public static void onLivingDeathAfterMna(LivingDeathEvent event){
         FortifyingAmuletDragonMagic.eventHandleCooldownReduction(event);
         RingOfBrittleBoneDragonMagic.eventHandleSoulsAfter(event);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingDeathFinal(LivingDeathEvent event){
+        LostFriendRitual.eventHandleDeath(event);
     }
 }

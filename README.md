@@ -17,7 +17,7 @@ The Codex has all the necessary information about the added elements. (But the c
 - 20+ Dragon Mage Armor Upgrades
 - 20+ Items & Blocks
 - 10+ Spells & Shapes
-- 3 Rituals
+- 4 Rituals
 
 ## Credits
 The amazing [armor model](https://github.com/Joh0210/DragonMagicAndRelics/blob/master/src/main/resources/assets/dmnr/geo/dragon_mage_armor.geo.json) and texture ([base](https://github.com/Joh0210/DragonMagicAndRelics/blob/master/src/main/resources/assets/dmnr/textures/models/armor/dragon_mage_armor_texture_base.png), [overlay](https://github.com/Joh0210/DragonMagicAndRelics/blob/master/src/main/resources/assets/dmnr/textures/models/armor/dragon_mage_armor_texture_overlay.png)) of the Dragon Mage Armor were created by [jsementj](https://www.reddit.com/user/jsementj/).

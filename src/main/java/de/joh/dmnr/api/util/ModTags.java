@@ -97,12 +97,14 @@ public class ModTags {
 
     public static class EntityTypes {
         public static ResourceLocation TRANSPOSER_BLACKLIST = RLoc.create("transposer_blacklist");
+        public static ResourceLocation LOST_FRIEND_BLACKLIST = RLoc.create("lost_friend_blacklist");
 
         public EntityTypes() {
         }
     }
 
     public static class Items {
+        public static ResourceLocation LOST_FRIEND_REVIVES_ALL = RLoc.create("lost_friend_revives_all");
 
 //        public static ResourceLocation UPGRADE_SEAL_TIER = RLoc.create("upgrade_seal_tier");
 //        public static ResourceLocation DRAGON_MAGIC_CONTAINER = RLoc.create("dragon_magic_container");

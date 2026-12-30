@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "ars_nouveau:summon_wolf",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:summon_horse",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:summon_direwolf",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:summon_skelehorse",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:summon_camel",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:summon_strider",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:summon_bee",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:spectral_steed",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_polar_bear",
+      "required": false
+    },
+    {
+      "id": "occultism:foliot",
+      "required": false
+    },
+    {
+      "id": "occultism:djinni",
+      "required": false
+    },
+    {
+      "id": "occultism:afrit",
+      "required": false
+    },
+    {
+      "id": "occultism:marid",
+      "required": false
+    }
+  ]
+}
